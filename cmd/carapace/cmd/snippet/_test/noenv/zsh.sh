@@ -7,7 +7,6 @@ function _carapace_completer {
   local lines
 
   declare -x CARAPACE_COMPLINE="${words}"
-  declare -x CARAPACE_ZSH_HASH_DIRS="$(hash -d)"
   declare -x CARAPACE_SHELL=zsh
 
   # shellcheck disable=SC2086,SC2154,SC2155

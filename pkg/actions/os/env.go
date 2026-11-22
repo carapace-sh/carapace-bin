@@ -32,6 +32,7 @@ func ActionEnvironmentVariables() carapace.Action {
 			"CARAPACE_SHELL_FUNCTIONS",
 			"CARAPACE_SHELL_JOBS",
 			"CARAPACE_SHELL_VARIABLES",
+			"CARAPACE_STATE_DIR",
 		)
 	}).Tag("environment variables")
 }
