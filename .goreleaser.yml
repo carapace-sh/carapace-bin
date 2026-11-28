@@ -4,6 +4,8 @@ before:
     - go mod download
     - go generate ./cmd/...
     - carapace-man compile man carapace.db.gz
+    - sh -c 'JJLEX_VERSION="$(go list -m github.com/carapace-sh/carapace-jjlex | tr " " "\n" | tail -1 | sed "s/^v//")" && curl -fsSL -o /tmp/jj.db.gz "https://github.com/carapace-sh/carapace-jjlex/releases/download/v${JJLEX_VERSION}/jj.db.gz"'
+    - carapace-man compile /tmp/jj.db.gz carapace.db.gz --amend
 builds:
   - id: default
     env:
