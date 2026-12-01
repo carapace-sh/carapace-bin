@@ -41,7 +41,7 @@ func init() {
 	carapace.Gen(logCmd).FlagCompletion(carapace.ActionMap{
 		"revision":  jj.ActionRevsets(jj.RevOpts{}.Default()),
 		"revisions": jj.ActionRevsets(jj.RevOpts{}.Default()),
-		"template":  jj.ActionTemplates(),
+		"template":  jj.ActionCommitTemplates(),
 		"tool":      bridge.ActionCarapaceBin().Split(),
 	})
 

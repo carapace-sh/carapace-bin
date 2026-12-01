@@ -36,7 +36,7 @@ func init() {
 
 	carapace.Gen(operation_showCmd).FlagCompletion(carapace.ActionMap{
 		"show-changes-in": jj.ActionRevsets(jj.RevOpts{}.Default()),
-		"template":        jj.ActionTemplates(),
+		"template":        jj.ActionOperationTemplates(),
 		"tool":            bridge.ActionCarapaceBin().Split(),
 	})
 

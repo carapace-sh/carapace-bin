@@ -20,6 +20,6 @@ func init() {
 	workspaceCmd.AddCommand(workspace_listCmd)
 
 	carapace.Gen(workspace_listCmd).FlagCompletion(carapace.ActionMap{
-		"template": jj.ActionTemplates(),
+		"template": jj.ActionWorkspaceRefTemplates(),
 	})
 }

@@ -52,7 +52,7 @@ func init() {
 			"name",
 			"name-",
 		).UniqueList(","),
-		"template": jj.ActionTemplates(),
+		"template": jj.ActionCommitRefTemplates(),
 	})
 
 	carapace.Gen(bookmark_listCmd).PositionalAnyCompletion(
