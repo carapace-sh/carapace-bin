@@ -19,6 +19,6 @@ func init() {
 	debugCmd.AddCommand(debug_templateCmd)
 
 	carapace.Gen(debug_templateCmd).PositionalCompletion(
-		jj.ActionTemplates(),
+		jj.ActionCommitTemplates(),
 	)
 }

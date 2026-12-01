@@ -35,7 +35,7 @@ func init() {
 	rootCmd.AddCommand(showCmd)
 
 	carapace.Gen(showCmd).FlagCompletion(carapace.ActionMap{
-		"template": jj.ActionTemplates(),
+		"template": jj.ActionCommitTemplates(),
 		"tool":     bridge.ActionCarapaceBin().Split(),
 	})
 

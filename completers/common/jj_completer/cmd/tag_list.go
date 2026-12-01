@@ -50,7 +50,7 @@ func init() {
 			"name",
 			"name-",
 		).UniqueList(","), // TODO filter both asc/desc
-		"template": jj.ActionTemplates(),
+		"template": jj.ActionCommitRefTemplates(),
 	})
 
 	carapace.Gen(tag_listCmd).PositionalAnyCompletion(

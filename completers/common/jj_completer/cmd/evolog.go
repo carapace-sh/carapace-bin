@@ -41,7 +41,7 @@ func init() {
 	carapace.Gen(evologCmd).FlagCompletion(carapace.ActionMap{
 		"revision":  jj.ActionRevsets(jj.RevOpts{}.Default()),
 		"revisions": jj.ActionRevsets(jj.RevOpts{}.Default()),
-		"template":  jj.ActionTemplates(),
+		"template":  jj.ActionCommitEvolutionEntryTemplates(),
 		"tool":      bridge.ActionCarapaceBin().Split(),
 	})
 }

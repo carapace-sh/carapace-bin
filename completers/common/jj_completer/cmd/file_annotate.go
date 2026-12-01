@@ -22,7 +22,7 @@ func init() {
 
 	carapace.Gen(file_annotateCmd).FlagCompletion(carapace.ActionMap{
 		"revision": jj.ActionRevsets(jj.RevOpts{}.Default()).UniqueList(","),
-		"template": jj.ActionTemplates(),
+		"template": jj.ActionAnnotationLineTemplates(),
 	})
 
 	carapace.Gen(file_annotateCmd).PositionalAnyCompletion(

@@ -41,7 +41,7 @@ func init() {
 		"from":      jj.ActionRevsets(jj.RevOpts{}.Default()),
 		"revision":  jj.ActionRevsets(jj.RevOpts{}.Default()),
 		"revisions": jj.ActionRevsets(jj.RevOpts{}.Default()),
-		"template":  jj.ActionTemplates(),
+		"template":  jj.ActionTreeDiffEntryTemplates(),
 		"to":        jj.ActionRevsets(jj.RevOpts{}.Default()),
 		"tool":      bridge.ActionCarapaceBin().Split(),
 	})

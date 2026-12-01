@@ -26,7 +26,7 @@ func init() {
 	configCmd.AddCommand(config_listCmd)
 
 	carapace.Gen(config_listCmd).FlagCompletion(carapace.ActionMap{
-		"template": jj.ActionTemplates(),
+		"template": jj.ActionConfigListTemplates(),
 	})
 
 	carapace.Gen(config_listCmd).PositionalCompletion(
