@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: diff
 description: Compare file contents between two revisions
 flags:
@@ -106,11 +107,11 @@ documentation:
         template: |-
             Render each file diff entry using the given template
 
-            All 0-argument methods of the [`TreeDiffEntry` type] are available as keywords in the template expression. See [`jj help -k templates`] for more information.
+            All 0-argument methods of the [`TreeDiffEntry` type][TreeDiffEntry] are available as keywords in the template expression. See [`jj help -k templates`][templates] for more information.
 
-            [`TreeDiffEntry` type]: https://docs.jj-vcs.dev/latest/templates/#treediffentry-type
+            [TreeDiffEntry]: https://docs.jj-vcs.dev/latest/templates/#treediffentry-type
 
-            [`jj help -k templates`]: https://docs.jj-vcs.dev/latest/templates/
+            [templates]: https://docs.jj-vcs.dev/latest/templates/
         to: |-
             Show changes to this revision
 

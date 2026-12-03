@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: index-changed-paths
+description: Build changed-path index
+flags:
+    -h, --help: Print help (see more with '--help')
+    -n, --limit=:
+        description: Limit number of revisions to index
+        default: "4294967295"
+completion:
+    flag:
+        color:
+            - always
+            - never
+            - debug
+            - auto
+        config-file:
+            - $files
+        repository:
+            - $directories

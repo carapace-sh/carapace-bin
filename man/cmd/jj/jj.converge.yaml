@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: converge
+description: Converge divergent changes
+flags:
+    --no-interactive: Do not prompt the user for help resolving divergence
+    --revisions=*&: The search space to look for divergent revisions
+    -h, --help: Print help (see more with '--help')
+    -i, --interactive&: No-op flag to pair with --no-interactive
+    -r, --revision=*: The search space to look for divergent revisions
+completion:
+    flag:
+        color:
+            - always
+            - never
+            - debug
+            - auto
+        config-file:
+            - $files
+        repository:
+            - $directories
+documentation:
+    command: |-
+        Converge divergent changes
+
+        Attempts to resolve divergence by replacing two or more visible revisions for a given change with a single revision. `jj converge` evaluates the revset(s) given by the `--revisions` arg (or the `revsets.converge` setting if none are specified) and groups the resulting revisions by change ID. Change IDs with more than one revision are divergent.
+
+        If there is no divergence it returns successfully. If there is more than one divergent change it prompts the user to choose one. The command then applies heuristics to try to automatically come up with a good solution (i.e. a new revision) that replaces the divergent revisions. If the heuristics are inconclusive `jj converge` falls back to prompting the user. Use `--no-interactive` to print a warning instead of prompting the user.
+
+        The user may be prompted for any of the following: to merge revision descriptions, to choose parents for the solution, and/or (very rarely) to choose a revision author.
+
+        When a solution is found, the new revision replaces the divergent revisions of the specific change ID (but only those matching the revsets; if there are other visible revisions for the same change ID outside the revset, those will remain and you will still have divergence, though it will be reduced). Descendants of the divergent revisions are rebased onto the solution, and local bookmarks pointing to any divergent revision are updated to point to the solution.
+
+        Note that there may be file conflicts in the solution whether or not there were conflicts to begin with.
+
+        The modifications made by `jj converge` can be reviewed by `jj op show -p`. You can inspect the change evolution with `jj evolog`. If not satisfied with the result you can run `jj undo`.
+    flag:
+        no-interactive: |-
+            Do not prompt the user for help resolving divergence
+
+            If the command cannot solve divergence automatically it will print a warning and exit without making any changes (divergence will still be present).
+        revision: |-
+            The search space to look for divergent revisions
+
+            If no revisions are specified, this defaults to the `revsets.converge` setting.

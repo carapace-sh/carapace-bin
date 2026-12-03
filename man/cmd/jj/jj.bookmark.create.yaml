@@ -1,11 +1,16 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: create
 aliases:
     - c
 description: Create a new bookmark
 flags:
-    --to=: The bookmark's target revision
+    --to=:
+        description: The bookmark's target revision
+        default: '@'
     -h, --help: Print help (see more with '--help')
-    -r, --revision=: The bookmark's target revision
+    -r, --revision=:
+        description: The bookmark's target revision
+        default: '@'
 completion:
     flag:
         color:

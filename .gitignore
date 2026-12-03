@@ -36,6 +36,7 @@
 /docs/book
 /carapace.db
 /carapace.db.gz
+/carapace.db.zst
 /out.gif
 /custom-gcl
 /custom-gcl.exe

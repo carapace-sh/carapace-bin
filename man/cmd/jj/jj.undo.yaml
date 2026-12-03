@@ -1,6 +1,8 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: undo
 description: Undo the last operation
 flags:
+    --allow-cross-workspace: Allow undoing an operation that was performed in another workspace
     -h, --help: Print help (see more with '--help')
 completion:
     flag:
@@ -22,6 +24,8 @@ documentation:
         There is also a complementary `jj redo` command that would instead move in the direction of the future after one or more `jj undo`s.
 
         Use `jj op log` to visualize the log of past operations, including a detailed description of any past undo/redo operations. See also `jj op restore` to explicitly restore an older operation by its id (available in the operation log).
+
+        By default, `jj undo` refuses to undo an operation that was performed in another workspace, since that is usually not what you meant to undo. Pass `--allow-cross-workspace` to undo it anyway, or use `jj op revert` to revert a specific operation.
     flag:
         at-operation: |-
             Operation to load the repo at

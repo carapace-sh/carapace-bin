@@ -1,10 +1,19 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: absorb
 description: Move changes from a revision into the stack of mutable revisions
 flags:
-    --to=*: Destination revisions to absorb into
-    -f, --from=: Source revision to absorb from
+    --to=*:
+        description: Destination revisions to absorb into
+        default: mutable()
+    --tool=: Specify diff editor to be used (implies --interactive)
+    -f, --from=:
+        description: Source revision to absorb from
+        default: '@'
     -h, --help: Print help (see more with '--help')
-    -t, --into=*: Destination revisions to absorb into
+    -i, --interactive: Interactively choose which parts to absorb
+    -t, --into=*:
+        description: Destination revisions to absorb into
+        default: mutable()
 completion:
     flag:
         color:
@@ -23,6 +32,8 @@ documentation:
         Move changes from a revision into the stack of mutable revisions
 
         This command splits changes in the source revision and moves each change to the closest mutable ancestor where the corresponding lines were modified last. If the destination revision cannot be determined unambiguously, the change will be left in the source revision.
+
+        With the `--interactive` option, only the selected changes will be considered for absorption. This allows picking specific hunks to absorb (which may then be distributed across multiple ancestors). The `--tool` option can be used to select a different diff editor.
 
         The source revision will be abandoned if all changes are absorbed into the destination revisions, and if the source revision has no description.
 

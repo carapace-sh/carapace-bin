@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: evolog
 aliases:
     - obslog
@@ -11,16 +12,20 @@ flags:
     --ignore-space-change: Ignore changes in amount of whitespace when comparing lines
     --name-only: For each path, show only its path
     --reversed: Show revisions in the opposite order (older revisions first)
-    --revision=*&: Follow changes from these revisions
+    --revision=*&:
+        description: Follow changes from these revisions
+        default: '@'
     --stat: Show a histogram of the changes
     --tool=: Generate diff by external command
     --types: For each path, show only its type before and after
-    -G, --no-graph: Don't show the graph, show a flat list of revisions
+    -G, --no-graph: Show a flat list of revisions instead of a graph
     -T, --template=: Render each revision using the given template
     -h, --help: Print help (see more with '--help')
     -n, --limit=: Limit number of revisions to show
     -p, --patch: Show patch compared to the previous version of this change
-    -r, --revisions=*: Follow changes from these revisions
+    -r, --revisions=*:
+        description: Follow changes from these revisions
+        default: '@'
     -s, --summary: For each path, show only whether it was modified, added, or deleted
 completion:
     flag:
@@ -101,13 +106,13 @@ documentation:
         template: |-
             Render each revision using the given template
 
-            All 0-argument methods of the [`CommitEvolutionEntry` type] are available as keywords in the template expression. See [`jj help -k templates`] for more information.
+            All 0-argument methods of the [`CommitEvolutionEntry` type][CommitEvolutionEntry] are available as keywords in the template expression. See [`jj help -k templates`][templates] for more information.
 
             If not specified, this defaults to the `templates.evolog` setting.
 
-            [`CommitEvolutionEntry` type]: https://docs.jj-vcs.dev/latest/templates/#commitevolutionentry-type
+            [CommitEvolutionEntry]: https://docs.jj-vcs.dev/latest/templates/#commitevolutionentry-type
 
-            [`jj help -k templates`]: https://docs.jj-vcs.dev/latest/templates/
+            [templates]: https://docs.jj-vcs.dev/latest/templates/
         tool: |-
             Generate diff by external command
 

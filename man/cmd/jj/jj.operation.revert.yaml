@@ -1,7 +1,10 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: revert
 description: Create a new operation that reverts an earlier operation
 flags:
-    --what=*: What portions of the local state to restore (can be repeated)
+    --what=*:
+        description: What portions of the local state to restore (can be repeated)
+        default: repo,remote-tracking
     -h, --help: Print help (see more with '--help')
 completion:
     flag:

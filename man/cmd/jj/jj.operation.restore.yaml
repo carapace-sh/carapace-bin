@@ -1,7 +1,10 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: restore
 description: Create a new operation that restores the repo to an earlier state
 flags:
-    --what=*: What portions of the local state to restore (can be repeated)
+    --what=*:
+        description: What portions of the local state to restore (can be repeated)
+        default: repo,remote-tracking
     -h, --help: Print help (see more with '--help')
 completion:
     flag:

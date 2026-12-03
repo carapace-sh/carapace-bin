@@ -20,6 +20,7 @@ func init() {
 	bookmark_setCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
 	bookmark_setCmd.Flags().StringP("revision", "r", "@", "The bookmark's target revision")
 	bookmark_setCmd.Flags().String("to", "@", "The bookmark's target revision")
+	bookmark_setCmd.Flag("allow-backwards").Hidden = true
 	bookmarkCmd.AddCommand(bookmark_setCmd)
 
 	carapace.Gen(bookmark_setCmd).FlagCompletion(carapace.ActionMap{

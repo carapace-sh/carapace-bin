@@ -1,6 +1,8 @@
 package cmd
 
 import (
+	"strings"
+
 	"github.com/carapace-sh/carapace"
 	"github.com/carapace-sh/carapace-bridge/pkg/actions/bridge"
 	"github.com/carapace-sh/carapace-jjlex/pkg/actions/tools/jj"
@@ -9,7 +11,7 @@ import (
 
 var interdiffCmd = &cobra.Command{
 	Use:   "interdiff",
-	Short: "Show differences between the diffs of two revisions",
+	Short: "Show differences between the diffs of two revsets",
 	Run:   func(cmd *cobra.Command, args []string) {},
 }
 
@@ -18,7 +20,7 @@ func init() {
 
 	interdiffCmd.Flags().Bool("color-words", false, "Show a word-level diff with changes indicated only by color")
 	interdiffCmd.Flags().String("context", "", "Number of lines of context to show")
-	interdiffCmd.Flags().StringP("from", "f", "", "The first revision to compare (default: @)")
+	interdiffCmd.Flags().StringSliceP("from", "f", nil, "The first revision(s) to compare (default: @)")
 	interdiffCmd.Flags().Bool("git", false, "Show a Git-format diff")
 	interdiffCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
 	interdiffCmd.Flags().BoolP("ignore-all-space", "w", false, "Ignore whitespace when comparing lines")
@@ -26,7 +28,7 @@ func init() {
 	interdiffCmd.Flags().Bool("name-only", false, "For each path, show only its path")
 	interdiffCmd.Flags().Bool("stat", false, "Show a histogram of the changes")
 	interdiffCmd.Flags().BoolP("summary", "s", false, "For each path, show only whether it was modified, added, or deleted")
-	interdiffCmd.Flags().StringP("to", "t", "", "The second revision to compare (default: @)")
+	interdiffCmd.Flags().StringSliceP("to", "t", nil, "The second revision(s) to compare (default: @)")
 	interdiffCmd.Flags().String("tool", "", "Generate diff by external command")
 	interdiffCmd.Flags().Bool("types", false, "For each path, show only its type before and after")
 	rootCmd.AddCommand(interdiffCmd)
@@ -46,11 +48,19 @@ func init() {
 			}
 
 			from, to := "@", "@"
-			if fromFlag.Changed {
-				from = fromFlag.Value.String()
+			if f := interdiffCmd.Flag("from"); f.Changed {
+				vals, err := interdiffCmd.Flags().GetStringSlice("from")
+				if err != nil {
+					return carapace.ActionMessage(err.Error())
+				}
+				from = strings.Join(vals, " | ")
 			}
-			if toFlag.Changed {
-				to = toFlag.Value.String()
+			if f := interdiffCmd.Flag("to"); f.Changed {
+				vals, err := interdiffCmd.Flags().GetStringSlice("to")
+				if err != nil {
+					return carapace.ActionMessage(err.Error())
+				}
+				to = strings.Join(vals, " | ")
 			}
 			return carapace.Batch(
 				jj.ActionRevDiffs(from),

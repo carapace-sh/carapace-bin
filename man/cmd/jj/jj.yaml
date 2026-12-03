@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: jj
 description: Jujutsu (An experimental VCS)
 flags:
@@ -30,9 +31,9 @@ documentation:
     command: |-
         Jujutsu (An experimental VCS)
 
-        To get started, see the tutorial [`jj help -k tutorial`].
+        To get started, see the tutorial at [`jj help -k tutorial`][tutorial].
 
-        [`jj help -k tutorial`]: https://docs.jj-vcs.dev/latest/tutorial/
+        [tutorial]: https://docs.jj-vcs.dev/latest/tutorial/
     flag:
         at-operation: |-
             Operation to load the repo at

@@ -1,9 +1,10 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: rebase
 description: Move revisions to different parent(s)
 flags:
     --after=*: The revision(s) to insert after (can be repeated to create a merge commit)
     --before=*: The revision(s) to insert before (can be repeated to create a merge commit)
-    --destination=*&: The revision(s) to rebase onto (can be repeated to create a merge commit)
+    --destination=*: The revision(s) to rebase onto (can be repeated to create a merge commit)
     --keep-divergent: Keep divergent commits while rebasing
     --revisions=*&: Rebase the given revisions, rebasing descendants onto this revision's parent(s)
     --simplify-parents: Simplify parents of rebased commits, like `jj simplify-parents`, while rebasing them. Any parents that are ancestors of other parents will be removed

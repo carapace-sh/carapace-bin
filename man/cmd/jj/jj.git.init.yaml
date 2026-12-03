@@ -1,9 +1,11 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: init
 description: Create a new Git backed repo
 flags:
-    --colocate: Colocate the Jujutsu repo with the git repo
+    --colocate: Colocate the workspace of the Jujutsu repo with the Git repo
     --git-repo=: Specifies a path to an **existing** git repository to be used as the backing git repo for the newly created `jj` repo
-    --no-colocate: Disable colocation of the Jujutsu repo with the git repo
+    --no-colocate: Disable colocation for the workspace of the Jujutsu repo with the Git repo
+    --object-hash=: Object hash algorithm for the newly created Git repository
     -h, --help: Print help (see more with '--help')
 completion:
     flag:
@@ -16,11 +18,22 @@ completion:
             - $files
         git-repo:
             - $directories
+        object-hash:
+            - sha1
+            - sha256
         repository:
             - $directories
     positional:
         - - $directories
 documentation:
+    command: |-
+        Create a new Git backed repo.
+
+        To use an existing Git repository as the backing store, run `jj git init` from that repository's root directory. This is the usual way to start using Jujutsu in an existing Git checkout. See [colocation docs].
+
+        If the setting `git.colocate` has the value `false`, then new repositories will not be colocated. Pass `--colocate` to override this.
+
+        [colocation docs]: https://docs.jj-vcs.dev/latest/git-compatibility/#creating-a-repo-backed-by-an-existing-git-repo
     flag:
         at-operation: |-
             Operation to load the repo at
@@ -35,17 +48,15 @@ documentation:
 
             It is possible to run mutating commands when loading the repo at an earlier operation. Doing that is equivalent to having run concurrent commands starting at the earlier operation. There's rarely a reason to do that, but it is possible.
         colocate: |-
-            Colocate the Jujutsu repo with the git repo
+            Colocate the workspace of the Jujutsu repo with the Git repo
 
-            Specifies that the `jj` repo should also be a valid `git` repo, allowing the use of both `jj` and `git` commands in the same directory.
+            Specifies that the workspace of the `jj` repo should also be a valid `git` repo, allowing the use of both `jj` and `git` commands in the same directory. The workspace will contain a `.git` dir in the top-level, so regular Git tools will be able to operate on the repo.
 
-            The repository will contain a `.git` dir in the top-level. Regular Git tools will be able to operate on the repo.
+            **This is the default** (and this option has no effect) unless the [`git.colocate` config] is set to `false`.
 
-            **This is the default**, and this option has no effect, unless the [git.colocate config] is set to `false`.
+            The `--colocate` option is equivalent to `--git-repo=DESTINATION`. These options are mutually exclusive.
 
-            This option is mutually exclusive with `--git-repo`.
-
-            [git.colocate config]: https://docs.jj-vcs.dev/latest/config/#default-colocation
+            [`git.colocate` config]: https://docs.jj-vcs.dev/latest/config/#default-colocation
         config: |-
             Additional configuration options (can be repeated)
 
@@ -53,9 +64,11 @@ documentation:
         git-repo: |-
             Specifies a path to an **existing** git repository to be used as the backing git repo for the newly created `jj` repo.
 
-            If the specified `--git-repo` path happens to be the same as the `jj` repo path (both .jj and .git directories are in the same working directory), then both `jj` and `git` commands will work on the same repo. This is called a colocated workspace.
+            If the specified `--git-repo` path is the same as `DESTINATION`, then a [colocated workspace] will be created, and both `jj` and `git` commands will work on the repo. The `git.colocate` setting is ignored in this case.
 
-            This option is mutually exclusive with `--colocate`, and so if passed, turns colocation off.
+            If the specified `--git-repo` path is outside of the given `DESTINATION`, then the Jujutsu workspace will store a reference to the external Git repository (not a colocated workspace). This option is mutually exclusive with `--colocate`.
+
+            [colocated workspace]: https://docs.jj-vcs.dev/latest/git-compatibility/#colocated-jujutsugit-workspaces
         help: Print help (see a summary with '-h')
         ignore-immutable: |-
             Allow rewriting immutable commits
@@ -70,13 +83,13 @@ documentation:
 
             Loading the repository at a specific operation with `--at-operation` implies `--ignore-working-copy`.
         no-colocate: |-
-            Disable colocation of the Jujutsu repo with the git repo
+            Disable colocation for the workspace of the Jujutsu repo with the Git repo
 
             Prevent Git tools that are unaware of `jj` and regular Git commands from operating on the repo. The Git repository that stores most of the repo data will be hidden inside a sub-directory of the `.jj` directory.
 
             See [colocation docs] for some minor advantages of non-colocated workspaces.
 
-            [colocation docs]: https://docs.jj-vcs.dev/latest/git-compatibility/#colocated-jujutsugit-repos
+            [colocation docs]: https://docs.jj-vcs.dev/latest/git-compatibility/#colocated-jujutsugit-workspaces
         no-integrate-operation: |-
             Run the command as usual but don't integrate any operations
 
@@ -85,6 +98,14 @@ documentation:
             The command will print the resulting operation ID. You can pass that to e.g. `jj --at-op` to inspect the resulting repo state, or you can pass it to `jj op restore` to restore the repo to that state. You can also pass the ID to `jj op integrate` to integrate the operation.
 
             Note that this does *not* prevent side effects outside the repo. For example, `jj git push --no-integrate-operation` will still perform the push.
+        object-hash: |-
+            Object hash algorithm for the newly created Git repository.
+
+            Corresponds to `git init`'s `--object-format` option. If not given, the [git.object-hash config] determines the default value.
+
+            Note that the object hash cannot currently be changed for an existing repo, and not all code forges support SHA-256 repositories yet. See also Git's [hash-function-transition] document for an in-depth explanation of the migration towards stronger hash functions.
+
+            [git.object-hash config]: https://docs.jj-vcs.dev/latest/config/#default-object-hash-format [hash-function-transition]: https://git-scm.com/docs/hash-function-transition
         quiet: |-
             Silence non-primary command output
 

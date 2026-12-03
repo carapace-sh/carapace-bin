@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: delete
+description: Delete files from the given revision
+flags:
+    --restore-descendants: Preserve the content (not the diff) when rebasing descendants
+    -h, --help: Print help (see more with '--help')
+    -r, --revision=:
+        description: The revision to delete the files in
+        default: '@'
+completion:
+    flag:
+        color:
+            - always
+            - never
+            - debug
+            - auto
+        config-file:
+            - $files
+        repository:
+            - $directories
+    positionalany:
+        - $files
+documentation:
+    command: |-
+        Delete files from the given revision
+
+        Removes all files matched by the given filesets from the specified revision. Descendants are rebased on top of the rewritten commit.

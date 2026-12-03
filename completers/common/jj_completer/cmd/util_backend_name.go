@@ -7,7 +7,7 @@ import (
 
 var util_backend_nameCmd = &cobra.Command{
 	Use:   "name",
-	Short: "Print the name of the backend used in the current repo",
+	Short: "Print the name of the commit backend used in the current repo",
 	Run:   func(cmd *cobra.Command, args []string) {},
 }
 

@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: git
 description: Commands for working with Git remotes and the underlying Git repo
 flags:

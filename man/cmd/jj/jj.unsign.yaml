@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: unsign
 description: Drop a cryptographic signature
 flags:

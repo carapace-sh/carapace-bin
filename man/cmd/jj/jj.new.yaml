@@ -1,13 +1,18 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: new
 description: Create a new, empty change and (by default) edit it in the working copy
 flags:
     --after=*: Insert the new change after the given commit(s)
     --before=*: Insert the new change before the given commit(s)
+    --edit&: No-op flag to pair with --no-edit
     --no-edit: Do not edit the newly created change
     -A, --insert-after=*: Insert the new change after the given commit(s)
     -B, --insert-before=*: Insert the new change before the given commit(s)
+    -d=*&: ""
     -h, --help: Print help (see more with '--help')
     -m, --message=*: The change description to use
+    -o=*&: ""
+    -r=*&: ""
 completion:
     flag:
         color:
@@ -105,7 +110,6 @@ documentation:
             Example: `jj new --insert-after A --insert-before D`:
 
             ```text
-
                 D            D
                 |           / \
                 C          |   C

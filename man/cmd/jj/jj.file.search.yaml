@@ -1,9 +1,16 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: search
 description: Search for content in files
 flags:
+    --binary-as-text: Treat binary files as text, matching and printing raw bytes even if they contain null bytes
+    --name-only: Print only the paths of files that contain a match, not the matched lines
+    --skip-binary: Skip binary files entirely
     -h, --help: Print help (see more with '--help')
+    -n, --line-number: Prefix each matched line with its 1-based line number within the file
     -p, --pattern=!: The pattern to search for in a single line
-    -r, --revision=: The revision to search files in
+    -r, --revision=:
+        description: The revision to search files in
+        default: '@'
 completion:
     flag:
         color:
@@ -21,9 +28,7 @@ documentation:
     command: |-
         Search for content in files
 
-        Lists files containing the specified pattern.
-
-        This is an early version of the command. It only supports glob matching for now, it doesn't search files concurrently, and it doesn't indicate where in the file the match was found.
+        Prints each line that matches the specified pattern, prefixed by the file path. Use `--name-only` to print only the file paths.
     flag:
         at-operation: |-
             Operation to load the repo at

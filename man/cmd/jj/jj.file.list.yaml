@@ -1,9 +1,12 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: list
 description: List files in a revision
 flags:
     -T, --template=: Render each file entry using the given template
     -h, --help: Print help (see more with '--help')
-    -r, --revision=: The revision to list files in
+    -r, --revision=:
+        description: The revision to list files in
+        default: '@'
 completion:
     flag:
         color:
@@ -69,8 +72,10 @@ documentation:
         template: |-
             Render each file entry using the given template
 
-            All 0-argument methods of the [`TreeEntry` type] are available as keywords in the template expression. See [`jj help -k templates`] for more information.
+            All 0-argument methods of the [`TreeEntry` type][TreeEntry] are available as keywords in the template expression. See [`jj help -k templates`][templates] for more information.
 
-            [`TreeEntry` type]: https://docs.jj-vcs.dev/latest/templates/#treeentry-type
+            The default template can be set by the `templates.file_list` setting.
 
-            [`jj help -k templates`]: https://docs.jj-vcs.dev/latest/templates/
+            [TreeEntry]: https://docs.jj-vcs.dev/latest/templates/#treeentry-type
+
+            [templates]: https://docs.jj-vcs.dev/latest/templates/

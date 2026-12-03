@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: colocation
 description: Manage Jujutsu repository colocation with Git
 flags:

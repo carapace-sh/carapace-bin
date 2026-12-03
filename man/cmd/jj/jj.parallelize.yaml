@@ -1,7 +1,9 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: parallelize
 description: Parallelize revisions by making them siblings
 flags:
     -h, --help: Print help (see more with '--help')
+    -r=*&: ""
 completion:
     flag:
         color:

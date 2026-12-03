@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: diffedit
 description: Touch up the content changes in a revision with a diff editor
 flags:

@@ -1,7 +1,7 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: add
 description: Add a Git remote
 flags:
-    --fetch-tags=: Configure when to fetch tags
     --push-url=: The URL used for push
     -h, --help: Print help (see more with '--help')
 completion:
@@ -13,10 +13,6 @@ completion:
             - auto
         config-file:
             - $files
-        fetch-tags:
-            - "all\tAlways fetch all tags"
-            - "included\tOnly fetch tags that point to objects that are already being transmitted"
-            - "none\tDo not fetch any tags"
         repository:
             - $directories
 documentation:

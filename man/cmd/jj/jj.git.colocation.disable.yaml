@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: disable
 description: Convert into a non-colocated Jujutsu/Git repository
 flags:

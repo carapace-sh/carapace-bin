@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: show
 description: Show changes to the repository in an operation
 flags:
@@ -12,7 +13,7 @@ flags:
     --stat: Show a histogram of the changes
     --tool=: Generate diff by external command
     --types: For each path, show only its type before and after
-    -G, --no-graph: Don't show the graph, show a flat list of modified changes
+    -G, --no-graph: Show a flat list of modified changes instead of a graph
     -T, --template=: Render the operation using the given template
     -h, --help: Print help (see more with '--help')
     -p, --patch: Show patch of modifications to changes
@@ -92,11 +93,13 @@ documentation:
         template: |-
             Render the operation using the given template
 
-            You can specify arbitrary template expressions using the [built-in keywords]. See [`jj help -k templates`] for more information.
+            All 0-argument methods of the [`Operation` type][Operation] are available as keywords in the template expression. See [`jj help -k templates`][templates] for more information.
 
-            [built-in keywords]: https://docs.jj-vcs.dev/latest/templates/#operation-keywords
+            If not specified, this defaults to the `templates.op_show` setting.
 
-            [`jj help -k templates`]: https://docs.jj-vcs.dev/latest/templates/
+            [Operation]: https://docs.jj-vcs.dev/latest/templates/#operation-type
+
+            [templates]: https://docs.jj-vcs.dev/latest/templates/
         tool: |-
             Generate diff by external command
 

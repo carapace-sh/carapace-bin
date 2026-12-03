@@ -1,14 +1,18 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: clone
 description: Create a new repo backed by a clone of a Git repo
 flags:
     --bookmark=*&: Name of the branch to fetch and use as the parent of the working-copy change (can be repeated)
     --colocate: Colocate the Jujutsu repo with the git repo
     --depth=: Create a shallow clone of the given depth
-    --fetch-tags=: Configure when to fetch tags
     --no-colocate: Disable colocation of the Jujutsu repo with the git repo
-    --remote=: Name of the newly created remote
+    --object-hash=: Object hash algorithm for the local Git repository
+    --remote=:
+        description: Name of the newly created remote
+        default: origin
     -b, --branch=*: Name of the branch to fetch and use as the parent of the working-copy change (can be repeated)
     -h, --help: Print help (see more with '--help')
+    -t, --tag=*: Fetch only some of the tags (can be repeated)
 completion:
     flag:
         color:
@@ -18,10 +22,9 @@ completion:
             - auto
         config-file:
             - $files
-        fetch-tags:
-            - "all\tAlways fetch all tags"
-            - "included\tOnly fetch tags that point to objects that are already being transmitted"
-            - "none\tDo not fetch any tags"
+        object-hash:
+            - sha1
+            - sha256
         repository:
             - $directories
     positional:
@@ -88,7 +91,7 @@ documentation:
 
             See [colocation docs] for some minor advantages of non-colocated workspaces.
 
-            [colocation docs]: https://docs.jj-vcs.dev/latest/git-compatibility/#colocated-jujutsugit-repos
+            [colocation docs]: https://docs.jj-vcs.dev/latest/git-compatibility/#colocated-jujutsugit-workspaces
         no-integrate-operation: |-
             Run the command as usual but don't integrate any operations
 
@@ -97,6 +100,16 @@ documentation:
             The command will print the resulting operation ID. You can pass that to e.g. `jj --at-op` to inspect the resulting repo state, or you can pass it to `jj op restore` to restore the repo to that state. You can also pass the ID to `jj op integrate` to integrate the operation.
 
             Note that this does *not* prevent side effects outside the repo. For example, `jj git push --no-integrate-operation` will still perform the push.
+        object-hash: |-
+            Object hash algorithm for the local Git repository.
+
+            If not given, the remote's hash algorithm is used. Git can't report the hash algorithm of an empty remote yet, so in that case the [git.object-hash config] is used, which defaults to SHA-1.
+
+            If given, it must match the remote's hash algorithm, or the clone fails.
+
+            See also Git's [hash-function-transition] document for an in-depth explanation of the migration towards stronger hash functions.
+
+            [git.object-hash config]: https://docs.jj-vcs.dev/latest/config/#default-object-hash-format [hash-function-transition]: https://git-scm.com/docs/hash-function-transition
         quiet: |-
             Silence non-primary command output
 

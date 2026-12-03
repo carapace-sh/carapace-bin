@@ -1,5 +1,6 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: interdiff
-description: Show differences between the diffs of two revisions
+description: Show differences between the diffs of two revsets
 flags:
     --color-words: Show a word-level diff with changes indicated only by color
     --context=: Number of lines of context to show
@@ -9,10 +10,10 @@ flags:
     --tool=: Generate diff by external command
     --types: For each path, show only its type before and after
     -b, --ignore-space-change: Ignore changes in amount of whitespace when comparing lines
-    -f, --from=: 'The first revision to compare (default: @)'
+    -f, --from=*: 'The first revision(s) to compare (default: @)'
     -h, --help: Print help (see more with '--help')
     -s, --summary: For each path, show only whether it was modified, added, or deleted
-    -t, --to=: 'The second revision to compare (default: @)'
+    -t, --to=*: 'The second revision(s) to compare (default: @)'
     -w, --ignore-all-space: Ignore whitespace when comparing lines
 completion:
     flag:
@@ -29,9 +30,9 @@ completion:
         - $files
 documentation:
     command: |-
-        Show differences between the diffs of two revisions
+        Show differences between the diffs of two revsets
 
-        This is like running `jj diff -r` on each change, then comparing those results. It answers: "How do the modifications introduced by revision A differ from the modifications introduced by revision B?"
+        This is like running `jj diff -r` on each side, then comparing those results. It answers: "How do the modifications introduced by revision A differ from the modifications introduced by revision B?"
 
         For example, if two changes both add a feature but implement it differently, `jj interdiff --from @- --to other` shows what one implementation adds or removes that the other doesn't.
 
@@ -43,7 +44,9 @@ documentation:
 
         Technically, this works by rebasing `--from` onto `--to`'s parents and comparing the result to `--to`.
 
-        To see the changes throughout the whole evolution of a change instead of between just two revisions, use `jj evolog -p` instead.
+        `--from` and `--to` may also resolve to multiple revisions; each side is then treated as if its revisions were squashed into a single revision first. For example, if revisions `A::B` were rebased and modified to `C::D`, then `jj interdiff --from A::B --to C::D` shows how the changes evolved. Multiple heads and/or roots are supported, but gaps in the revsets are not supported (e.g. `--from 'A|C'` in a linear chain `A::C`).
+
+        To see the changes throughout the whole evolution of a single change instead, use `jj evolog --patch`.
     flag:
         at-operation: |-
             Operation to load the repo at

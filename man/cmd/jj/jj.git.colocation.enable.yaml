@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: enable
 description: Convert into a colocated Jujutsu/Git repository
 flags:

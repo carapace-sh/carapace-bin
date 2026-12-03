@@ -1,12 +1,15 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: move
 aliases:
     - m
 description: Move existing bookmarks to target revision
 flags:
-    -B, --allow-backwards: Allow moving bookmarks backwards or sideways
+    -B, --allow-backwards&: Allow moving bookmarks backwards or sideways
     -f, --from=*: Move bookmarks from the given revisions
     -h, --help: Print help (see more with '--help')
-    -t, --to=: Move bookmarks to this revision
+    -t, --to=:
+        description: Move bookmarks to this revision
+        default: '@'
 completion:
     flag:
         color:

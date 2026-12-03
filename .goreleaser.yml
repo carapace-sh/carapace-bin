@@ -3,9 +3,9 @@ before:
   hooks:
     - go mod download
     - go generate ./cmd/...
-    - carapace-man compile man carapace.db.gz
-    - sh -c 'JJLEX_VERSION="$(go list -m github.com/carapace-sh/carapace-jjlex | tr " " "\n" | tail -1 | sed "s/^v//")" && curl -fsSL -o /tmp/jj.db.gz "https://github.com/carapace-sh/carapace-jjlex/releases/download/v${JJLEX_VERSION}/jj.db.gz"'
-    - carapace-man compile /tmp/jj.db.gz carapace.db.gz --amend
+    - carapace-man compile man carapace.db.zst
+    - sh -c 'JJLEX_VERSION="$(go list -m github.com/carapace-sh/carapace-jjlex | tr " " "\n" | tail -1 | sed "s/^v//")" && curl -fsSL -o /tmp/jj.db.zst "https://github.com/carapace-sh/carapace-jjlex/releases/download/v${JJLEX_VERSION}/jj.db.zst"'
+    - carapace-man compile /tmp/jj.db.zst carapace.db.zst --amend
 builds:
   - id: default
     env:
@@ -54,7 +54,7 @@ archives:
     #     dst: .
 release:
   extra_files:
-    - glob: ./carapace.db.gz
+    - glob: ./carapace.db.zst
 
 homebrew_casks:
   -
