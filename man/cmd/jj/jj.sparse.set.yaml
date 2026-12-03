@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: set
 description: Update the patterns that are present in the working copy
 flags:

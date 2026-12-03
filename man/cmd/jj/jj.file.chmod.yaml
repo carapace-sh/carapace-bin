@@ -1,8 +1,11 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: chmod
 description: Sets or removes the executable bit for paths in the repo
 flags:
     -h, --help: Print help (see more with '--help')
-    -r, --revision=: The revision to update
+    -r, --revision=:
+        description: The revision to update
+        default: '@'
 completion:
     flag:
         color:

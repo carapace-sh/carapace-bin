@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: untrack
+description: Stop tracking given remote tags
+flags:
+    --remote=*: Remote names to untrack
+    -h, --help: Print help (see more with '--help')
+completion:
+    flag:
+        color:
+            - always
+            - never
+            - debug
+            - auto
+        config-file:
+            - $files
+        repository:
+            - $directories
+documentation:
+    command: |-
+        Stop tracking given remote tags
+
+        An untracked remote tag is just a pointer to the last-fetched remote tag. It won't be imported as a local tag on future pulls.
+    flag:
+        remote: |-
+            Remote names to untrack
+
+            By default, the specified pattern matches remote names with glob syntax. You can also use other [string pattern syntax].
+
+            If no remote names are given, all remote tags matching the tag names will be untracked.
+
+            [string pattern syntax]: https://docs.jj-vcs.dev/latest/revsets/#string-patterns

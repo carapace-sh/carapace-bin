@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: diff
+description: Compare two files on disk
+flags:
+    --color-words: Show a word-level diff with changes indicated only by color
+    --context=: Number of lines of context to show
+    --git: Show a Git-format diff
+    --name-only&: For each path, show only its path
+    --stat&: Show a histogram of the changes
+    --tool=: Generate diff by external command
+    --types&: For each path, show only its type before and after
+    -b, --ignore-space-change: Ignore changes in amount of whitespace when comparing lines
+    -h, --help: Print help (see more with '--help')
+    -s, --summary&: For each path, show only whether it was modified, added, or deleted
+    -w, --ignore-all-space: Ignore whitespace when comparing lines
+completion:
+    flag:
+        color:
+            - always
+            - never
+            - debug
+            - auto
+        config-file:
+            - $files
+        repository:
+            - $directories
+    positional:
+        - - $files
+        - - $files
+documentation:
+    flag:
+        name-only: |-
+            For each path, show only its path
+
+            Typically useful for shell commands like: `jj diff -r @- --name-only | xargs perl -pi -e's/OLD/NEW/g`
+        tool: |-
+            Generate diff by external command
+
+            A builtin format can also be specified as `:<name>`. For example, `--tool=:git` is equivalent to `--git`.
+        types: |-
+            For each path, show only its type before and after
+
+            The diff is shown as two letters. The first letter indicates the type before and the second letter indicates the type after. '-' indicates that the path was not present, 'F' represents a regular file, `L' represents a symlink, 'C' represents a conflict, and 'G' represents a Git submodule.

@@ -1,12 +1,17 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: set
 aliases:
     - s
 description: Create or update tags
 flags:
     --allow-move: Allow moving existing tags
-    --to=: Target revision to point to
+    --to=:
+        description: Target revision to point to
+        default: '@'
     -h, --help: Print help (see more with '--help')
-    -r, --revision=: Target revision to point to
+    -r, --revision=:
+        description: Target revision to point to
+        default: '@'
 completion:
     flag:
         color:

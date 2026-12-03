@@ -1,8 +1,10 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: edit
 aliases:
     - e
 description: Start an editor on a jj config file
 flags:
+    --file=: Target the config file specified by the given path
     --repo: Target the repo-level config
     --user: Target the user-level config
     --workspace: Target the workspace-level config
@@ -15,6 +17,8 @@ completion:
             - debug
             - auto
         config-file:
+            - $files
+        file:
             - $files
         repository:
             - $directories
@@ -40,6 +44,14 @@ documentation:
             Additional configuration options (can be repeated)
 
             The name should be specified as TOML dotted keys. The value should be specified as a TOML expression. If string value isn't enclosed by any TOML constructs (such as array notation), quotes can be omitted.
+        file: |-
+            Target the config file specified by the given path
+
+            The path must point to a valid configuration file location recognized by Jujutsu (such as a user/repo/workspace config, a file inside a `conf.d/` directory, or any file loaded via system configs, `$JJ_CONFIG`, or `--config-file`).
+
+            Unlike the global `--config-file` option (which loads an extra config file when running commands), this option specifies which file to inspect, edit, or modify on disk.
+
+            If the file does not exist, commands like `set` and `edit` will create it and any missing parent directories.
         help: Print help (see a summary with '-h')
         ignore-immutable: |-
             Allow rewriting immutable commits

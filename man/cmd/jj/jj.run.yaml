@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: run
+description: Run a command across a set of revisions.
+flags:
+    --clean: Delete each working copy before running the command
+    --ignore-changes: Run the command without rewriting any commits
+    --ignore-errors: Continue with remaining revisions when a command's exit code indicates failure
+    --keep-changes: Keep any changes made by the command, even on failure
+    --passthrough: Pass through stdout and stderr directly to the terminal
+    --restore-descendants: Preserve the content (not the diff) when rebasing descendants
+    --revisions=*&: The revisions to change
+    --root: Run the command from the working-copy root in each commit instead of from the subdirectory `jj run` was invoked from
+    --sparse-patterns=:
+        description: How to handle sparse patterns when running the command. This is controlled per `jj run` invocation
+        default: copy
+    -h, --help: Print help (see more with '--help')
+    -j, --jobs=: How many processes should run in parallel
+    -r, --revision=*: The revisions to change
+    -x&: A no-op option to match the interface of `git rebase -x`
+completion:
+    flag:
+        color:
+            - always
+            - never
+            - debug
+            - auto
+        config-file:
+            - $files
+        repository:
+            - $directories
+        sparse-patterns:
+            - "copy\tCopy all sparse patterns from the current workspace"
+            - "full\tInclude all files in the new workspace"
+            - "empty\tClear all files from the workspace (it will be empty)"
+documentation:
+    command: |-
+        Run a command across a set of revisions.
+
+        Checks out each revision in an isolated working copy, runs the command, then
+        amends the revision with the resulting working copy. By default, descendants
+        are rebased on top of the amended revisions, propagating the diff. Use
+        `--restore-descendants` to keep descendants' content unchanged instead, or
+        `--ignore-changes` to run the command without rewriting any commits.
+
+        The command is executed with the following environment variables set:
+
+        - JJ_CHANGE_ID
+        - JJ_COMMIT_ID
+        - JJ_WORKSPACE_ROOT
+
+        ### Example
+
+        ```shell
+        # Run pre-commit on your local work
+        $ jj run -j 4 -- pre-commit run .github/pre-commit.yaml
+        ```
+    flag:
+        clean: |-
+            Delete each working copy before running the command
+
+            By default `jj run` reuses working copies between invocations so build artifacts are preserved. With `--clean`, every commit starts from a freshly checked-out tree.
+        ignore-changes: |-
+            Run the command without rewriting any commits.
+
+            Each revision is checked out and the command is executed, but changes made to the working copy are discarded. Useful for read-only checks (tests, linters).
+
+            This option permits running on immutable commits without passing `--ignore-immutable`.
+        ignore-errors: |-
+            Continue with remaining revisions when a command's exit code indicates failure
+
+            Any changes made by a failed command will not be saved (unless --keep-changes is specified), but changes from successful commands are still applied atomically at the end.
+
+            If a command fails, keep its changes and continue with the remaining revisions. `jj run` exits with an error if any command failed, unless --ignore-errors is also specified.
+        jobs: |-
+            How many processes should run in parallel
+
+            Overrides the `run.jobs` config setting. Defaults to 1 if neither is set.
+        keep-changes: |-
+            Keep any changes made by the command, even on failure
+
+            Any changes made by a failed command will be kept as if the command succeeded. However, the exit code of the failed command will still impact the exit code of `jj run`.
+        passthrough: |-
+            Pass through stdout and stderr directly to the terminal
+
+            The command's stdout and stderr are connected directly to the terminal (instead of being captured), so programs that behave differently on a TTY (e.g. colored output, progress bars) work as expected. Stdin is not inherited. Only one job is allowed since parallel jobs would interleave their output.
+        sparse-patterns: |-
+            How to handle sparse patterns when running the command. This is controlled per `jj run` invocation.
+
+            If sparse patterns were inherited in a run and a subsequent run is passed `--sparse-args full`, but no `--clean`, then the command will run in fully materialized workspace together with all artifacts left from the previous run.

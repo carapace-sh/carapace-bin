@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: list
 aliases:
     - l
@@ -45,9 +46,9 @@ documentation:
 
         By default, a tracked remote bookmark will be included only if its target is different from the local target. An untracked remote bookmark won't be listed. For a conflicted bookmark (both local and remote), old target revisions are preceded by a "-" and new target revisions are preceded by a "+".
 
-        See [`jj help -k bookmarks`] for more information.
+        See [`jj help -k bookmarks`][bookmarks] for more information.
 
-        [`jj help -k bookmarks`]: https://docs.jj-vcs.dev/latest/bookmarks
+        [bookmarks]: https://docs.jj-vcs.dev/latest/bookmarks
     flag:
         at-operation: |-
             Operation to load the repo at
@@ -117,11 +118,13 @@ documentation:
         template: |-
             Render each bookmark using the given template
 
-            All 0-argument methods of the [`CommitRef` type] are available as keywords in the template expression. See [`jj help -k templates`] for more information.
+            All 0-argument methods of the [`CommitRef` type][CommitRef] are available as keywords in the template expression. See [`jj help -k templates`][templates] for more information.
 
-            [`CommitRef` type]: https://docs.jj-vcs.dev/latest/templates/#commitref-type
+            The default template can be set by the `templates.bookmark_list` setting.
 
-            [`jj help -k templates`]: https://docs.jj-vcs.dev/latest/templates/
+            [CommitRef]: https://docs.jj-vcs.dev/latest/templates/#commitref-type
+
+            [templates]: https://docs.jj-vcs.dev/latest/templates/
         tracked: |-
             Show tracked remote bookmarks only
 

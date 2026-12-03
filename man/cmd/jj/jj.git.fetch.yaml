@@ -1,12 +1,14 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: fetch
 description: Fetch from a Git remote
 flags:
     --all-remotes: Fetch from all remotes
     --bookmark=*&: Name of the branch to fetch (can be repeated)
     --remote=*: The remote to fetch from (only named remotes are supported, can be repeated)
-    --tracked: Fetch only tracked bookmarks
+    --tracked: Fetch only tracked bookmarks and tags
     -b, --branch=*: Name of the branch to fetch (can be repeated)
     -h, --help: Print help (see more with '--help')
+    -t, --tag=*: Fetch only some of the tags (can be repeated)
 completion:
     flag:
         color:
@@ -25,6 +27,8 @@ documentation:
         If no remotes are specified, fetches the remotes specified by the `git.fetch` setting. If that is not configured and there are multiple remotes, the remote named "origin" will be used.
 
         If no branches nor tags are specified, fetches bookmarks and tags specified by the `remotes.<name>.fetch-bookmarks`/`fetch-tags` settings. If `remotes.<name>.fetch-bookmarks` is not configured, the default fetch refspecs for the selected remotes are read from the Git configuration.
+
+        Commits that are no longer reachable from any branch on the remote will be considered abandoned by the remote, and will be abandoned in the local repo to match the remote. Set `git.abandon-unreachable-commits` to `false` to disable this behavior.
 
         If a working-copy commit gets abandoned, it will be given a new, empty commit. This is true in general; it is not specific to this command.
     flag:
@@ -96,6 +100,6 @@ documentation:
 
             [logical operators]: https://docs.jj-vcs.dev/latest/revsets/#string-patterns
         tracked: |-
-            Fetch only tracked bookmarks
+            Fetch only tracked bookmarks and tags
 
-            This fetches only bookmarks that are already tracked from the specified remote(s).
+            This fetches only bookmarks and tags that are already tracked from the specified remote(s).

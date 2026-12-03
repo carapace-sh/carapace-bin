@@ -1,17 +1,20 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: show
-description: Show commit description and changes in a revision
+description: Show revision metadata and diff
 flags:
     --color-words: Show a word-level diff with changes indicated only by color
     --context=: Number of lines of context to show
     --git: Show a Git-format diff
     --name-only: For each path, show only its path
     --no-patch: Do not show the patch
+    --reversed: Show revisions in the opposite order (older revisions first)
     --stat: Show a histogram of the changes
     --tool=: Generate diff by external command
     --types: For each path, show only its type before and after
-    -T, --template=: Render a revision using the given template
+    -T, --template=: Render each revision using the given template
     -b, --ignore-space-change: Ignore changes in amount of whitespace when comparing lines
     -h, --help: Print help (see more with '--help')
+    -r=*&: ""
     -s, --summary: For each path, show only whether it was modified, added, or deleted
     -w, --ignore-all-space: Ignore whitespace when comparing lines
 completion:
@@ -79,13 +82,15 @@ documentation:
 
             By default, Jujutsu searches for the closest .jj/ directory in an ancestor of the current working directory.
         template: |-
-            Render a revision using the given template
+            Render each revision using the given template
 
-            You can specify arbitrary template expressions using the [built-in keywords]. See [`jj help -k templates`] for more information.
+            All 0-argument methods of the [`Commit` type][Commit] are available as keywords in the template expression. See [`jj help -k templates`][templates] for more information.
 
-            [built-in keywords]: https://docs.jj-vcs.dev/latest/templates/#commit-keywords
+            If not specified, this defaults to the `templates.show` setting.
 
-            [`jj help -k templates`]: https://docs.jj-vcs.dev/latest/templates/
+            [Commit]: https://docs.jj-vcs.dev/latest/templates/#commit-type
+
+            [templates]: https://docs.jj-vcs.dev/latest/templates/
         tool: |-
             Generate diff by external command
 

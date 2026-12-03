@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: duplicate
 description: Create new changes with the same content as existing ones
 flags:
@@ -9,6 +10,7 @@ flags:
     -d=*: The revision(s) to duplicate onto (can be repeated to create a merge commit)
     -h, --help: Print help (see more with '--help')
     -o, --onto=*: The revision(s) to duplicate onto (can be repeated to create a merge commit)
+    -r=*&: ""
 completion:
     flag:
         color:

@@ -1,9 +1,14 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: add
 description: Add a workspace
 flags:
+    --colocate: Create a corresponding Git worktree for this workspace
     --name=: A name for the workspace
+    --no-colocate: Do not create a Git worktree for this workspace
     --revisions=*&: A list of parent revisions for the working-copy commit of the newly created workspace. You may specify nothing, or any number of parents
-    --sparse-patterns=: How to handle sparse patterns when creating a new workspace
+    --sparse-patterns=:
+        description: How to handle sparse patterns when creating a new workspace
+        default: copy
     -h, --help: Print help (see more with '--help')
     -m, --message=*: The change description to use
     -r, --revision=*: A list of parent revisions for the working-copy commit of the newly created workspace. You may specify nothing, or any number of parents
@@ -42,6 +47,12 @@ documentation:
             When loading the repo at an earlier operation, the working copy will be ignored, as if `--ignore-working-copy` had been specified.
 
             It is possible to run mutating commands when loading the repo at an earlier operation. Doing that is equivalent to having run concurrent commands starting at the earlier operation. There's rarely a reason to do that, but it is possible.
+        colocate: |-
+            Create a corresponding Git worktree for this workspace
+
+            By default, a Git worktree is created when the current workspace is colocated and the [git.colocate config] is `true`.
+
+            [git.colocate config]: https://docs.jj-vcs.dev/latest/config/#default-colocation
         config: |-
             Additional configuration options (can be repeated)
 
@@ -84,6 +95,6 @@ documentation:
         revision: |-
             A list of parent revisions for the working-copy commit of the newly created workspace. You may specify nothing, or any number of parents.
 
-            If no revisions are specified, the new workspace will be created, and its working-copy commit will exist on top of the parent(s) of the working-copy commit in the current workspace, i.e. they will share the same parent(s).
+            If no revisions are specified, this defaults to the `revsets.workspace-add` setting, or `heads(::@ & immutable())` if it is not set. The revset is evaluated in the current workspace, so with the default setting, the new working-copy commit will be created on top of the closest immutable ancestors of the current working-copy commit. That way, the workspaces don't share any mutable commits, which reduces the risk of making one of them stale or causing divergence when rewriting commits from the other.
 
             If any revisions are specified, the new workspace will be created, and the new working-copy commit will be created with all these revisions as parents, i.e. the working-copy commit will exist as if you had run `jj new r1 r2 r3 ...`.

@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: list
 description: List workspaces
 flags:
@@ -66,8 +67,10 @@ documentation:
         template: |-
             Render each workspace using the given template
 
-            All 0-argument methods of the [`WorkspaceRef` type] are available as keywords in the template expression. See [`jj help -k templates`] for more information.
+            All 0-argument methods of the [`WorkspaceRef` type][WorkspaceRef] are available as keywords in the template expression. See [`jj help -k templates`][templates] for more information.
 
-            [`WorkspaceRef` type]: https://docs.jj-vcs.dev/latest/templates/#workspaceref-type
+            The default template can be set by the `templates.workspace_list` setting.
 
-            [`jj help -k templates`]: https://docs.jj-vcs.dev/latest/templates/
+            [WorkspaceRef]: https://docs.jj-vcs.dev/latest/templates/#workspaceref-type
+
+            [templates]: https://docs.jj-vcs.dev/latest/templates/

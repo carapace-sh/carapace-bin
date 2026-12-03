@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: upload
 description: Upload changes to Gerrit for code review, or update existing changes
 flags:
@@ -5,29 +6,29 @@ flags:
     --custom=*: Send the following custom keyed values to Gerrit (can be repeated)
     --deadline=: The deadline after which the push should be aborted
     --edit: Push the change as a change edit
-    --hashtag=*: Applies a hashtag to the change (can be repeated)
+    --hashtag=*: Apply a hashtag to the change (can be repeated)
     --ignore-attention-set: Do not modify the attention set upon uploading
     --merged: Create a new change, even if the change has already been merged
-    --no-publish-comments: Disables publishing of any draft comments for the given change
+    --no-publish-comments: Do not publish draft comments for the given change
     --notify=: Who to email notifications to (defaults to all)
-    --private: Marks the change as private
-    --publish-comments: Publishes any draft comments for the given change
-    --ready: Unmarks the change as WIP (work in progress)
+    --private: Mark the change as private
+    --publish-comments: Publish draft comments for the given change
+    --ready: Mark the change as ready (no longer work in progress)
     --remote=: The Gerrit remote to push to
-    --remove-private: Unmarks the change as private
+    --remove-private: Unmark the change as private
     --reviewer=*: Add these emails as a reviewer (can be repeated)
-    --revisions=*&: The revset, selecting which revisions are sent in to Gerrit
     --skip-validation: When --submit is provided, skip performing validations
     --submit: Directly submit the changes, bypassing code review
-    --topic=: Applies a topic to the change
+    --topic=: Apply a topic to the change
     --trace=: For debugging Gerrit
-    --wip: Marks the change as WIP (work in progress)
+    --wip: Mark the change as WIP (work in progress)
     -b, --remote-branch=: The location where your changes are intended to land
     -h, --help: Print help (see more with '--help')
     -l, --label=*: Add the following labels configured by Gerrit (can be repeated)
-    -m, --message=: A patch set description for the new patch set
-    -n, --dry-run: Do not actually push the changes to Gerrit
-    -r, --revision=*: The revset, selecting which revisions are sent in to Gerrit
+    -m, --message=: The description for the patch set
+    -n, --dry-run: Only display what will change on the remote; do not push changes to Gerrit
+    -o, --option=*: Send a `git push -o` option (can be repeated)
+    -r, --revision=*: The revisions to upload to Gerrit
 completion:
     flag:
         color:
@@ -46,15 +47,40 @@ completion:
             - $directories
 documentation:
     command: |-
-        Upload changes to Gerrit for code review, or update existing changes.
+        Upload changes to Gerrit for code review, or update existing changes
 
-        Uploading in a set of revisions to Gerrit creates a single "change" for each revision included in the revset. These changes are then available for review on your Gerrit instance.
+        Uploading a set of revisions to Gerrit creates a single "change" for each
+        revision included in the revset and all their ancestors that are not
+        already on the remote. These changes will then be available for review on
+        your Gerrit instance. All of the uploaded revisions must be mutable.
 
-        Note: The Gerrit commit Id may not match that of your local commit Id, since we add a `Change-Id` footer to the commit message if one does not already exist. This ID is based off the jj Change-Id, but is not the same.
+        If a change already exists for a given revision (i.e. it contains the
+        same `Change-Id`), this command will update the contents of the existing
+        change to match.
 
-        If a change already exists for a given revision (i.e. it contains the same `Change-Id`), this command will update the contents of the existing change to match.
+        Note: Any commit in the given revset that does not have a `Change-Id`
+        trailer will have one generated based on the Jujutsu change ID. This trailer
+        is only added to the uploaded commit, which means the resulting commit ID
+        uploaded to Gerrit may not match your local commit ID. As a result, you may
+        encounter divergence when you fetch a merged change into your local repo. To
+        address this, you can abandon your local change or rebase it on top of trunk
+        with `jj rebase --skip-emptied ...`, which will resolve the divergence.
+        Alternatively, you can add the following to your Jujutsu config to add
+        `Change-Id` trailers to your local commits automatically before `jj gerrit
+        upload` does:
+        ```toml
+        [templates]
+        commit_trailers = '''
+        if(
+          !trailers.contains_key("Change-Id"),
+          format_gerrit_change_id_trailer(self)
+        )
+        '''
+        ```
 
-        Note: this command takes 1-or-more revsets arguments, each of which can resolve to multiple revisions; so you may post trees or ranges of commits to Gerrit for review all at once.
+        Also see the [Jujutsu docs on Gerrit].
+
+        [Jujutsu docs on Gerrit]: https://docs.jj-vcs.dev/latest/gerrit
     flag:
         at-operation: |-
             Operation to load the repo at
@@ -79,11 +105,13 @@ documentation:
         edit: |-
             Push the change as a change edit
 
-            To push a change edit the underlying change need to already exist on the gerrit server. Change edits don't immediately create a new patchset, but need to be published from the web UI first. There can only be one edit for each change. Pushing a new change edit will replace the previous one.
+            To push a change edit the underlying change needs to already exist on the Gerrit server. Change edits don't immediately create a new patch set, but need to be published from the web UI first. There can only be one edit for each change. Pushing a new change edit will replace the previous one.
         hashtag: |-
-            Applies a hashtag to the change (can be repeated)
+            Apply a hashtag to the change (can be repeated)
 
-            See https://gerrit-review.googlesource.com/Documentation/intro-user.html#hashtags. Hashtags are freeform strings associated with a change, like on social media platforms. Similar to topics, hashtags can be used to group related changes together, and to search using the hashtag: operator. Unlike topics, a change can have multiple hashtags, and they are only used for informational grouping. Changes with the same hashtags are not necessarily submitted together.
+            Hashtags are freeform strings associated with a change, like on social media platforms. Similar to topics, hashtags can be used to group related changes together, and to search using the `hashtag:` operator. Unlike topics, a change can have multiple hashtags, and they are only used for informational grouping. Changes with the same hashtags are not necessarily submitted together.
+
+            See https://gerrit-review.googlesource.com/Documentation/intro-user.html#hashtags.
         help: Print help (see a summary with '-h')
         ignore-immutable: |-
             Allow rewriting immutable commits
@@ -100,7 +128,15 @@ documentation:
         label: |-
             Add the following labels configured by Gerrit (can be repeated)
 
-            Gerrit silently ignores labels not present on your gerrit host. Defaults to +1 if no value is set. Eg. --label=Commit-Queue will set the Commit-Queue label to +1. Eg. --label=Commit-Queue+2 will set it to +2.
+            Each label can have a suffix of the value to set, such as "+2". The
+            default is "+1" if no value is set.
+
+            Note that Gerrit silently ignores labels not present on your Gerrit
+            host.
+
+            Examples:
+            - `--label=Commit-Queue` will set the `Commit-Queue` label to +1.
+            - `--label=Commit-Queue+2` will set it to +2.
         no-integrate-operation: |-
             Run the command as usual but don't integrate any operations
 
@@ -110,11 +146,11 @@ documentation:
 
             Note that this does *not* prevent side effects outside the repo. For example, `jj git push --no-integrate-operation` will still perform the push.
         no-publish-comments: |-
-            Disables publishing of any draft comments for the given change
+            Do not publish draft comments for the given change
 
             This is only useful if the user has configured Gerrit to publish comments by default.
         private: |-
-            Marks the change as private
+            Mark the change as private
 
             See https://gerrit-review.googlesource.com/Documentation/intro-user.html#private-changes.
         quiet: |-
@@ -126,30 +162,32 @@ documentation:
         remote: |-
             The Gerrit remote to push to
 
-            Can be configured with the `gerrit.default-remote` repository option as well. This is typically a full SSH URL for your Gerrit instance.
+            This can point to any configured Git remote, or can be a full SSH URL. The default is the `gerrit.default-remote` setting.
         remote-branch: |-
             The location where your changes are intended to land
 
-            This should be a branch on the remote. Can be configured with the `gerrit.default-remote-branch` repository option.
+            This should be a branch on the remote. The default is the `gerrit.default-remote-branch` setting.
         repository: |-
             Path to repository to operate on
 
             By default, Jujutsu searches for the closest .jj/ directory in an ancestor of the current working directory.
         revision: |-
-            The revset, selecting which revisions are sent in to Gerrit
+            The revisions to upload to Gerrit
 
-            This can be any arbitrary set of commits. Note that when you push a commit at the head of a stack, all ancestors are pushed too. This means that `jj gerrit upload -r foo` is equivalent to `jj gerrit upload -r 'mutable()::foo`.
+            All mutable ancestors of specified revisions will also be pushed. This means that `jj gerrit upload -r foo` is equivalent to `jj gerrit upload -r 'mutable()::foo'`.
 
-            If this is not provided, it will check whether @ has a description. * If it does, it will upload @ * Otherwise, it will upload @-
+            If this is not provided, `@` will be uploaded if it has a description, and `@-` will be uploaded otherwise.
         topic: |-
-            Applies a topic to the change
+            Apply a topic to the change
 
-            See https://gerrit-review.googlesource.com/Documentation/intro-user.html#topics. Changes can be grouped by topic, and Gerrit can be configured to submit all changes in a topic together in a single click.
+            Changes can be grouped by topic, and Gerrit can be configured to submit all changes in a topic together in a single click.
+
+            See https://gerrit-review.googlesource.com/Documentation/intro-user.html#topics.
         trace: |-
             For debugging Gerrit
 
             See https://gerrit-review.googlesource.com/Documentation/user-upload.html#trace
         wip: |-
-            Marks the change as WIP (work in progress)
+            Mark the change as WIP (work in progress)
 
             See https://gerrit-review.googlesource.com/Documentation/intro-user.html#wip.

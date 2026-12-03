@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: track
+description: Start tracking given remote tags
+flags:
+    --remote=*: Remote names to track
+    -h, --help: Print help (see more with '--help')
+completion:
+    flag:
+        color:
+            - always
+            - never
+            - debug
+            - auto
+        config-file:
+            - $files
+        repository:
+            - $directories
+documentation:
+    command: |-
+        Start tracking given remote tags
+
+        A tracked remote tag will be imported as a local tag of the same name. Changes to it will propagate to the existing local tag on future pulls.
+    flag:
+        remote: |-
+            Remote names to track
+
+            By default, the specified pattern matches remote names with glob syntax. You can also use other [string pattern syntax].
+
+            If no remote names are given, all remote tags matching the tag names will be tracked.
+
+            [string pattern syntax]: https://docs.jj-vcs.dev/latest/revsets/#string-patterns

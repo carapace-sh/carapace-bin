@@ -1,21 +1,24 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: push
 description: Push to a Git remote
 flags:
-    --all: Push all bookmarks (including new bookmarks)
+    --all: Push all bookmarks and tags (including new ones)
+    --allow-conflicts: Allow pushing commits that contain conflicts
     --allow-empty-description: Allow pushing commits with empty descriptions
     --allow-private: Allow pushing commits that are private
     --branch=*&: Push only this bookmark, or bookmarks matching a pattern (can be repeated)
-    --deleted: Push all deleted bookmarks
+    --deleted: Push all deleted bookmarks and tags
     --dry-run: Only display what will change on the remote
     --named=*: Specify a new bookmark name and a revision to push under that name, e.g. '--named myfeature=@'
-    --remote=: The remote to push to (only named remotes are supported)
-    --revisions=*&: Push bookmarks pointing to these commits (can be repeated)
-    --tracked: Push all tracked bookmarks
+    --remote=*: The remote(s) to push to (can be repeated)
+    --revisions=*&: Push bookmarks and tags pointing to these commits (can be repeated)
+    --tracked: Push all tracked bookmarks and tags
     -b, --bookmark=*: Push only this bookmark, or bookmarks matching a pattern (can be repeated)
     -c, --change=*: Push this commit by creating a bookmark (can be repeated)
     -h, --help: Print help (see more with '--help')
     -o, --option=*: Git push options
-    -r, --revision=*: Push bookmarks pointing to these commits (can be repeated)
+    -r, --revision=*: Push bookmarks and tags pointing to these commits (can be repeated)
+    -t, --tag=*: Push only this tag, or tags matching a pattern (can be repeated)
 completion:
     flag:
         color:
@@ -31,13 +34,13 @@ documentation:
     command: |-
         Push to a Git remote
 
-        By default, pushes tracking bookmarks pointing to `remote_bookmarks(remote=<remote>)..@`. Use `--bookmark` to push specific bookmarks. Use `--all` to push all bookmarks. Use `--change` to generate bookmark names based on the change IDs of specific commits.
+        By default, pushes tracking bookmarks and tags pointing to `remote_bookmarks(remote=<remote>)..@`. The default can be configured via `revsets.git-push`. Use `--bookmark`/`--tag` to push specific bookmarks or tags. Use `--all` to push all bookmarks and tags. Use `--change` to generate bookmark names based on the change IDs of specific commits.
 
-        When pushing a bookmark, the command pushes all commits in the range from the remote's current position up to and including the bookmark's target commit. Any descendant commits beyond the bookmark are not pushed.
+        When pushing a bookmark or tag, the command pushes all commits in the range from the remote's current position up to and including its target commit. Any descendant commits beyond the reference are not pushed.
 
-        If the local bookmark has changed from the last fetch, push will update the remote bookmark to the new position after passing safety checks. This is similar to `git push --force-with-lease` - the remote is updated only if its current state matches what Jujutsu last fetched.
+        If the local reference has changed from the last fetch, push will update the remote reference to the new position after passing safety checks. This is similar to `git push --force-with-lease` - the remote is updated only if its current state matches what Jujutsu last fetched.
 
-        Unlike in Git, the remote to push to is not derived from the tracked remote bookmarks. Use `--remote` to select the remote Git repository by name. There is no option to push to multiple remotes.
+        Unlike in Git, the remote to push to is not derived from the tracked remote bookmarks. Use `--remote` to select the remote Git repositories.
 
         Before the command actually moves, creates, or deletes a remote bookmark, it makes several [safety checks]. If there is a problem, you may need to run `jj git fetch --remote <remote name>` and/or resolve some [bookmark conflicts].
 
@@ -82,9 +85,9 @@ documentation:
 
             The name should be specified as TOML dotted keys. The value should be specified as a TOML expression. If string value isn't enclosed by any TOML constructs (such as array notation), quotes can be omitted.
         deleted: |-
-            Push all deleted bookmarks
+            Push all deleted bookmarks and tags
 
-            Only tracked bookmarks can be successfully deleted on the remote. A warning will be printed if any untracked bookmarks on the remote correspond to missing local bookmarks.
+            Only tracked bookmarks and tags can be successfully deleted on the remote. A warning will be printed if any untracked bookmarks or tags on the remote correspond to missing local bookmarks or tags.
         help: Print help (see a summary with '-h')
         ignore-immutable: |-
             Allow rewriting immutable commits
@@ -117,9 +120,13 @@ documentation:
 
             Warnings and errors will still be printed.
         remote: |-
-            The remote to push to (only named remotes are supported)
+            The remote(s) to push to (can be repeated)
 
             This defaults to the `git.push` setting. If that is not configured, and if there are multiple remotes, the remote named "origin" will be used.
+
+            By default, the specified pattern matches remote names with glob syntax, e.g., `--remote '*'`. You can also use other [string pattern syntax].
+
+            [string pattern syntax]: https://docs.jj-vcs.dev/latest/revsets/#string-patterns
         repository: |-
             Path to repository to operate on
 
@@ -133,8 +140,8 @@ documentation:
 
             [string pattern syntax]: https://docs.jj-vcs.dev/latest/revsets/#string-patterns
         tracked: |-
-            Push all tracked bookmarks
+            Push all tracked bookmarks and tags
 
-            This usually means that the bookmark was already pushed to or fetched from the [relevant remote].
+            This usually means that the bookmark or tag was already pushed to or fetched from the [relevant remote].
 
             [relevant remote]: https://docs.jj-vcs.dev/latest/bookmarks#remotes-and-tracked-bookmarks

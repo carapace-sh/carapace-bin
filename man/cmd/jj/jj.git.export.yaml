@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: export
 description: Update the underlying Git repo with changes made in the repo
 flags:
@@ -17,7 +18,7 @@ documentation:
     command: |-
         Update the underlying Git repo with changes made in the repo
 
-        There is no need to run this command if you're in colocated workspace because the export happens automatically there.
+        By default, this command does nothing in colocated workspaces because the export happens automatically. Use `--ignore-working-copy` to forcibly export changes.
     flag:
         at-operation: |-
             Operation to load the repo at

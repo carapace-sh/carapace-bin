@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: stacked-table
+description: Show stats of stacked table
+flags:
+    -h, --help: Print help (see more with '--help')
+    -n, --key-size=!: Key size in bytes
+completion:
+    flag:
+        color:
+            - always
+            - never
+            - debug
+            - auto
+        config-file:
+            - $files
+        repository:
+            - $directories
+    positional:
+        - - $directories

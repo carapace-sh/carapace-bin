@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: edit
+description: Edit the contents of a file in a revision
+flags:
+    --restore-descendants: Preserve the content (not the diff) when rebasing descendants
+    -h, --help: Print help (see more with '--help')
+    -r, --revision=:
+        description: The revision to edit the file in
+        default: '@'
+completion:
+    flag:
+        color:
+            - always
+            - never
+            - debug
+            - auto
+        config-file:
+            - $files
+        repository:
+            - $directories
+    positional:
+        - - $files
+documentation:
+    command: |-
+        Edit the contents of a file in a revision
+
+        The file is opened with the contents from the given revision. After the editor exits, the file is saved back to the revision and descendants are rebased on top of the updated commit.
+
+        If the file does not yet exist in the revision, a new file will be created.
+
+        If the file is conflicted, the conflict markers are materialized in the editor. Editing the conflict markers can resolve the conflict.

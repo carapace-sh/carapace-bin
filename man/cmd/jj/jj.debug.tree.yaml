@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: tree
+description: List the recursive entries of a tree
+flags:
+    --dir=: ""
+    --id=: ""
+    -h, --help: Print help (see more with '--help')
+    -r, --revision=: ""
+completion:
+    flag:
+        color:
+            - always
+            - never
+            - debug
+            - auto
+        config-file:
+            - $files
+        repository:
+            - $directories

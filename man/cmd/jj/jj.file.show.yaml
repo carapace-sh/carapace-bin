@@ -1,9 +1,12 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: show
 description: Print contents of files in a revision
 flags:
     -T, --template=: Render each file metadata using the given template
     -h, --help: Print help (see more with '--help')
-    -r, --revision=: The revision to get the file contents from
+    -r, --revision=:
+        description: The revision to get the file contents from
+        default: '@'
 completion:
     flag:
         color:
@@ -73,10 +76,10 @@ documentation:
         template: |-
             Render each file metadata using the given template
 
-            All 0-argument methods of the [`TreeEntry` type] are available as keywords in the template expression. See [`jj help -k templates`] for more information.
+            All 0-argument methods of the [`TreeEntry` type][TreeEntry] are available as keywords in the template expression. See [`jj help -k templates`][templates] for more information.
 
             If not specified, this defaults to the `templates.file_show` setting.
 
-            [`TreeEntry` type]: https://docs.jj-vcs.dev/latest/templates/#treeentry-type
+            [TreeEntry]: https://docs.jj-vcs.dev/latest/templates/#treeentry-type
 
-            [`jj help -k templates`]: https://docs.jj-vcs.dev/latest/templates/
+            [templates]: https://docs.jj-vcs.dev/latest/templates/

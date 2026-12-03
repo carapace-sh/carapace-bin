@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: annotate
 description: Show the source change for each line of the target file
 flags:
@@ -73,10 +74,10 @@ documentation:
         template: |-
             Render each line using the given template
 
-            All 0-argument methods of the [`AnnotationLine` type] are available as keywords in the template expression. See [`jj help -k templates`] for more information.
+            All 0-argument methods of the [`AnnotationLine` type][AnnotationLine] are available as keywords in the template expression. See [`jj help -k templates`][templates] for more information.
 
             If not specified, this defaults to the `templates.file_annotate` setting.
 
-            [`AnnotationLine` type]: https://docs.jj-vcs.dev/latest/templates/#annotationline-type
+            [AnnotationLine]: https://docs.jj-vcs.dev/latest/templates/#annotationline-type
 
-            [`jj help -k templates`]: https://docs.jj-vcs.dev/latest/templates/
+            [templates]: https://docs.jj-vcs.dev/latest/templates/

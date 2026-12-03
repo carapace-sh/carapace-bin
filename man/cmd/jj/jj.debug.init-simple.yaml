@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: init-simple
+description: Create a new repo in the given directory using the proof-of-concept simple backend
+flags:
+    -h, --help: Print help (see more with '--help')
+completion:
+    flag:
+        color:
+            - always
+            - never
+            - debug
+            - auto
+        config-file:
+            - $files
+        repository:
+            - $directories
+    positional:
+        - - $directories
+documentation:
+    command: |-
+        Create a new repo in the given directory using the proof-of-concept simple backend
+
+        The simple backend does not support cloning, fetching, or pushing.
+
+        This command is otherwise analogous to `jj git init`. If the given directory does not exist, it will be created. If no directory is given, the current directory is used.

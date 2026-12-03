@@ -1,9 +1,11 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: abandon
 description: Abandon a revision
 flags:
     --restore-descendants: Do not modify the content of the children of the abandoned commits
     --retain-bookmarks: Do not delete bookmarks pointing to the revisions to abandon
     -h, --help: Print help (see more with '--help')
+    -r=*&: ""
 completion:
     flag:
         color:

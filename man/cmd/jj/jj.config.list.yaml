@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: list
 aliases:
     - l
@@ -79,15 +80,14 @@ documentation:
             * `value: ConfigValue`: Value to be formatted in TOML syntax.
             * `overridden: Boolean`: True if the value is shadowed by other.
             * `source: String`: Source of the value.
-            * `path: String`: Path to the config file.
+            * `path: Option<FsPath>`: Path to the config file.
 
             Can be overridden by the `templates.config_list` setting. To
             see a detailed config list, use the `builtin_config_list_detailed`
             template.
 
-            See [`jj help -k templates`] for more information.
+            See [`jj help -k templates`][templates] for more information.
 
             [TOML's "dotted key" format]: https://toml.io/en/v1.0.0#keys
 
-            [`jj help -k templates`]:
-                https://docs.jj-vcs.dev/latest/templates/
+            [templates]: https://docs.jj-vcs.dev/latest/templates/

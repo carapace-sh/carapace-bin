@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: set-url
 description: Set the URL of a Git remote
 flags:
