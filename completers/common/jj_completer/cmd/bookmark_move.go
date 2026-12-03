@@ -20,6 +20,7 @@ func init() {
 	bookmark_moveCmd.Flags().StringSliceP("from", "f", nil, "Move bookmarks from the given revisions")
 	bookmark_moveCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
 	bookmark_moveCmd.Flags().StringP("to", "t", "@", "Move bookmarks to this revision")
+	bookmark_moveCmd.Flag("allow-backwards").Hidden = true
 	bookmarkCmd.AddCommand(bookmark_moveCmd)
 
 	carapace.Gen(bookmark_moveCmd).FlagCompletion(carapace.ActionMap{

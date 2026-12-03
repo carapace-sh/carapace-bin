@@ -37,13 +37,12 @@ func init() {
 	gerrit_uploadCmd.Flags().StringP("remote-branch", "b", "", "The location where your changes are intended to land")
 	gerrit_uploadCmd.Flags().Bool("remove-private", false, "Unmark the change as private")
 	gerrit_uploadCmd.Flags().StringSlice("reviewer", nil, "Add these emails as a reviewer (can be repeated)")
-	gerrit_uploadCmd.Flags().StringSlice("revision", nil, "The revisions to upload to Gerrit")
+	gerrit_uploadCmd.Flags().StringSliceP("revision", "r", nil, "The revisions to upload to Gerrit")
 	gerrit_uploadCmd.Flags().Bool("skip-validation", false, "When --submit is provided, skip performing validations")
 	gerrit_uploadCmd.Flags().Bool("submit", false, "Directly submit the changes, bypassing code review")
 	gerrit_uploadCmd.Flags().String("topic", "", "Apply a topic to the change")
 	gerrit_uploadCmd.Flags().String("trace", "", "For debugging Gerrit")
 	gerrit_uploadCmd.Flags().Bool("wip", false, "Mark the change as WIP (work in progress)")
-	gerrit_uploadCmd.Flag("revision").Hidden = true
 	gerritCmd.AddCommand(gerrit_uploadCmd)
 
 	carapace.Gen(gerrit_uploadCmd).FlagCompletion(carapace.ActionMap{
