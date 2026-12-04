@@ -1,10 +1,7 @@
 package cmd
 
 import (
-	"strings"
-
 	"github.com/carapace-sh/carapace"
-	"github.com/carapace-sh/carapace-bin/pkg/actions/net"
 	"github.com/carapace-sh/carapace-bin/pkg/actions/os"
 	"github.com/carapace-sh/carapace-bin/pkg/actions/tools/monstar"
 	"github.com/carapace-sh/carapace-bridge/pkg/actions/bridge"
@@ -53,16 +50,8 @@ func init() {
 				return carapace.ActionValues()
 			}
 		}),
-		"rex": carapace.ActionCallback(func(c carapace.Context) carapace.Action {
-			if rest, ok := strings.CutPrefix(c.Value, "unix://"); ok {
-				c.Value = rest
-				return carapace.ActionFiles().Invoke(c).Prefix("unix://").ToA()
-			}
-			return carapace.Batch(
-				carapace.ActionValuesDescribed("local", "this machine's server"),
-				net.ActionHosts(),
-			).ToA()
-		}),
+		"rex":               monstar.ActionRexTargets(),
+		"rex-block":         monstar.ActionRexBlocks(),
 		"working-directory": carapace.ActionDirectories(),
 	})
 
