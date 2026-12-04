@@ -20,8 +20,8 @@ func init() {
 	carapace.Gen(rootCmd).Standalone()
 
 	rootCmd.Flags().StringS("L", "L", "", "prepend a directory to the module search path")
-	rootCmd.Flags().Bool("arg", false, "pre-set a variable to a string")
-	rootCmd.Flags().Bool("argjson", false, "pre-set a variable to an object")
+	rootCmd.Flags().StringArray("arg", nil, "pre-set a variable to a string")
+	rootCmd.Flags().StringArray("argjson", nil, "pre-set a variable to an object")
 	rootCmd.Flags().Bool("args", false, "remaining arguments are string arguments, not files")
 	rootCmd.Flags().BoolP("ascii-output", "a", false, "restrict output to ASCII")
 	rootCmd.Flags().BoolP("binary", "b", false, "force binary mode on Windows")
@@ -39,10 +39,10 @@ func init() {
 	rootCmd.Flags().BoolP("raw-input", "R", false, "consider each input line as a JSON strings")
 	rootCmd.Flags().BoolP("raw-output", "r", false, "don't JSON-quote output if it's a string")
 	rootCmd.Flags().Bool("raw-output0", false, "like -r but print NUL instead of newline after each output")
-	rootCmd.Flags().Bool("rawfile", false, "pre-set a variable to the contents of a file")
+	rootCmd.Flags().StringArray("rawfile", nil, "pre-set a variable to the contents of a file")
 	rootCmd.Flags().Bool("seq", false, "use application/json-seq ASCII RS/LF scheme in input and output")
 	rootCmd.Flags().BoolP("slurp", "s", false, "join input JSON objects to array before filtering")
-	rootCmd.Flags().Bool("slurpfile", false, "pre-set a variable to an array of JSON texts read from a file")
+	rootCmd.Flags().StringArray("slurpfile", nil, "pre-set a variable to an array of JSON texts read from a file")
 	rootCmd.Flags().BoolP("sort-keys", "S", false, "output object keys in sorted order")
 	rootCmd.Flags().Bool("stream", false, "parse input streamily (changes output)")
 	rootCmd.Flags().Bool("stream-errors", false, "like --stream, but invalid JSON inputs yield array values")
@@ -50,10 +50,24 @@ func init() {
 	rootCmd.Flags().Bool("unbuffered", false, "flush output after each JSON object")
 	rootCmd.Flags().Bool("version", false, "output jq's version number")
 
+	rootCmd.Flag("arg").Nargs = 2
+	rootCmd.Flag("argjson").Nargs = 2
+	rootCmd.Flag("rawfile").Nargs = 2
+	rootCmd.Flag("slurpfile").Nargs = 2
+
+	bindingFile := carapace.ActionCallback(func(c carapace.Context) carapace.Action {
+		if len(c.Parts) == 1 {
+			return carapace.ActionFiles()
+		}
+		return carapace.ActionValues()
+	})
+
 	carapace.Gen(rootCmd).FlagCompletion(carapace.ActionMap{
 		"L":            carapace.ActionDirectories(),
 		"from-file":    carapace.ActionFiles(),
 		"library-path": carapace.ActionDirectories(),
+		"rawfile":      bindingFile,
+		"slurpfile":    bindingFile,
 	})
 
 	carapace.Gen(rootCmd).PositionalCompletion(
