@@ -12,8 +12,8 @@ github.com/carapace-sh/carapace-pnpm v0.0.2 h1:+hOrliH7O1bq1jonNbZPMbvijBafHxEP0
 github.com/carapace-sh/carapace-pnpm v0.0.2/go.mod h1:f9I//SNUgRPSdU/qrZQf49lgOQMxUlX+0CJonGSCeCk=
 github.com/carapace-sh/carapace-selfupdate v0.1.0 h1:ZU8usLo3moT+QzyrMp3HQp2HLQKR+UMc4/6jwkcQRpc=
 github.com/carapace-sh/carapace-selfupdate v0.1.0/go.mod h1:ONNyHxhjDo6A0yYO3rKlF5jO6Bs2JwZeQt4C52pfz3s=
-github.com/carapace-sh/carapace-shlex/v2 v2.1.4 h1:v6YFX1MqaSQSzISZN1sa28Y6aFD4zGXiMkg4xJkAMI0=
-github.com/carapace-sh/carapace-shlex/v2 v2.1.4/go.mod h1:07CXBqTrzzdZRgkFRpnDQ9zvIcGbKppjmaxNLyP+zgY=
+github.com/carapace-sh/carapace-shlex/v2 v2.1.5 h1:HiQoI6j91wqSGIkDK0JKMH/hfVa5TWklJvRDLd6TO94=
+github.com/carapace-sh/carapace-shlex/v2 v2.1.5/go.mod h1:07CXBqTrzzdZRgkFRpnDQ9zvIcGbKppjmaxNLyP+zgY=
 github.com/carapace-sh/carapace-spec v1.10.2 h1:VLyPJ6c+gXgS+Zz3ItXTT2aATEdKaf+3A0wHLmNvGR4=
 github.com/carapace-sh/carapace-spec v1.10.2/go.mod h1:K1SQSBUmsnsvSfzWuH6B+UmPehB9+2IWlG63rX7hbsM=
 github.com/carapace-sh/carapace-ssh v0.0.1 h1:NcMI7iV+7jnLDsAN+gIEJ/pl0Imsp/nuZwUaDSdX8Ds=
