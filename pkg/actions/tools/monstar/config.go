@@ -64,73 +64,112 @@ func ActionConfigKeys() carapace.Action {
 //
 //	always (place each spawned child in its own systemd scope)
 //	never (keep spawned children in the inherited cgroup)
+//
+// ActionConfigValue completes values of a monstar configuration key
+// Keys without known values complete no values.
+//
+//	always (place each spawned child in its own systemd scope)
+//	never (keep spawned children in the inherited cgroup)
 func ActionConfigValue(key string) carapace.Action {
-	if action, ok := configValues[key]; ok {
+	return carapace.ActionCallback(func(c carapace.Context) carapace.Action {
+		var action carapace.Action
+		switch key {
+		case "background-blur":
+			action = carapace.ActionValuesDescribed(
+				"always", "request blur even when the background is opaque",
+				"false", "never request blur",
+				"true", "request blur when the background is translucent",
+			).StyleF(style.ForKeyword)
+		case "background-opacity-cells":
+			action = carapace.ActionValuesDescribed(
+				"false", "keep explicit cell background opacity unaffected",
+				"true", "apply background-opacity to cell backgrounds",
+			).StyleF(style.ForKeyword)
+		case "copy-on-select":
+			action = carapace.ActionValuesDescribed(
+				"clipboard", "copy to the primary selection and the clipboard",
+				"false", "copy nothing",
+				"true", "copy to the primary selection",
+			)
+		case "cursor-color":
+			action = carapace.ActionValuesDescribed(
+				"cell-background", "match the cursor cell's background color",
+				"cell-foreground", "match the cursor cell's foreground color",
+			)
+		case "cursor-text":
+			action = carapace.ActionValuesDescribed(
+				"cell-background", "match the cursor cell's background color",
+				"cell-foreground", "match the cursor cell's foreground color",
+			)
+		case "font-thicken":
+			action = carapace.ActionValuesDescribed(
+				"false", "draw glyphs as provided by the font",
+				"true", "thicken outline glyphs",
+			).StyleF(style.ForKeyword)
+		case "font-thicken-strength":
+			action = carapace.ActionValuesDescribed(
+				"auto", "follow each glyph's text color",
+			)
+		case "inertial-scrolling":
+			action = carapace.ActionValuesDescribed(
+				"false", "stop scrolling when the fingers are lifted",
+				"true", "continue scrolling with inertial motion",
+			).StyleF(style.ForKeyword)
+		case "linux-cgroup":
+			action = carapace.ActionValuesDescribed(
+				"always", "place each spawned child in its own systemd scope",
+				"never", "keep spawned children in the inherited cgroup",
+			)
+		case "notify-on-command-finish":
+			action = carapace.ActionValuesDescribed(
+				"always", "check focus when the command finishes",
+				"never", "do not notify on completed commands",
+				"unfocused", "notify when the window is unfocused",
+			)
+		case "notify-on-command-finish-action":
+			action = carapace.ActionValuesDescribed(
+				"bell", "use the compositor's system-bell protocol",
+				"no-bell", "disable the bell",
+				"no-notify", "disable desktop notifications",
+				"notify", "send a desktop notification",
+			)
+		case "presentation":
+			action = carapace.ActionValuesDescribed(
+				"auto", "automatically choose the presentation mode",
+				"dmabuf", "share frames with the compositor as dma-buf",
+				"shm", "present frames through wl_shm",
+			)
+		case "renderer":
+			action = carapace.ActionValuesDescribed(
+				"cpu", "draw on the CPU",
+				"vulkan", "draw on the GPU through a Vulkan swapchain",
+			)
+		case "vulkan-startup":
+			action = carapace.ActionValuesDescribed(
+				"cpu-first", "show CPU frames until Vulkan is ready",
+				"wait", "show the first frame only once Vulkan is ready",
+			)
+		default:
+			return carapace.ActionValues()
+		}
 		return action.UidF(Uid("config-value", "key", key))
-	}
-	return carapace.ActionValues()
+	})
 }
 
-var configValues = map[string]carapace.Action{
-	"background-blur": carapace.ActionValuesDescribed(
-		"always", "request blur even when the background is opaque",
-		"false", "never request blur",
-		"true", "request blur when the background is translucent",
-	).StyleF(style.ForKeyword),
-	"background-opacity-cells": carapace.ActionValuesDescribed(
-		"false", "keep explicit cell background opacity unaffected",
-		"true", "apply background-opacity to cell backgrounds",
-	).StyleF(style.ForKeyword),
-	"copy-on-select": carapace.ActionValuesDescribed(
-		"clipboard", "copy to the primary selection and the clipboard",
-		"false", "copy nothing",
-		"true", "copy to the primary selection",
-	),
-	"cursor-color": carapace.ActionValuesDescribed(
-		"cell-background", "match the cursor cell's background color",
-		"cell-foreground", "match the cursor cell's foreground color",
-	),
-	"cursor-text": carapace.ActionValuesDescribed(
-		"cell-background", "match the cursor cell's background color",
-		"cell-foreground", "match the cursor cell's foreground color",
-	),
-	"font-thicken": carapace.ActionValuesDescribed(
-		"false", "draw glyphs as provided by the font",
-		"true", "thicken outline glyphs",
-	).StyleF(style.ForKeyword),
-	"font-thicken-strength": carapace.ActionValuesDescribed(
-		"auto", "follow each glyph's text color",
-	),
-	"inertial-scrolling": carapace.ActionValuesDescribed(
-		"false", "stop scrolling when the fingers are lifted",
-		"true", "continue scrolling with inertial motion",
-	).StyleF(style.ForKeyword),
-	"linux-cgroup": carapace.ActionValuesDescribed(
-		"always", "place each spawned child in its own systemd scope",
-		"never", "keep spawned children in the inherited cgroup",
-	),
-	"notify-on-command-finish": carapace.ActionValuesDescribed(
-		"always", "check focus when the command finishes",
-		"never", "do not notify on completed commands",
-		"unfocused", "notify when the window is unfocused",
-	),
-	"notify-on-command-finish-action": carapace.ActionValuesDescribed(
-		"bell", "use the compositor's system-bell protocol",
-		"no-bell", "disable the bell",
-		"no-notify", "disable desktop notifications",
-		"notify", "send a desktop notification",
-	),
-	"presentation": carapace.ActionValuesDescribed(
-		"auto", "automatically choose the presentation mode",
-		"dmabuf", "share frames with the compositor as dma-buf",
-		"shm", "present frames through wl_shm",
-	),
-	"renderer": carapace.ActionValuesDescribed(
-		"cpu", "draw on the CPU",
-		"vulkan", "draw on the GPU through a Vulkan swapchain",
-	),
-	"vulkan-startup": carapace.ActionValuesDescribed(
-		"cpu-first", "show CPU frames until Vulkan is ready",
-		"wait", "show the first frame only once Vulkan is ready",
-	),
+// ActionConfigKeyValues completes monstar configuration key=value pairs
+// Keys without known values complete no values.
+//
+//	linux-cgroup=never
+//	theme=light:Rose Pine Dawn,dark:Rose Pine
+func ActionConfigKeyValues() carapace.Action {
+	return carapace.ActionMultiParts("=", func(c carapace.Context) carapace.Action {
+		switch len(c.Parts) {
+		case 0:
+			return ActionConfigKeys().Suffix("=")
+		case 1:
+			return ActionConfigValue(c.Parts[0])
+		default:
+			return carapace.ActionValues()
+		}
+	})
 }

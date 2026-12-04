@@ -38,18 +38,9 @@ func init() {
 	rootCmd.Flags().String("working-directory", "", "directory to start the child in")
 
 	carapace.Gen(rootCmd).FlagCompletion(carapace.ActionMap{
-		"config": carapace.ActionFiles(),
-		"font":   os.ActionFontFamilies(),
-		"o": carapace.ActionMultiParts("=", func(c carapace.Context) carapace.Action {
-			switch len(c.Parts) {
-			case 0:
-				return monstar.ActionConfigKeys().Suffix("=")
-			case 1:
-				return monstar.ActionConfigValue(c.Parts[0])
-			default:
-				return carapace.ActionValues()
-			}
-		}),
+		"config":            carapace.ActionFiles(),
+		"font":              os.ActionFontFamilies(),
+		"o":                 monstar.ActionConfigKeyValues(),
 		"rex":               monstar.ActionRexTargets(),
 		"rex-block":         monstar.ActionRexBlocks(),
 		"working-directory": carapace.ActionDirectories(),
