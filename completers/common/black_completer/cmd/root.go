@@ -39,13 +39,13 @@ func init() {
 	rootCmd.Flags().BoolP("skip-magic-trailing-comma", "C", false, "Don't use trailing commas as a reason to split lines.")
 	rootCmd.Flags().BoolP("skip-string-normalization", "S", false, "Don't normalize string quotes or prefixes.")
 	rootCmd.Flags().String("stdin-filename", "", "The name of the file when passing it through stdin.")
-	rootCmd.Flags().StringP("target-version", "t", "", "Python versions that should be supported by Black's output.")
+	rootCmd.Flags().StringArrayP("target-version", "t", nil, "Python versions that should be supported by Black's output.")
 	rootCmd.Flags().BoolP("verbose", "v", false, "Also emit messages to stderr about files that were not changed.")
 	rootCmd.Flags().Bool("version", false, "Show the version and exit.")
 
 	carapace.Gen(rootCmd).FlagCompletion(carapace.ActionMap{
 		"config":         carapace.ActionValues(),
-		"target-version": carapace.ActionValues("py27", "py33", "py34", "py35", "py36", "py37", "py38", "py39", "py310"),
+		"target-version": carapace.ActionValues("py33", "py34", "py35", "py36", "py37", "py38", "py39", "py310", "py311", "py312", "py313", "py314", "py315"),
 	})
 
 	carapace.Gen(rootCmd).PositionalAnyCompletion(
