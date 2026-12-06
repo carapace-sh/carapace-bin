@@ -22,17 +22,18 @@ func init() {
 
 	rootCmd.Flags().StringP("cropToHeightWidth", "c", "", "Crop to specified height and width")
 	rootCmd.Flags().StringP("deleteProperty", "d", "", "Delete the specified property")
-	rootCmd.Flags().StringArrayP("setProperty", "s", nil, "Set the specified property to a value")
 	rootCmd.Flags().StringP("getProperty", "g", "", "Get the specified property")
 	rootCmd.Flags().BoolP("help", "h", false, "Display usage information")
 	rootCmd.Flags().StringP("out", "o", "", "Set output file")
 	rootCmd.Flags().StringP("resampleHeight", "Z", "", "Resample to specified height")
 	rootCmd.Flags().StringP("resampleHeightWidth", "z", "", "Resample to specified height and width")
 	rootCmd.Flags().StringP("rotate", "r", "", "Rotate by specified degrees")
+	rootCmd.Flags().StringArrayP("setProperty", "s", nil, "Set the specified property to a value")
 
 	rootCmd.Flag("setProperty").Nargs = 2
 
 	carapace.Gen(rootCmd).FlagCompletion(carapace.ActionMap{
+		"out": carapace.ActionFiles(),
 		"setProperty": carapace.ActionCallback(func(c carapace.Context) carapace.Action {
 			if len(c.Parts) == 0 {
 				return carapace.ActionValues(
@@ -46,16 +47,15 @@ func init() {
 			case "format":
 				return actionWritableFormats()
 			case "formatOptions":
-				return carapace.ActionValues("default", "low", "normal", "high", "best", "lzw", "packbits")
+				return carapace.ActionValues("best", "default", "high", "low", "lzw", "normal", "packbits")
 			case "quality":
-				return carapace.ActionValues("normal", "draft", "best")
+				return carapace.ActionValues("best", "draft", "normal")
 			case "renderingIntent":
-				return carapace.ActionValues("perceptual", "relative", "saturation", "absolute")
+				return carapace.ActionValues("absolute", "perceptual", "relative", "saturation")
 			default:
 				return carapace.ActionValues()
 			}
 		}),
-		"out": carapace.ActionFiles(),
 	})
 
 	carapace.Gen(rootCmd).PositionalAnyCompletion(carapace.ActionFiles())
