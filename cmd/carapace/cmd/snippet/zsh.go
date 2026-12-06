@@ -24,7 +24,7 @@ func Zsh(completers []string) string {
 function _carapace_completer {
   local command="$(basename $words[1])"
   local raw_compline=${words[@]:0:$CURRENT}
-  local compline=${(j: :)${(qq)${words[@]:0:$CURRENT}}}
+  local compline=${(j: :)${(qq)${words[@]:0:$((CURRENT-1))}}}" ${words[-1]}"
   local IFS=$'\n'
   local lines
 
