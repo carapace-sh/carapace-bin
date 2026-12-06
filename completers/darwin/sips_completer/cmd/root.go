@@ -1,9 +1,8 @@
 package cmd
 
 import (
-	"strings"
-
 	"github.com/carapace-sh/carapace"
+	"github.com/carapace-sh/carapace-bin/completers/darwin/sips_completer/cmd/action"
 	"github.com/spf13/cobra"
 )
 
@@ -45,7 +44,7 @@ func init() {
 			}
 			switch c.Parts[0] {
 			case "format":
-				return actionWritableFormats()
+				return action.ActionWritableFormats()
 			case "formatOptions":
 				return carapace.ActionValues("best", "default", "high", "low", "lzw", "normal", "packbits")
 			case "quality":
@@ -59,17 +58,4 @@ func init() {
 	})
 
 	carapace.Gen(rootCmd).PositionalAnyCompletion(carapace.ActionFiles())
-}
-
-func actionWritableFormats() carapace.Action {
-	return carapace.ActionExecCommand("sips", "--formats")(func(output []byte) carapace.Action {
-		var values []string
-		for _, line := range strings.Split(string(output), "\n") {
-			fields := strings.Fields(line)
-			if len(fields) == 3 && fields[2] == "Writable" && fields[1] != "--" {
-				values = append(values, fields[1], fields[0])
-			}
-		}
-		return carapace.ActionValuesDescribed(values...)
-	})
 }
