@@ -71,7 +71,7 @@ func init() {
 	rootCmd.Flags().StringP("size", "S", "", "Limit results based on the size of files.")
 	rootCmd.Flags().String("strip-cwd-prefix", "", "Strip current working directory prefix")
 	rootCmd.Flags().StringP("threads", "j", "", "Set number of threads")
-	rootCmd.Flags().StringP("type", "t", "", "Filter by type")
+	rootCmd.Flags().StringArrayP("type", "t", nil, "Filter by type")
 	rootCmd.Flags().BoolP("unrestricted", "u", false, "Unrestricted Search")
 	rootCmd.Flags().BoolP("version", "V", false, "Prints version information")
 
@@ -91,14 +91,26 @@ func init() {
 		),
 		"search-path":      carapace.ActionDirectories(),
 		"strip-cwd-prefix": carapace.ActionValues("always", "auto", "never").StyleF(style.ForKeyword),
-		"type": carapace.ActionValues(
-			"directory",
-			"empty",
-			"executable",
-			"file",
-			"pipe",
-			"socket",
-			"symlink",
+		"type": carapace.ActionValuesDescribed(
+			"b", "block device",
+			"block-device", "block device",
+			"c", "character device",
+			"char-device", "character device",
+			"d", "directory",
+			"dir", "directory",
+			"directory", "directory",
+			"e", "empty file or directory",
+			"empty", "empty file or directory",
+			"executable", "executable",
+			"f", "regular file",
+			"file", "regular file",
+			"l", "symbolic link",
+			"p", "named pipe",
+			"pipe", "named pipe",
+			"s", "socket",
+			"socket", "socket",
+			"symlink", "symbolic link",
+			"x", "executable",
 		),
 	})
 
