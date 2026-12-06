@@ -52,7 +52,7 @@ func init() {
 
 	formats := carapace.ActionValues("binary1", "json", "objc", "swift", "xml1").StyleF(style.ForKeyword)
 	carapace.Gen(rootCmd).FlagCompletion(carapace.ActionMap{
-		"bool":    carapace.ActionValues("YES", "NO", "true", "false"),
+		"bool":    carapace.ActionValues("NO", "YES", "false", "true"),
 		"convert": formats,
 		"create":  formats,
 		"expect":  carapace.ActionValues("array", "bool", "data", "date", "dictionary", "float", "integer", "string").StyleF(style.ForKeyword),
