@@ -4,7 +4,7 @@ go 1.26.2
 
 require (
 	github.com/carapace-sh/carapace v1.18.2
-	github.com/carapace-sh/carapace-bridge v1.8.1
+	github.com/carapace-sh/carapace-bridge v1.8.2
 	github.com/carapace-sh/carapace-jjlex v0.1.25
 	github.com/carapace-sh/carapace-jq v0.0.4
 	github.com/carapace-sh/carapace-pnpm v0.0.2
