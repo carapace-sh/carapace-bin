@@ -19,7 +19,7 @@ func Tcsh(completers []string) string {
 			carapace.LOG.Printf("tcsh: skipped completer %#v: only bareword names are supported", c)
 			continue
 		}
-		snippet = append(snippet, fmt.Sprintf("complete \"%v\" 'p@*@`echo \"$COMMAND_LINE'\"''\"'\" | xargs env CARAPACE_SHELL=tcsh carapace %v tcsh `@@' ;", c, c))
+		snippet = append(snippet, fmt.Sprintf("complete \"%v\" 'p@*@`env CARAPACE_COMPLINE=\"$COMMAND_LINE\" CARAPACE_SHELL=tcsh carapace %v tcsh `@@' ;", c, c))
 	}
 	return strings.Join(snippet, "\n")
 }

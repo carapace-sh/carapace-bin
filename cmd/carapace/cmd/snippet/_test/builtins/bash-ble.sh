@@ -16,13 +16,7 @@ _carapace_completer() {
 
   local command="${COMP_WORDS[0]}" nospace data compline="${COMP_LINE:0:${COMP_POINT}}"
 
-  data=$(echo "${compline}''" | xargs carapace "${command}" bash 2>/dev/null)
-  if [ $? -eq 1 ]; then
-    data=$(echo "${compline}'" | xargs carapace "${command}" bash 2>/dev/null)
-    if [ $? -eq 1 ]; then
-    	data=$(echo "${compline}\"" | xargs carapace "${command}" bash 2>/dev/null)
-    fi
-  fi
+  data=$(CARAPACE_COMPLINE="${compline}" carapace "${command}" bash 2>/dev/null)
 
   IFS=$'\001' read -r -d '' nospace data <<<"${data}"
   mapfile -t COMPREPLY < <(echo "${data}")
@@ -44,7 +38,7 @@ _carapace_completer_ble() {
     local compline="${COMP_LINE:0:${COMP_POINT}}"
     local IFS=$'\n'
     local c
-    mapfile -t c < <(echo "$compline" | sed -e "s/ \$/ ''/" -e 's/"/\"/g' | xargs carapace "${command}" bash-ble)
+    mapfile -t c < <(CARAPACE_COMPLINE="$compline" carapace "${command}" bash-ble)
     [[ "${c[*]}" == "" ]] && c=() # fix for mapfile creating a non-empty array from empty command output
 
     local cand

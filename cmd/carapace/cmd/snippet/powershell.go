@@ -11,10 +11,12 @@ import (
 )
 
 func Powershell(completers []string) string {
-	oldVars := `        CARAPACE_SHELL = $env:CARAPACE_SHELL`
+	oldVars := `        CARAPACE_SHELL = $env:CARAPACE_SHELL
+        CARAPACE_COMPLINE = $env:CARAPACE_COMPLINE`
 	builtins := ""
 	if slices.Contains(env.Builtins(), "powershell") {
 		oldVars = `        CARAPACE_SHELL = $env:CARAPACE_SHELL
+        CARAPACE_COMPLINE = $env:CARAPACE_COMPLINE
         CARAPACE_SHELL_ALIASES = $env:CARAPACE_SHELL_ALIASES
         CARAPACE_SHELL_BUILTINS = $env:CARAPACE_SHELL_BUILTINS
         CARAPACE_SHELL_FUNCTIONS = $env:CARAPACE_SHELL_FUNCTIONS
@@ -37,8 +39,7 @@ $_carapace_completer = {
 
     $commandElements = $commandAst.CommandElements
 
-    # double quoted value works but seems single quoted needs some fixing (e.g. "example 'acti" -> "example acti")
-    $elems = @()
+    $compline = ''
     foreach ($_ in $commandElements) {
       if ($_.Extent.StartOffset -gt $cursorPosition) {
           break
@@ -47,31 +48,24 @@ $_carapace_completer = {
       if ($_.Extent.EndOffset -gt $cursorPosition) {
           $t = $t.Substring(0, $_.Extent.Text.get_Length() - ($_.Extent.EndOffset - $cursorPosition))
       }
-
-      if ($t.Substring(0,1) -eq "'"){
-        $t = $t.Substring(1)
+      if ($compline -ne '') {
+          $compline += ' '
       }
-      if ($t.get_Length() -gt 0 -and $t.Substring($t.get_Length()-1) -eq "'"){
-        $t = $t.Substring(0,$t.get_Length()-1)
-      }
-      if ($t.get_Length() -eq 0){
-        $t = '""'
-      }
-      $elems += $t.replace('` + "`" + `,', ',') # quick fix
+      $compline += $t
+    }
+    if ($cursorPosition -gt $commandAst.Extent.EndOffset) {
+      $compline += ' ' * ($cursorPosition - $commandAst.Extent.EndOffset)
     }
 
     $completions = @(
       $old = @{
 %v
       }
+      $env:CARAPACE_COMPLINE = $compline
       try {
         $env:CARAPACE_SHELL = "powershell"
 %v
-        if (!$wordToComplete) {
-          carapace ($elems[0] -replace ('\.exe$', '')) powershell $($elems| ForEach-Object {$_}) '' | ConvertFrom-Json | ForEach-Object { [CompletionResult]::new($_.CompletionText, $_.ListItemText.replace('` + "`" + `e[', "` + "`" + `e["), [CompletionResultType]::ParameterValue, $_.ToolTip.replace('` + "`" + `e[', "` + "`" + `e[")) }
-        } else {
-          carapace ($elems[0] -replace ('\.exe$', '')) powershell $($elems| ForEach-Object {$_}) | ConvertFrom-Json | ForEach-Object { [CompletionResult]::new($_.CompletionText, $_.ListItemText.replace('` + "`" + `e[', "` + "`" + `e["), [CompletionResultType]::ParameterValue, $_.ToolTip.replace('` + "`" + `e[', "` + "`" + `e[")) }
-        }
+        carapace ($commandAst.GetCommandName() -replace ('\.exe$', '')) powershell | ConvertFrom-Json | ForEach-Object { [CompletionResult]::new($_.CompletionText, $_.ListItemText.replace('` + "`" + `e[', "` + "`" + `e["), [CompletionResultType]::ParameterValue, $_.ToolTip.replace('` + "`" + `e[', "` + "`" + `e[")) }
       } finally {
         foreach ($kv in $old.GetEnumerator()) {
           if ($null -eq $kv.Value) {

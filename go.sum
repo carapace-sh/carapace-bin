@@ -1,5 +1,5 @@
-github.com/carapace-sh/carapace v1.18.2 h1:LrnlU9kMOqnaeVp/Iqmsl2rCVJ13C9E2DQenFXznR8s=
-github.com/carapace-sh/carapace v1.18.2/go.mod h1:/YNH4iLD7Gf8qjkwnetq4/v+u5pInb4QDPbszoI0hKI=
+github.com/carapace-sh/carapace v1.18.3-0.20261207222456-3a31d231df56 h1:/jFX+cVyLbqU196fB11W8642CmNRQFkzYQ3DEVozDuE=
+github.com/carapace-sh/carapace v1.18.3-0.20261207222456-3a31d231df56/go.mod h1:veOAgxVsa9rWTs4xvkUewKLKECfjn3f5aXnVqE6My6M=
 github.com/carapace-sh/carapace-bridge v1.8.2 h1:ZNtaB3s+3/b7MLsVXnsETItGhjDP0TvBcUMlTvmNwyk=
 github.com/carapace-sh/carapace-bridge v1.8.2/go.mod h1:XCuuq/ApK+69CWS4T/9OYPw66fdaGAbVDkGoVS3pOpk=
 github.com/carapace-sh/carapace-jjlex v0.1.25 h1:KvBtqvLRQCTVUisPSArVrzSr+QQpy6uEKUARyt6l7Ws=

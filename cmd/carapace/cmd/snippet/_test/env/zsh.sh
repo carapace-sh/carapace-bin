@@ -10,18 +10,10 @@ function _carapace_completer {
   local IFS=$'\n'
   local lines
 
-  declare -x CARAPACE_COMPLINE="${words}"
-  declare -x CARAPACE_ZSH_HASH_DIRS="$(hash -d)"
   declare -x CARAPACE_SHELL=zsh
 
   # shellcheck disable=SC2086,SC2154,SC2155
-  lines="$(echo "${compline}''" | xargs carapace "${command}" zsh 2>/dev/null)"
-  if [ $? -eq 1 ]; then
-    lines="$(echo "${compline}'" | xargs carapace "${command}" zsh 2>/dev/null)"
-    if [ $? -eq 1 ]; then
-      lines="$(echo "${compline}\"" | xargs carapace "${command}" zsh 2>/dev/null)"
-    fi
-  fi
+  lines="$(CARAPACE_COMPLINE="${compline}" CARAPACE_ZSH_HASH_DIRS="$(hash -d)" carapace "${command}" zsh 2>/dev/null)"
 
   local zstyle message noprefix data
   IFS=$'\001' read -r -d '' zstyle message noprefix data <<<"${lines}"

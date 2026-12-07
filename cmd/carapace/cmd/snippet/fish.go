@@ -24,15 +24,7 @@ func Fish(completers []string) string {
 
 function _carapace_completer
   set --local --export CARAPACE_SHELL fish
-%v  set --local data
-  IFS='' set data (echo (commandline -cp)'' | sed "s/ \$/ ''/" | xargs carapace $argv[1] fish 2>/dev/null)
-  if [ $status -eq 1 ]
-    IFS='' set data (echo (commandline -cp)"'" | sed "s/ \$/ ''/" | xargs carapace $argv[1] fish 2>/dev/null)
-    if [ $status -eq 1 ]
-      IFS='' set data (echo (commandline -cp)'"' | sed "s/ \$/ ''/" | xargs carapace $argv[1] fish 2>/dev/null)
-    end
-  end
-  echo $data
+%v  CARAPACE_COMPLINE="$(commandline -cp)" carapace $argv[1] fish 2>/dev/null
 end
 
 %v
