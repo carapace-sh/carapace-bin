@@ -68,15 +68,24 @@ func printConditions() {
 
 func printCondition(name string) {
 	if m, ok := conditions.MacroMap[name]; ok {
-		path := strings.Replace(name, ".", "/", -1)
 		signature := ""
 		if s := m.Signature(); s != "" {
 			signature = fmt.Sprintf("(%v)", s)
 		}
 
+		reference := m.Reference
+		if reference == "" {
+			reference = "https://pkg.go.dev/github.com/carapace-sh/carapace-bin/pkg/conditions/"
+			path := strings.ReplaceAll(name, ".", "/")
+			if dir := filepath.Dir(path); dir != "." {
+				reference += dir + "/"
+			}
+			reference += fmt.Sprintf("#Condition%v", filepath.Base(path))
+		}
+
 		fmt.Printf(`signature:   $%v%v
 description: %v
-reference:   https://pkg.go.dev/github.com/carapace-sh/carapace-bin/pkg/conditions/%v#Condition%v
-`, name, signature, m.Description, filepath.Dir(path), filepath.Base(path))
+reference:   %v
+`, name, signature, m.Description, reference)
 	}
 }

@@ -2,14 +2,14 @@ package env
 
 import (
 	"github.com/carapace-sh/carapace"
-	"github.com/carapace-sh/carapace-bin/pkg/conditions"
 	"github.com/carapace-sh/carapace-bridge/pkg/actions/bridge"
+	"github.com/carapace-sh/carapace/pkg/condition"
 )
 
 func init() {
 	knownVariables["jj"] = func() variables {
 		return variables{
-			Condition: conditions.ConditionPath("jj"),
+			Condition: condition.Executable("jj"),
 			Variables: map[string]string{
 				"JJ_CONFIG": "The location of the jj config file",
 				"JJ_EDITOR": "The default editor",

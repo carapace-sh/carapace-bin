@@ -2,14 +2,14 @@ package env
 
 import (
 	"github.com/carapace-sh/carapace"
-	"github.com/carapace-sh/carapace-bin/pkg/conditions"
 	"github.com/carapace-sh/carapace-bridge/pkg/actions/bridge"
+	"github.com/carapace-sh/carapace/pkg/condition"
 )
 
 func init() {
 	knownVariables["gradle"] = func() variables {
 		return variables{
-			Condition: conditions.ConditionPath("gradle"),
+			Condition: condition.Executable("gradle"),
 			Variables: map[string]string{
 				"GRADLE_HOME":      "Gradle distribution location",
 				"GRADLE_OPTS":      "JVM arguments to use when starting the Gradle client VM",

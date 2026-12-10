@@ -2,7 +2,7 @@ package env
 
 import (
 	"github.com/carapace-sh/carapace"
-	"github.com/carapace-sh/carapace-bin/pkg/conditions"
+	"github.com/carapace-sh/carapace/pkg/condition"
 	"github.com/carapace-sh/carapace/pkg/style"
 )
 
@@ -10,7 +10,7 @@ func init() {
 	knownVariables["terragrunt"] = func() variables {
 		_bool := carapace.ActionValues("false", "true").StyleF(style.ForKeyword)
 		return variables{
-			Condition: conditions.ConditionPath("terragrunt"),
+			Condition: condition.Executable("terragrunt"),
 			Variables: map[string]string{
 				"TERRAGRUNT_CONFIG":                             "The path to the Terragrunt config file. Default is terragrunt.hcl.",
 				"TERRAGRUNT_TFPATH":                             "Path to the Terraform binary. Default is terraform (on PATH).",

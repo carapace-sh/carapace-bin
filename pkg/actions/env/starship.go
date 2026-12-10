@@ -2,14 +2,14 @@ package env
 
 import (
 	"github.com/carapace-sh/carapace"
-	"github.com/carapace-sh/carapace-bin/pkg/conditions"
+	"github.com/carapace-sh/carapace/pkg/condition"
 	"github.com/carapace-sh/carapace/pkg/style"
 )
 
 func init() {
 	knownVariables["starship"] = func() variables {
 		return variables{
-			Condition: conditions.ConditionPath("starship"),
+			Condition: condition.Executable("starship"),
 			Variables: map[string]string{
 				"STARSHIP_CACHE":       "cache location",
 				"STARSHIP_CONFIG":      "config location",

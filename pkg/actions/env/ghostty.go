@@ -2,13 +2,13 @@ package env
 
 import (
 	"github.com/carapace-sh/carapace"
-	"github.com/carapace-sh/carapace-bin/pkg/conditions"
+	"github.com/carapace-sh/carapace/pkg/condition"
 )
 
 func init() {
 	knownVariables["ghostty"] = func() variables {
 		return variables{
-			Condition: conditions.ConditionPath("ghostty"),
+			Condition: condition.Executable("ghostty"),
 			Variables: map[string]string{
 				"GHOSTTY_RESOURCES_DIR": "resources directory",
 			},

@@ -6,14 +6,14 @@ import (
 	"github.com/carapace-sh/carapace-bin/pkg/actions/tools/bat"
 	"github.com/carapace-sh/carapace-bin/pkg/actions/tools/gh"
 	"github.com/carapace-sh/carapace-bin/pkg/actions/tools/git"
-	"github.com/carapace-sh/carapace-bin/pkg/conditions"
 	"github.com/carapace-sh/carapace-bridge/pkg/actions/bridge"
+	"github.com/carapace-sh/carapace/pkg/condition"
 )
 
 func init() {
 	knownVariables["homebrew"] = func() variables {
 		return variables{
-			Condition: conditions.ConditionPath("brew"),
+			Condition: condition.Executable("brew"),
 			Variables: map[string]string{
 				"HOMEBREW_API_DOMAIN":                       "Use this URL as the download mirror for Homebrew JSON API",
 				"HOMEBREW_ARCH":                             "Linux only: Pass this value to a type name representing the compiler’s -march option",

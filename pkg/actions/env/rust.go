@@ -2,7 +2,7 @@ package env
 
 import (
 	"github.com/carapace-sh/carapace"
-	"github.com/carapace-sh/carapace-bin/pkg/conditions"
+	"github.com/carapace-sh/carapace/pkg/condition"
 	"github.com/carapace-sh/carapace/pkg/style"
 )
 
@@ -10,7 +10,7 @@ func init() {
 	knownVariables["rust"] = func() variables {
 		_bool := carapace.ActionValuesDescribed("0", "disabled", "1", "enabled").StyleF(style.ForKeyword)
 		return variables{
-			Condition: conditions.ConditionPath("rustc"),
+			Condition: condition.Executable("rustc"),
 			Variables: map[string]string{
 				"RUST_TEST_THREADS":   "The test framework Rust provides executes tests in parallel",
 				"RUST_TEST_NOCAPTURE": "Synonym for the --nocapture flag",

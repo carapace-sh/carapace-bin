@@ -6,7 +6,7 @@ import (
 	"github.com/carapace-sh/carapace-bin/pkg/actions/tools/bat"
 	"github.com/carapace-sh/carapace-bin/pkg/actions/tools/brew"
 	"github.com/carapace-sh/carapace-bin/pkg/actions/tools/gh"
-	"github.com/carapace-sh/carapace-bin/pkg/conditions"
+	"github.com/carapace-sh/carapace/pkg/condition"
 	"github.com/carapace-sh/carapace/pkg/style"
 )
 
@@ -14,7 +14,7 @@ func init() {
 	knownVariables["brew"] = func() variables {
 		_bool := carapace.ActionValues("true").StyleF(style.ForKeyword) // brew bool variables are true just by being set
 		return variables{
-			Condition: conditions.ConditionPath("brew"),
+			Condition: condition.Executable("brew"),
 			Variables: map[string]string{
 				"HOMEBREW_ALLOWED_TAPS":                     "A space-separated list of taps",
 				"HOMEBREW_API_AUTO_UPDATE_SECS":             "Check Homebrew's API for new formulae or cask data automatically",
