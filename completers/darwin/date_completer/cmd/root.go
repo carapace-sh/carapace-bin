@@ -19,14 +19,14 @@ func Execute() error {
 func init() {
 	carapace.Gen(rootCmd).Standalone()
 
-	rootCmd.Flags().StringS("v", "v", "", "Adjust (add or subtract) the specified value from the current date")
-	rootCmd.Flags().StringS("f", "f", "", "Use fmt as the format string to parse the input (with -j)")
 	rootCmd.Flags().StringS("I", "I", "", "Output date/time in ISO 8601 format")
+	rootCmd.Flags().BoolS("R", "R", false, "Output date and time in RFC 2822 format")
+	rootCmd.Flags().StringS("f", "f", "", "Use fmt as the format string to parse the input (with -j)")
 	rootCmd.Flags().BoolS("j", "j", false, "Do not try to set the date")
 	rootCmd.Flags().BoolS("n", "n", false, "Ignored for compatibility")
 	rootCmd.Flags().StringS("r", "r", "", "Print the date and time for epoch seconds or a file's modification time")
-	rootCmd.Flags().BoolS("R", "R", false, "Output date and time in RFC 2822 format")
 	rootCmd.Flags().BoolS("u", "u", false, "Display or set the date in UTC (Coordinated Universal) time")
+	rootCmd.Flags().StringS("v", "v", "", "Adjust (add or subtract) the specified value from the current date")
 	rootCmd.Flags().StringS("z", "z", "", "Display the date in the specified time zone")
 
 	rootCmd.Flag("I").NoOptDefVal = "date"
