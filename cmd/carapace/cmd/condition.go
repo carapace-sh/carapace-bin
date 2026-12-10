@@ -75,8 +75,12 @@ func printCondition(name string) {
 
 		reference := m.Reference
 		if reference == "" {
+			reference = "https://pkg.go.dev/github.com/carapace-sh/carapace-bin/pkg/conditions/"
 			path := strings.ReplaceAll(name, ".", "/")
-			reference = fmt.Sprintf("https://pkg.go.dev/github.com/carapace-sh/carapace-bin/pkg/conditions/%v#Condition%v", filepath.Dir(path), filepath.Base(path))
+			if dir := filepath.Dir(path); dir != "." {
+				reference += dir + "/"
+			}
+			reference += fmt.Sprintf("#Condition%v", filepath.Base(path))
 		}
 
 		fmt.Printf(`signature:   $%v%v
