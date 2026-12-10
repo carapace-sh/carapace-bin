@@ -73,7 +73,7 @@ func TestTcshCompleteLineQuoting(t *testing.T) {
 		}
 	}
 	want := []string{"complete", benign,
-		"p@*@`echo \"$COMMAND_LINE''\" | xargs env CARAPACE_SHELL=tcsh carapace my.tool-2 tcsh `@@", ";"}
+		"p@*@`env CARAPACE_COMPLINE=\"$COMMAND_LINE\" CARAPACE_SHELL=tcsh carapace my.tool-2 tcsh `@@", ";"}
 	if len(got) != len(want) {
 		t.Fatalf("token count = %v, want %v: %v", len(got), len(want), got)
 	}

@@ -3,7 +3,7 @@ module github.com/carapace-sh/carapace-bin
 go 1.26.2
 
 require (
-	github.com/carapace-sh/carapace v1.18.2
+	github.com/carapace-sh/carapace v1.18.3-0.20261207222456-3a31d231df56
 	github.com/carapace-sh/carapace-bridge v1.8.2
 	github.com/carapace-sh/carapace-jjlex v0.1.25
 	github.com/carapace-sh/carapace-jq v0.0.4

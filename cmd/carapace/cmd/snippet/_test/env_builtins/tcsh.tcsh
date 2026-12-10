@@ -1,1 +1,1 @@
-complete "example" 'p@*@`echo "$COMMAND_LINE'"''"'" | xargs env CARAPACE_SHELL=tcsh carapace example tcsh `@@' ;
+complete "example" 'p@*@`env CARAPACE_COMPLINE="$COMMAND_LINE" CARAPACE_SHELL=tcsh carapace example tcsh `@@' ;
