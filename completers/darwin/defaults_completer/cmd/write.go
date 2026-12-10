@@ -14,14 +14,14 @@ var writeCmd = &cobra.Command{
 
 func init() {
 	carapace.Gen(writeCmd).Standalone()
-	writeCmd.Flags().Bool("array", false, "Write an array")
-	writeCmd.Flags().Bool("array-add", false, "Append to an array")
-	writeCmd.Flags().Bool("bool", false, "Write a boolean value")
-	writeCmd.Flags().Bool("data", false, "Write raw data (hex)")
-	writeCmd.Flags().Bool("date", false, "Write a date")
-	writeCmd.Flags().Bool("float", false, "Write a float value")
-	writeCmd.Flags().Bool("int", false, "Write an integer value")
-	writeCmd.Flags().Bool("string", false, "Write a string value")
+	writeCmd.Flags().BoolS("array", "array", false, "Write an array")
+	writeCmd.Flags().BoolS("array-add", "array-add", false, "Append to an array")
+	writeCmd.Flags().BoolS("bool", "bool", false, "Write a boolean value")
+	writeCmd.Flags().BoolS("data", "data", false, "Write raw data (hex)")
+	writeCmd.Flags().BoolS("date", "date", false, "Write a date")
+	writeCmd.Flags().BoolS("float", "float", false, "Write a float value")
+	writeCmd.Flags().BoolS("int", "int", false, "Write an integer value")
+	writeCmd.Flags().BoolS("string", "string", false, "Write a string value")
 	rootCmd.AddCommand(writeCmd)
 	carapace.Gen(writeCmd).PositionalCompletion(
 		defaults.ActionDomains(),

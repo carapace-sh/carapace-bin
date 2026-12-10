@@ -3,6 +3,7 @@ package cmd
 import (
 	"github.com/carapace-sh/carapace"
 	"github.com/spf13/cobra"
+	"github.com/spf13/pflag"
 )
 
 var rootCmd = &cobra.Command{
@@ -18,17 +19,22 @@ func Execute() error {
 func init() {
 	carapace.Gen(rootCmd).Standalone()
 
-	rootCmd.Flags().StringP("adjust", "v", "", "Adjust (add or subtract) the specified value from the current date")
-	rootCmd.Flags().StringP("format", "f", "", "Use fmt as the format string to parse the input (with -j)")
-	rootCmd.Flags().StringP("iso-8601", "I", "", "Output date/time in ISO 8601 format")
+	rootCmd.Flags().StringS("I", "I", "", "Output date/time in ISO 8601 format")
+	rootCmd.Flags().BoolS("R", "R", false, "Output date and time in RFC 2822 format")
+	rootCmd.Flags().StringS("f", "f", "", "Use fmt as the format string to parse the input (with -j)")
 	rootCmd.Flags().BoolS("j", "j", false, "Do not try to set the date")
-	rootCmd.Flags().BoolP("no-adjust", "n", false, "Do not adjust the time if the clock is out of sync")
-	rootCmd.Flags().StringP("reference", "r", "", "Print the date and time of the file referenced by file")
-	rootCmd.Flags().BoolP("rfc-2822", "R", false, "Output date and time in RFC 2822 format")
-	rootCmd.Flags().BoolP("utc", "u", false, "Display or set the date in UTC (Coordinated Universal) time")
+	rootCmd.Flags().BoolS("n", "n", false, "Ignored for compatibility")
+	rootCmd.Flags().StringS("r", "r", "", "Print the date and time for epoch seconds or a file's modification time")
+	rootCmd.Flags().BoolS("u", "u", false, "Display or set the date in UTC (Coordinated Universal) time")
+	rootCmd.Flags().StringS("v", "v", "", "Adjust (add or subtract) the specified value from the current date")
+	rootCmd.Flags().StringS("z", "z", "", "Display the date in the specified time zone")
+
+	rootCmd.Flag("I").NoOptDefVal = "date"
+	rootCmd.Flag("I").OptargDelimiter = pflag.DelimiterDisabled
 
 	carapace.Gen(rootCmd).FlagCompletion(carapace.ActionMap{
-		"reference": carapace.ActionFiles(),
+		"I": carapace.ActionValues("date", "hours", "minutes", "ns", "seconds"),
+		"r": carapace.ActionFiles(),
 	})
 
 	carapace.Gen(rootCmd).PositionalCompletion(
