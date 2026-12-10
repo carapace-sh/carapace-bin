@@ -2,7 +2,7 @@ package env
 
 import (
 	"github.com/carapace-sh/carapace"
-	"github.com/carapace-sh/carapace-bin/pkg/conditions"
+	"github.com/carapace-sh/carapace/pkg/condition"
 	"github.com/carapace-sh/carapace/pkg/style"
 )
 
@@ -10,7 +10,7 @@ func init() {
 	knownVariables["node"] = func() variables {
 		_bool := carapace.ActionValuesDescribed("0", "disabled", "1", "enabled").StyleF(style.ForKeyword)
 		return variables{
-			Condition: conditions.ConditionPath("node"),
+			Condition: condition.Executable("node"),
 			Variables: map[string]string{
 				"NODE_DEBUG":                   "Comma-separated list of core modules that should print debug information",
 				"NODE_DEBUG_NATIVE":            "Comma-separated list of C++ core modules that should print debug information",

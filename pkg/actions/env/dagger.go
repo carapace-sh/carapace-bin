@@ -2,13 +2,13 @@ package env
 
 import (
 	"github.com/carapace-sh/carapace"
-	"github.com/carapace-sh/carapace-bin/pkg/conditions"
+	"github.com/carapace-sh/carapace/pkg/condition"
 )
 
 func init() {
 	knownVariables["dagger"] = func() variables {
 		return variables{
-			Condition: conditions.ConditionPath("dagger"),
+			Condition: condition.Executable("dagger"),
 			Variables: map[string]string{
 				"DAGGER_CHECK":                "check if dagger is up to date",
 				"DAGGER_NAME":                 "project name",

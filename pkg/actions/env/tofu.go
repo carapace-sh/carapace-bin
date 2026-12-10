@@ -3,8 +3,8 @@ package env
 import (
 	"github.com/carapace-sh/carapace"
 	"github.com/carapace-sh/carapace-bin/pkg/actions/tools/tofu"
-	"github.com/carapace-sh/carapace-bin/pkg/conditions"
 	"github.com/carapace-sh/carapace-bridge/pkg/actions/bridge"
+	"github.com/carapace-sh/carapace/pkg/condition"
 	"github.com/carapace-sh/carapace/pkg/style"
 )
 
@@ -12,7 +12,7 @@ func init() {
 	knownVariables["tofu"] = func() variables {
 		_bool := carapace.ActionValues("false", "true").StyleF(style.ForKeyword)
 		return variables{
-			Condition: conditions.ConditionPath("tofu"),
+			Condition: condition.Executable("tofu"),
 			Variables: map[string]string{
 				"TF_LOG":                      "Enables detailed logs to appear on stderr which is useful for debugging",
 				"TF_LOG_PATH":                 "This specifies where the log should persist its output to",

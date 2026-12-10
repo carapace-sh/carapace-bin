@@ -95,14 +95,16 @@ func conditions(dir string) (string, error) {
 	content := fmt.Sprintf(`package conditions
 
 import (
+	"maps"
+
 	"github.com/carapace-sh/carapace-bin/internal/condition"
 	"github.com/carapace-sh/carapace-spec/pkg/macro"
 )
 
 func init() {
-	MacroMap = macro.MacroMap[condition.Macro]{
+	maps.Copy(MacroMap, macro.MacroMap[condition.Macro]{
 %v
-	}
+	})
 }
 `, strings.Join(macros, "\n"))
 

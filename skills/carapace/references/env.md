@@ -31,7 +31,7 @@ package env
 func init() {
 	knownVariables["docker"] = func() variables {
 		return variables{
-			Condition: conditions.ConditionPath("docker"),
+			Condition: condition.Executable("docker"),
 			Variables: map[string]string{
 				"DOCKER_HOST":          "Daemon socket to connect to",
 				"DOCKER_BUILDKIT":      "Enable BuildKit for docker build",
@@ -55,15 +55,15 @@ Key points:
 | Condition | Description |
 |-----------|-------------|
 | `nil` | Always active (e.g. `common`, `carapace`) |
-| `conditions.ConditionPath("docker")` | Active when `docker` is on `$PATH` |
-| `conditions.ConditionPath("aws")` | Active when `aws` is on `$PATH` |
+| `condition.Executable("docker")` | Active when `docker` is on `$PATH` |
+| `condition.Executable("aws")` | Active when `aws` is on `$PATH` |
 | Build tags in filename | Platform gating (e.g. `common_unix.go`) — no runtime condition needed |
 
-Available conditions from `pkg/conditions`:
-- **`Path`** — executable exists in PATH
-- **`Parent`** — parent directory contains given file/directory
-- **`Os`** — current `runtime.GOOS` matches
-- **`Arch`** — current `runtime.GOARCH` matches
+Available condition macros (for YAML `condition` lists):
+- **`Path`** — executable exists in PATH (`github.com/carapace-sh/carapace/pkg/condition.Executable`)
+- **`Parent`** — parent directory contains given file/directory (`pkg/conditions.ConditionParent`)
+- **`Os`** — current `runtime.GOOS` matches (`github.com/carapace-sh/carapace/pkg/condition.Os`)
+- **`Arch`** — current `runtime.GOARCH` matches (`github.com/carapace-sh/carapace/pkg/condition.Arch`)
 
 ### Completion Action Patterns
 

@@ -5,13 +5,13 @@ import (
 
 	"github.com/carapace-sh/carapace"
 	"github.com/carapace-sh/carapace-bin/pkg/actions/tools/python"
-	"github.com/carapace-sh/carapace-bin/pkg/conditions"
+	"github.com/carapace-sh/carapace/pkg/condition"
 )
 
 func init() {
 	knownVariables["python"] = func() variables {
 		return variables{
-			Condition: conditions.ConditionPath("python"),
+			Condition: condition.Executable("python"),
 			Variables: map[string]string{
 				"PYTHONSAFEPATH":          "prepend a potentially unsafe path to sys.path such as the current directory",
 				"PYTHONHOME":              "Change  the  location  of  the  standard  Python libraries",

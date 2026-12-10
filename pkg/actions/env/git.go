@@ -5,7 +5,7 @@ import (
 	"github.com/carapace-sh/carapace-bin/pkg/actions/net/http"
 	"github.com/carapace-sh/carapace-bin/pkg/actions/time"
 	"github.com/carapace-sh/carapace-bin/pkg/actions/tools/git"
-	"github.com/carapace-sh/carapace-bin/pkg/conditions"
+	"github.com/carapace-sh/carapace/pkg/condition"
 	"github.com/carapace-sh/carapace/pkg/style"
 	"github.com/spf13/cobra"
 )
@@ -14,7 +14,7 @@ func init() {
 	knownVariables["git"] = func() variables {
 		_bool := carapace.ActionValues("false", "true").StyleF(style.ForKeyword)
 		return variables{
-			Condition: conditions.ConditionPath("git"),
+			Condition: condition.Executable("git"),
 			Variables: map[string]string{
 				"GIT_ALTERNATE_OBJECT_DIRECTORIES": "is a colon-separated list which tells Git where to check for objects",
 				"GIT_ASKPASS":                      "is an override for the core.askpass configuration value",

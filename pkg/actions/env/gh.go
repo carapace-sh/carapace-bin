@@ -3,14 +3,14 @@ package env
 import (
 	"github.com/carapace-sh/carapace"
 	"github.com/carapace-sh/carapace-bin/pkg/actions/tools/gh"
-	"github.com/carapace-sh/carapace-bin/pkg/conditions"
 	"github.com/carapace-sh/carapace-bridge/pkg/actions/bridge"
+	"github.com/carapace-sh/carapace/pkg/condition"
 )
 
 func init() {
 	knownVariables["gh"] = func() variables {
 		return variables{
-			Condition: conditions.ConditionPath("gh"),
+			Condition: condition.Executable("gh"),
 			Variables: map[string]string{
 				"GH_TOKEN":              "an authentication token for github.com API requests",
 				"GH_ENTERPRISE_TOKEN":   "an authentication token for API requests to GitHub Enterprise",

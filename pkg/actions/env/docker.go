@@ -3,14 +3,14 @@ package env
 import (
 	"github.com/carapace-sh/carapace"
 	"github.com/carapace-sh/carapace-bin/pkg/actions/tools/docker"
-	"github.com/carapace-sh/carapace-bin/pkg/conditions"
+	"github.com/carapace-sh/carapace/pkg/condition"
 	"github.com/carapace-sh/carapace/pkg/style"
 )
 
 func init() {
 	knownVariables["docker"] = func() variables {
 		return variables{
-			Condition: conditions.ConditionPath("docker"),
+			Condition: condition.Executable("docker"),
 			Variables: map[string]string{
 				"DOCKER_API_VERSION":          "Override the negotiated API version to use for debugging",
 				"DOCKER_CERT_PATH":            "Location of your authentication keys",

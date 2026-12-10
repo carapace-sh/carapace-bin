@@ -4,15 +4,15 @@ import (
 	"github.com/carapace-sh/carapace"
 	"github.com/carapace-sh/carapace-bin/pkg/actions/tools/git"
 	"github.com/carapace-sh/carapace-bin/pkg/actions/tools/golang"
-	"github.com/carapace-sh/carapace-bin/pkg/conditions"
 	"github.com/carapace-sh/carapace-bridge/pkg/actions/bridge"
+	"github.com/carapace-sh/carapace/pkg/condition"
 	"github.com/carapace-sh/carapace/pkg/style"
 )
 
 func init() {
 	knownVariables["golang"] = func() variables {
 		return variables{
-			Condition: conditions.ConditionPath("go"),
+			Condition: condition.Executable("go"),
 			Variables: map[string]string{
 				"AR":                    "The command to use to manipulate library archives when building with the gccgo compiler",
 				"CC":                    "The command to use to compile C code",

@@ -5,8 +5,8 @@ import (
 
 	"github.com/carapace-sh/carapace"
 	"github.com/carapace-sh/carapace-bin/pkg/actions/tools/aws"
-	"github.com/carapace-sh/carapace-bin/pkg/conditions"
 	"github.com/carapace-sh/carapace-bridge/pkg/actions/bridge"
+	"github.com/carapace-sh/carapace/pkg/condition"
 	"github.com/carapace-sh/carapace/pkg/style"
 )
 
@@ -14,7 +14,7 @@ func init() {
 	knownVariables["aws"] = func() variables {
 		_bool := carapace.ActionValues("false", "true").StyleF(style.ForKeyword)
 		return variables{
-			Condition: conditions.ConditionPath("aws"),
+			Condition: condition.Executable("aws"),
 			Variables: map[string]string{
 				"AWS_ACCESS_KEY_ID":         "Specifies an AWS access key associated with an IAM account",
 				"AWS_CA_BUNDLE":             "Specifies the path to a certificate bundle to use for HTTPS certificate validation",

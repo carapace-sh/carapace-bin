@@ -8,10 +8,16 @@ import (
 type Macro struct {
 	macro.Macro[Condition]
 	Description string
+	Reference   string
 }
 
 func (m Macro) WithDescription(s string) Macro {
 	m.Description = s
+	return m
+}
+
+func (m Macro) WithReference(s string) Macro {
+	m.Reference = s
 	return m
 }
 

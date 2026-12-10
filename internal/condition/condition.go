@@ -4,7 +4,7 @@ import (
 	"github.com/carapace-sh/carapace"
 )
 
-type Condition func(c carapace.Context) bool
+type Condition = func(c carapace.Context) bool
 
 // Of combines different conditions.
 func Of(conditions ...Condition) Condition {
