@@ -176,8 +176,8 @@ Even with state files, keep a defensive bridge path:
 ## Status
 
 - Branch: `fix/shell-builtin-state-file`
-- Implemented: Go state reader with env fallback, bash/bash-ble/oil/zsh/fish/nushell/powershell/xonsh/elvish snippet state-dir capture, E2BIG/exec-failure fallback for bash-family xargs snippets, fixture updates, shell state safety tests.
-- Not implemented: variable-content capture (must remain names-only unless an explicit insecure `CARAPACE_BUILTINS` guard is added), docs/release notes, broader cross-shell runtime validation.
+- Implemented: shell state reading is delegated to `pkg/state` of the carapace library (shared `Value` reader with env fallback), bash/bash-ble/oil/zsh/fish/nushell/xonsh/elvish snippet state-dir capture built from the shared `state.Snippet` fragments, aligned on the fixed `carapace/state/<uid>/<pid>` scheme (no temporary directories, cleanup through the library prune), fixture updates, shell state safety tests.
+- Not implemented: variable-content capture (must remain names-only unless an explicit insecure `CARAPACE_BUILTINS` guard is added), powershell builtin state (does not expose builtins properly), docs/release notes, broader cross-shell runtime validation.
 
 ## Implementation plan
 
@@ -186,21 +186,21 @@ Even with state files, keep a defensive bridge path:
    - Plan updated as work progresses.
 
 2. **Go state reader** - done
-   - Added `pkg/actions/shell/state.go` to read keys from `CARAPACE_SHELL_STATE` with legacy `CARAPACE_SHELL_*` env fallback.
-   - Enforced basic path safety: absolute clean dir, `os.OpenRoot`, regular file only, 1 MiB/100k line limits.
-   - Updated `pkg/actions/shell/shell.go` to use the helper.
+   - Replaced the duplicated reader in `pkg/actions/shell/state.go` with `pkg/state.Value` from the carapace library (absolute dir, `os.OpenRoot`, regular file only, 1 MiB cap, symlink rejection), keeping line trimming and the 100k line cap locally.
+   - Legacy `CARAPACE_SHELL_*` env fallback and `pkg/actions/shell/shell.go` usage unchanged.
 
-3. **Snippet generators** - in progress
-   - Updated bash, bash-ble, oil, zsh, fish to write per-key state files and export `CARAPACE_SHELL_STATE`.
-   - Added E2BIG/exec-failure fallback: retry once with `CARAPACE_SHELL_STATE` unset for bash-family shells.
-   - Updated elvish, nushell, powershell, xonsh to write state files instead of exporting large env vars.
-   - tcsh/cmd-clink currently have no shell-internal builtin capture; no E2BIG state export path to migrate.
-   - Still to consider: stronger atomic temp+rename writes, stricter permission checks on existing dirs, Windows ACL behavior, and whether to treat `CARAPACE_SHELL_STATE` as internal.
+3. **Snippet generators** - done
+   - bash, bash-ble, oil, zsh, fish, nushell, xonsh and elvish now splice the per-shell setup fragment from `pkg/state.Snippet` of the carapace library and only provide the state file content lines.
+   - State lives in the fixed per-pid `carapace/state/<uid>/<pid>` directory shared with the carapace snippets (zsh also writes `hashdirs` there), so no shell-side cleanup is needed: stale directories are pruned by the carapace library.
+   - The E2BIG/exec-failure fallback was dropped: with the state directory only a path is passed through the environment, so there is no environment size to exceed; the legacy env fallback in the Go reader covers degraded cases.
+   - powershell is not covered, as it does not expose shell builtins properly; it keeps the pre-existing env-var capture.
+   - tcsh/cmd-clink have no shell-internal builtin capture; no state export path to migrate.
+   - Still to consider: stronger atomic temp+rename writes, Windows ACL behavior (no pruning on Windows yet).
 
-4. **Fixtures and tests** - in progress
-   - Updated snippet fixtures for affected shells.
-   - Added Go tests for state-dir read, env fallback, relative-dir rejection, and missing-file fallback.
-   - Still to add: symlink/size-limit tests and integration coverage.
+4. **Fixtures and tests** - done
+   - Regenerated snippet fixtures for the affected shells.
+   - Go tests cover state-dir read, env fallback, relative-dir rejection, missing-file fallback, symlink rejection and the line limit (through the shared reader).
+   - Still to add: integration coverage.
 
 5. **Docs** - pending
    - Update `docs/src/setup/environment.md` and related docs if `CARAPACE_SHELL_STATE` becomes user-visible or needs internal mention.
@@ -214,7 +214,5 @@ Even with state files, keep a defensive bridge path:
 
 - Should `CARAPACE_SHELL_STATE` be documented as a user-visible knob or treated as internal?
 - Do we accept old-Go/new-snippet incompatibility for experimental builtins, or dual-write small payloads to env as a migration aid?
-- Stable per-shell-session directory vs per-invocation temp directory: which is simpler and safer across all supported shells?
 - Should state writes be atomic per key (`write temp + rename`) to avoid partial reads on interruption?
-- What per-key size limit is appropriate before degrading to empty for that key?
-- Do we need Windows-specific ACL handling beyond Go defaults and PowerShell temp-path behavior?
+- Do we need Windows-specific ACL handling beyond Go defaults, given powershell builtin state is not covered?
