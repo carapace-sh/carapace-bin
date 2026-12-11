@@ -55,17 +55,16 @@ let carapace_completer = {|place|
     null
   } else {
     let carapace_state = (if (($env.XDG_RUNTIME_DIR? | default "") != "") and (($env.XDG_RUNTIME_DIR | path type) == "dir") {
-      let dir = ($env.XDG_RUNTIME_DIR | path join "carapace" "builtins" (id -u | into string) ($nu.pid | into string))
-      mkdir $dir
-      $dir
+      $env.XDG_RUNTIME_DIR
     } else {
-      mktemp -d
-    })
+      ($env.TMPDIR? | default '/tmp')
+    } | path join carapace state (id -u | into string) ($nu.pid | into string))
+    mkdir $carapace_state
     (scope aliases | get name | uniq | str join "\n") | save -f ($carapace_state | path join "aliases")
     (help commands | where category != "" | get name | each { split row " " | first } | uniq  | str join "\n") | save -f ($carapace_state | path join "builtins")
     (help commands | where category == "" | get name | each { split row " " | first } | uniq  | str join "\n") | save -f ($carapace_state | path join "functions")
     (scope variables | get name | uniq | str join "\n") | save -f ($carapace_state | path join "variables")
-    let carapace_env = { CARAPACE_SHELL: 'nushell', CARAPACE_SHELL_STATE: $carapace_state }
+        let carapace_env = { CARAPACE_SHELL: 'nushell', CARAPACE_SHELL_STATE: $carapace_state }
     with-env $carapace_env {
       carapace $spans.0 nushell ...$spans | from json
     }

@@ -1,64 +1,35 @@
 package shell
 
 import (
-	"bufio"
-	"io"
 	"os"
-	"path/filepath"
 	"strings"
+
+	"github.com/carapace-sh/carapace/pkg/state"
 )
 
-const (
-	shellStateEnv = "CARAPACE_SHELL_STATE"
-	maxStateBytes = 1 << 20 // 1 MiB per key
-	maxStateLines = 100000
-)
+const shellStateEnv = "CARAPACE_SHELL_STATE"
+const maxStateLines = 100000
 
+// readShellKey reads values from the state file of the given key within
+// the state directory provided by the calling shell through
+// CARAPACE_SHELL_STATE, falling back to the legacy CARAPACE_SHELL_<KEY>
+// environment variable when unavailable.
 func readShellKey(name string) []string {
-	if dir := os.Getenv(shellStateEnv); dir != "" {
-		if vals, ok := readShellStateKey(dir, name); ok {
-			return vals
-		}
+	if content := state.Value(name); content != "" {
+		return stateLines(content)
 	}
 	return strings.Fields(os.Getenv("CARAPACE_SHELL_" + strings.ToUpper(name)))
 }
 
-func readShellStateKey(dir, name string) ([]string, bool) {
-	if !filepath.IsAbs(dir) {
-		return nil, false
-	}
-
-	root, err := os.OpenRoot(filepath.Clean(dir))
-	if err != nil {
-		return nil, false
-	}
-	defer root.Close()
-
-	f, err := root.Open(name)
-	if err != nil {
-		return nil, false
-	}
-	defer f.Close()
-
-	info, err := f.Stat()
-	if err != nil || !info.Mode().IsRegular() || info.Size() > maxStateBytes {
-		return nil, false
-	}
-
+func stateLines(content string) []string {
 	vals := make([]string, 0, 64)
-	scanner := bufio.NewScanner(io.LimitReader(f, maxStateBytes))
-	scanner.Buffer(make([]byte, 0, 64*1024), 64*1024)
-	for scanner.Scan() {
-		if len(vals) >= maxStateLines {
-			break
-		}
-		line := strings.TrimSpace(scanner.Text())
-		if line != "" {
+	for _, line := range strings.Split(content, "\n") {
+		if line = strings.TrimSpace(line); line != "" {
 			vals = append(vals, line)
+			if len(vals) >= maxStateLines {
+				break
+			}
 		}
 	}
-	if err := scanner.Err(); err != nil {
-		return nil, false
-	}
-	return vals, true
+	return vals
 }

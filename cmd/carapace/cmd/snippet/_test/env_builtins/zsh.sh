@@ -11,19 +11,11 @@ function _carapace_completer {
   local lines
 
   declare -x CARAPACE_COMPLINE="${words}"
-  declare -x CARAPACE_ZSH_HASH_DIRS="$(hash -d)"
   declare -x CARAPACE_SHELL=zsh
-  local _carapace_state _carapace_state_cleanup
-  _carapace_state=""
-  _carapace_state_cleanup=""
-  if [ -n "${XDG_RUNTIME_DIR:-}" ] && [ -d "${XDG_RUNTIME_DIR}" ] && [ -O "${XDG_RUNTIME_DIR}" ] && [ ! -L "${XDG_RUNTIME_DIR}" ]; then
-    _carapace_state="${XDG_RUNTIME_DIR}/carapace/builtins/${UID:-$(id -u)}/$$"
-  else
-    _carapace_state="$(mktemp -d "${TMPDIR:-/tmp}/carapace-builtin.XXXXXX" 2>/dev/null)" || _carapace_state=""
-    _carapace_state_cleanup="$_carapace_state"
-  fi
-  if [ -n "$_carapace_state" ] && mkdir -m 700 -p "$_carapace_state" 2>/dev/null && [ -O "$_carapace_state" ] && [ ! -L "$_carapace_state" ]; then
-    declare -x CARAPACE_SHELL_STATE="$_carapace_state"
+  local _carapace_state="${XDG_RUNTIME_DIR:-${TMPDIR:-/tmp}}/carapace/state/${UID:-$(id -u)}/$$"
+  if mkdir -m 700 -p "$_carapace_state" 2>/dev/null && [ -O "$_carapace_state" ] && [ ! -L "$_carapace_state" ]; then
+    export CARAPACE_SHELL_STATE="$_carapace_state"
+    hash -d > "$_carapace_state/hashdirs" 2>/dev/null
     print -l ${(k)aliases} > "$_carapace_state/aliases"
     print -roC1 -- ${(k)builtins} > "$_carapace_state/builtins"
     print -l ${(ok)functions} > "$_carapace_state/functions"
@@ -32,31 +24,15 @@ function _carapace_completer {
   else
     unset CARAPACE_SHELL_STATE
   fi
+  
 
   # shellcheck disable=SC2086,SC2154,SC2155
   lines="$(echo "${compline}''" | xargs carapace "${command}" zsh 2>/dev/null)"
-  local _carapace_rc=$?
-  if [ $_carapace_rc -eq 1 ]; then
+  if [ $? -eq 1 ]; then
     lines="$(echo "${compline}'" | xargs carapace "${command}" zsh 2>/dev/null)"
-    _carapace_rc=$?
-    if [ $_carapace_rc -eq 1 ]; then
+    if [ $? -eq 1 ]; then
       lines="$(echo "${compline}\"" | xargs carapace "${command}" zsh 2>/dev/null)"
-      _carapace_rc=$?
     fi
-  fi
-  if [ $_carapace_rc -ne 0 ] && [ -n "${CARAPACE_SHELL_STATE:-}" ]; then
-    local _carapace_old_state="${CARAPACE_SHELL_STATE}"
-    unset CARAPACE_SHELL_STATE
-    lines="$(echo "${compline}''" | xargs carapace "${command}" zsh 2>/dev/null)"
-    _carapace_rc=$?
-    if [ $_carapace_rc -eq 1 ]; then
-      lines="$(echo "${compline}'" | xargs carapace "${command}" zsh 2>/dev/null)"
-      _carapace_rc=$?
-      if [ $_carapace_rc -eq 1 ]; then
-        lines="$(echo "${compline}\"" | xargs carapace "${command}" zsh 2>/dev/null)"
-      fi
-    fi
-    declare -x CARAPACE_SHELL_STATE="${_carapace_old_state}"
   fi
 
   local zstyle message noprefix data
@@ -76,7 +52,6 @@ function _carapace_completer {
 
     [[ ${#valuesArr[@]} -gt 1 ]] && _describe -t "${tag}" "${tag}" displaysArr valuesArr -Q -S ''
   done <<<"${data}"
-  [ -n "${_carapace_state_cleanup:-}" ] && rm -rf "$_carapace_state_cleanup"
 }
 
 compdef _carapace_completer example
