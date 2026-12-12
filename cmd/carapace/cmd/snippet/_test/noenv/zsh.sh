@@ -2,11 +2,12 @@
 
 function _carapace_completer {
   local command="$(basename $words[1])"
-  local compline=${words[@]:0:$CURRENT}
+  local raw_compline=${words[@]:0:$CURRENT}
+  local compline=${(j: :)${(qq)${words[@]:0:$((CURRENT-1))}}}" ${words[-1]}"
   local IFS=$'\n'
   local lines
 
-  declare -x CARAPACE_COMPLINE="${words}"
+  declare -x CARAPACE_COMPLINE="${raw_compline}"
   declare -x CARAPACE_ZSH_HASH_DIRS="$(hash -d)"
   declare -x CARAPACE_SHELL=zsh
 
