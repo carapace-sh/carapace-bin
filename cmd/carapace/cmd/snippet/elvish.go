@@ -16,12 +16,14 @@ func Elvish(completers []string) string {
 	}
 
 	envVars := "[E:CARAPACE_SHELL = 'elvish']"
+	pathImport := ""
 	if slices.Contains(env.Builtins(), "elvish") {
-		envVars = "[E:CARAPACE_SHELL = 'elvish'] [E:CARAPACE_SHELL_BUILTINS = (keys $builtin: | to-lines | slurp)]"
+		pathImport = "\nuse path\n" + stateSnippet("elvish", `print (keys $builtin: | to-lines | slurp) > (path:join $carapace-state builtins)`, "")
+		envVars = "[E:CARAPACE_SHELL = 'elvish'] [E:CARAPACE_SHELL_STATE = $carapace-state]"
 	}
 
 	snippet := `use builtin
-%v
+%v%v
 
 put %v | each {|c|
     set edit:completion:arg-completer[$c] = {|@arg|
@@ -46,5 +48,5 @@ put %v | each {|c|
 }
 `
 
-	return fmt.Sprintf(snippet, pathSnippet("elvish"), shlex.Join(completers, shlex.Elvish), envVars, windowsSnippet)
+	return fmt.Sprintf(snippet, pathSnippet("elvish"), pathImport, shlex.Join(completers, shlex.Elvish), envVars, windowsSnippet)
 }

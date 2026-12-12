@@ -29,7 +29,7 @@ func init() {
 				"CARAPACE_SANDBOX":            "mock context for sandbox tests",
 				"CARAPACE_TOOLTIP":            "enable tooltip style",
 				"CARAPACE_UNFILTERED":         "skip the final filtering step",
-				"CARAPACE_ZSH_HASH_DIRS":      "zsh hash directories",
+				"CARAPACE_SHELL_STATE":        "directory provided by the calling shell for state files",
 				"CARAPACE_ZSH_STYLE_LIMIT":    "max values to style in zsh",
 				// carapace-bin
 				"CARAPACE_EXCLUDES": "internal completers to exclude",

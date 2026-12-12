@@ -12,12 +12,11 @@ import (
 func Fish(completers []string) string {
 	builtins := ""
 	if slices.Contains(env.Builtins(), "fish") {
-		builtins = `  set --local --export CARAPACE_SHELL_ALIASES (alias | string replace -r 'alias ' '' | string replace -r '=.*' '')
-  set --local --export CARAPACE_SHELL_BUILTINS (builtin --names)
-  set --local --export CARAPACE_SHELL_FUNCTIONS (functions --all)
-  set --local --export CARAPACE_SHELL_JOBS (jobs 2>/dev/null | string match -r '^\d+\s+\d+\s+(running|stopped|suspended|continued)' | string replace -r '^(\d+).*' '%%$1')
-  set --local --export CARAPACE_SHELL_VARIABLES (set --names)
-`
+		builtins = stateSnippet("fish", `alias | string replace -r 'alias ' '' | string replace -r '=.*' '' > "$_carapace_state/aliases"
+builtin --names > "$_carapace_state/builtins"
+functions --all > "$_carapace_state/functions"
+jobs 2>/dev/null | string match -r '^\d+\s+\d+\s+(running|stopped|suspended|continued)' | string replace -r '^(\d+).*' '%%$1' > "$_carapace_state/jobs"
+set --names > "$_carapace_state/variables"`, "  ") + "\n"
 	}
 
 	snippet := `%v%v

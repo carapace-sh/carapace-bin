@@ -12,11 +12,18 @@ _carapace_completer() {
   export COMP_WORDBREAKS
 
   declare -x CARAPACE_SHELL=bash
-  declare -x CARAPACE_SHELL_ALIASES="$(compgen -a)"
-  declare -x CARAPACE_SHELL_BUILTINS="$(compgen -b)"
-  declare -x CARAPACE_SHELL_FUNCTIONS="$(compgen -A function)"
-  declare -x CARAPACE_SHELL_JOBS="$(jobs 2>/dev/null | while read -r line; do [[ $line =~ \[([0-9]+)\] ]] && echo "%${BASH_REMATCH[1]}"; done)"
-  declare -x CARAPACE_SHELL_VARIABLES="$(compgen -v)"
+  local _carapace_state="${XDG_RUNTIME_DIR:-${TMPDIR:-/tmp}}/carapace/state/${UID:-$(id -u)}/$$"
+  if mkdir -m 700 -p "$_carapace_state" 2>/dev/null && [ -O "$_carapace_state" ] && [ ! -L "$_carapace_state" ]; then
+    export CARAPACE_SHELL_STATE="$_carapace_state"
+    compgen -a > "$_carapace_state/aliases"
+    compgen -b > "$_carapace_state/builtins"
+    compgen -A function > "$_carapace_state/functions"
+    jobs 2>/dev/null | while read -r line; do [[ $line =~ \[([0-9]+)\] ]] && echo "%${BASH_REMATCH[1]}"; done > "$_carapace_state/jobs"
+    compgen -v > "$_carapace_state/variables"
+  else
+    unset CARAPACE_SHELL_STATE
+  fi
+  
 
   local command="${COMP_WORDS[0]}" nospace data compline="${COMP_LINE:0:${COMP_POINT}}"
 

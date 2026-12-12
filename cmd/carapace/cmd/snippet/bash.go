@@ -11,12 +11,11 @@ import (
 func bashCompleter(captureBuiltins bool) string {
 	builtins := ""
 	if captureBuiltins {
-		builtins = `  declare -x CARAPACE_SHELL_ALIASES="$(compgen -a)"
-  declare -x CARAPACE_SHELL_BUILTINS="$(compgen -b)"
-  declare -x CARAPACE_SHELL_FUNCTIONS="$(compgen -A function)"
-  declare -x CARAPACE_SHELL_JOBS="$(jobs 2>/dev/null | while read -r line; do [[ $line =~ \[([0-9]+)\] ]] && echo "%${BASH_REMATCH[1]}"; done)"
-  declare -x CARAPACE_SHELL_VARIABLES="$(compgen -v)"
-`
+		builtins = stateSnippet("bash", `compgen -a > "$_carapace_state/aliases"
+compgen -b > "$_carapace_state/builtins"
+compgen -A function > "$_carapace_state/functions"
+jobs 2>/dev/null | while read -r line; do [[ $line =~ \[([0-9]+)\] ]] && echo "%${BASH_REMATCH[1]}"; done > "$_carapace_state/jobs"
+compgen -v > "$_carapace_state/variables"`, "  ") + "\n"
 	}
 
 	return fmt.Sprintf(`_carapace_completer() {

@@ -11,12 +11,11 @@ import (
 func Oil(completers []string) string {
 	builtins := ""
 	if slices.Contains(env.Builtins(), "oil") {
-		builtins = `  declare -x CARAPACE_SHELL_ALIASES="$(alias | sed 's/alias //' | sed 's/=.*//')"
-  declare -x CARAPACE_SHELL_BUILTINS="$(compgen -b)"
-  declare -x CARAPACE_SHELL_FUNCTIONS="$(compgen -A function)"
-  declare -x CARAPACE_SHELL_JOBS="$(jobs 2>/dev/null | while read -r line; do [[ $line =~ \[([0-9]+)\] ]] && echo "%%${BASH_REMATCH[1]}"; done)"
-  declare -x CARAPACE_SHELL_VARIABLES="$(compgen -v)"
-`
+		builtins = stateSnippet("oil", `alias | sed 's/alias //' | sed 's/=.*//' > "$_carapace_state/aliases"
+compgen -b > "$_carapace_state/builtins"
+compgen -A function > "$_carapace_state/functions"
+jobs 2>/dev/null | while read -r line; do [[ $line =~ \[([0-9]+)\] ]] && echo "%%${BASH_REMATCH[1]}"; done > "$_carapace_state/jobs"
+compgen -v > "$_carapace_state/variables"`, "  ") + "\n"
 	}
 
 	return fmt.Sprintf(`%v%v

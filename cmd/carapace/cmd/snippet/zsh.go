@@ -11,12 +11,12 @@ import (
 func Zsh(completers []string) string {
 	builtins := ""
 	if slices.Contains(env.Builtins(), "zsh") {
-		builtins = `  declare -x CARAPACE_SHELL_ALIASES="${(k)aliases}"
-  declare -x CARAPACE_SHELL_BUILTINS="$(print -roC1 -- ${(k)builtins})"
-  declare -x CARAPACE_SHELL_FUNCTIONS="$(print -l ${(ok)functions})"
-  declare -x CARAPACE_SHELL_JOBS="$(print -l ${${(k)jobtexts}/#/%%%%})"
-  declare -x CARAPACE_SHELL_VARIABLES="$(print -l ${(ok)parameters})"
-`
+		builtins = stateSnippet("zsh", `hash -d > "$_carapace_state/hashdirs" 2>/dev/null
+print -l ${(k)aliases} > "$_carapace_state/aliases"
+print -roC1 -- ${(k)builtins} > "$_carapace_state/builtins"
+print -l ${(ok)functions} > "$_carapace_state/functions"
+print -l ${${(k)jobtexts}/#/%%%%} > "$_carapace_state/jobs"
+print -l ${(ok)parameters} > "$_carapace_state/variables"`, "  ") + "\n"
 	}
 
 	return fmt.Sprintf(`%v%v
@@ -28,7 +28,6 @@ function _carapace_completer {
   local lines
 
   declare -x CARAPACE_COMPLINE="${words}"
-  declare -x CARAPACE_ZSH_HASH_DIRS="$(hash -d)"
   declare -x CARAPACE_SHELL=zsh
 %v
   # shellcheck disable=SC2086,SC2154,SC2155

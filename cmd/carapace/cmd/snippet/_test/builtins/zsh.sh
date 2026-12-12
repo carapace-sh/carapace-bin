@@ -7,13 +7,20 @@ function _carapace_completer {
   local lines
 
   declare -x CARAPACE_COMPLINE="${words}"
-  declare -x CARAPACE_ZSH_HASH_DIRS="$(hash -d)"
   declare -x CARAPACE_SHELL=zsh
-  declare -x CARAPACE_SHELL_ALIASES="${(k)aliases}"
-  declare -x CARAPACE_SHELL_BUILTINS="$(print -roC1 -- ${(k)builtins})"
-  declare -x CARAPACE_SHELL_FUNCTIONS="$(print -l ${(ok)functions})"
-  declare -x CARAPACE_SHELL_JOBS="$(print -l ${${(k)jobtexts}/#/%%%%})"
-  declare -x CARAPACE_SHELL_VARIABLES="$(print -l ${(ok)parameters})"
+  local _carapace_state="${XDG_RUNTIME_DIR:-${TMPDIR:-/tmp}}/carapace/state/${UID:-$(id -u)}/$$"
+  if mkdir -m 700 -p "$_carapace_state" 2>/dev/null && [ -O "$_carapace_state" ] && [ ! -L "$_carapace_state" ]; then
+    export CARAPACE_SHELL_STATE="$_carapace_state"
+    hash -d > "$_carapace_state/hashdirs" 2>/dev/null
+    print -l ${(k)aliases} > "$_carapace_state/aliases"
+    print -roC1 -- ${(k)builtins} > "$_carapace_state/builtins"
+    print -l ${(ok)functions} > "$_carapace_state/functions"
+    print -l ${${(k)jobtexts}/#/%%%%} > "$_carapace_state/jobs"
+    print -l ${(ok)parameters} > "$_carapace_state/variables"
+  else
+    unset CARAPACE_SHELL_STATE
+  fi
+  
 
   # shellcheck disable=SC2086,SC2154,SC2155
   lines="$(echo "${compline}''" | xargs carapace "${command}" zsh 2>/dev/null)"
