@@ -13,6 +13,8 @@ func ActionAgents() carapace.Action {
 	return carapace.Batch(
 		carapace.ActionValuesDescribed(
 			"antigravity", "Antigravity",
+			"antigravity2.0", "Antigravity 2.0",
+			"antigravity-cli", "Antigravity CLI",
 			"claude-code", "Claude Code",
 			"codex", "Codex",
 			"cursor", "Cursor",
@@ -34,6 +36,7 @@ func ActionAgents() carapace.Action {
 			"droid", "Droid",
 			"firebender", "Firebender",
 			"goose", "Goose",
+			"grok", "Grok",
 			"iflow-cli", "iFlow CLI",
 			"junie", "Junie",
 			"kilo", "Kilo Code",
@@ -57,7 +60,7 @@ func ActionAgents() carapace.Action {
 			"trae-cn", "Trae CN",
 			"universal", "Universal",
 			"warp", "Warp",
-			"windsurf", "Windsurf",
+			"wp-studio", "WordPress Studio",
 			"zencoder", "Zencoder",
 		),
 	).ToA().Tag("agents")

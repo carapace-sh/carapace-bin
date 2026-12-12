@@ -17,6 +17,7 @@ func init() {
 	carapace.Gen(auth_logoutCmd).Standalone()
 
 	auth_logoutCmd.Flags().StringP("hostname", "h", "", "The hostname of the GitHub instance to log out of")
+	auth_logoutCmd.Flags().Bool("no-revoke", false, "Remove local credentials without revoking the GitHub CLI OAuth token")
 	auth_logoutCmd.Flags().StringP("user", "u", "", "The account to log out of")
 	authCmd.AddCommand(auth_logoutCmd)
 
