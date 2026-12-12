@@ -14,10 +14,12 @@ var extension_createCmd = &cobra.Command{
 func init() {
 	carapace.Gen(extension_createCmd).Standalone()
 
+	extension_createCmd.Flags().String("hash-algorithm", "", "Git object hash algorithm for the extension repository: {sha1|sha256}")
 	extension_createCmd.Flags().String("precompiled", "", "Create a precompiled extension. Possible values: go, other")
 	extensionCmd.AddCommand(extension_createCmd)
 
 	carapace.Gen(extension_createCmd).FlagCompletion(carapace.ActionMap{
-		"precompiled": carapace.ActionValues("go", "other"),
+		"hash-algorithm": carapace.ActionValues("sha1", "sha256"),
+		"precompiled":    carapace.ActionValues("go", "other"),
 	})
 }

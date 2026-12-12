@@ -35,7 +35,6 @@ func init() {
 	project_itemEditCmd.Flags().String("title", "", "Title of the draft issue item")
 	project_itemEditCmd.Flags().String("url", "", "URL of the issue or pull request whose project item to edit")
 	project_itemEditCmd.Flags().String("value", "", "Value to set on the field named by `--field`")
-	project_itemEditCmd.MarkFlagRequired("id")
 	projectCmd.AddCommand(project_itemEditCmd)
 
 	// TODO missing flag completion

@@ -27,6 +27,7 @@ func init() {
 	repo_createCmd.Flags().Bool("enable-issues", true, "Enable issues in the new repository")
 	repo_createCmd.Flags().Bool("enable-wiki", true, "Enable wiki in the new repository")
 	repo_createCmd.Flags().StringP("gitignore", "g", "", "Specify a gitignore template for the repository")
+	repo_createCmd.Flags().String("hash-algorithm", "", "Git object hash algorithm for the new repository: {sha1|sha256}")
 	repo_createCmd.Flags().StringP("homepage", "h", "", "Repository home page `URL`")
 	repo_createCmd.Flags().Bool("include-all-branches", false, "Include all branches from template repository")
 	repo_createCmd.Flags().Bool("internal", false, "Make the new repository internal")
@@ -44,9 +45,10 @@ func init() {
 	repoCmd.AddCommand(repo_createCmd)
 
 	carapace.Gen(repo_createCmd).FlagCompletion(carapace.ActionMap{
-		"gitignore": action.ActionGitignoreTemplates(repo_createCmd),
-		"license":   gh.ActionLicenses(gh.HostOpts{}),
-		"source":    carapace.ActionDirectories(),
+		"gitignore":      action.ActionGitignoreTemplates(repo_createCmd),
+		"hash-algorithm": carapace.ActionValues("sha1", "sha256"),
+		"license":        gh.ActionLicenses(gh.HostOpts{}),
+		"source":         carapace.ActionDirectories(),
 		// TODO team
 		"template": gh.ActionOwnerRepositories(gh.HostOpts{}),
 	})
