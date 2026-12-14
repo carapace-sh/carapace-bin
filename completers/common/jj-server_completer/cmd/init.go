@@ -1,7 +1,10 @@
 package cmd
 
 import (
+	"strings"
+
 	"github.com/carapace-sh/carapace"
+	"github.com/carapace-sh/carapace-bin/pkg/styles"
 	"github.com/spf13/cobra"
 )
 
@@ -25,4 +28,30 @@ func init() {
 	initCmd.Flags().String("workspace-name", "default", "Local workspace identifier recorded in repository views")
 	initCmd.MarkFlagRequired("server")
 	rootCmd.AddCommand(initCmd)
+
+	carapace.Gen(initCmd).FlagCompletion(carapace.ActionMap{
+		"index-commit":      actionIndexCommits(),
+		"working-copy-type": carapace.ActionValuesDescribed("jj_server", "syncs state to WorkspaceService", "local", "plain local working copy implementation"),
+	})
+}
+
+func actionIndexCommits() carapace.Action {
+	return carapace.ActionCallback(func(c carapace.Context) carapace.Action {
+		return carapace.ActionExecCommandE("jj", "--color", "never", "--ignore-working-copy", "log", "--no-graph", "--template", `commit_id ++ "\t" ++ description.first_line() ++ "\n"`)(func(output []byte, err error) carapace.Action {
+			if err != nil {
+				return carapace.ActionValues()
+			}
+
+			vals := make([]string, 0)
+			for _, line := range strings.Split(string(output), "\n") {
+				line = strings.TrimRight(line, "\r\n")
+				if strings.TrimSpace(line) == "" {
+					continue
+				}
+				id, desc, _ := strings.Cut(line, "\t")
+				vals = append(vals, strings.TrimSpace(id), strings.TrimSpace(desc))
+			}
+			return carapace.ActionValuesDescribed(vals...).Tag("commits").Style(styles.Git.Commit)
+		})
+	})
 }

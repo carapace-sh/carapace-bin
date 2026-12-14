@@ -2,6 +2,7 @@ package cmd
 
 import (
 	"github.com/carapace-sh/carapace"
+	"github.com/carapace-sh/carapace-jjlex/pkg/actions/tools/jj"
 	"github.com/spf13/cobra"
 )
 
@@ -22,4 +23,9 @@ func init() {
 	cloneCmd.Flags().String("workspace-name", "", "Optional workspace identifier (defaults to a unique ws-<short_id>)")
 	cloneCmd.MarkFlagRequired("server")
 	rootCmd.AddCommand(cloneCmd)
+
+	carapace.Gen(cloneCmd).FlagCompletion(carapace.ActionMap{
+		"revision":          jj.ActionRevsets(jj.RevOpts{}.Default()),
+		"working-copy-type": carapace.ActionValuesDescribed("jj_server", "syncs state to WorkspaceService", "local", "plain local working copy implementation"),
+	})
 }
