@@ -31,18 +31,13 @@ func init() {
 				return carapace.ActionMessage(err.Error())
 			}
 
-			args := []string{"--color", "never", "--ignore-working-copy"}
-			if dir != "" {
-				args = append(args, "--repository", dir)
-			}
-			args = append(args, "workspace", "list", "--no-graph", "--template", `name ++ "\t" ++ target.description().first_line() ++ "\n"`)
-			return carapace.ActionExecCommandE("jj", args...)(func(output []byte, err error) carapace.Action {
+			exec := carapace.ActionExecCommandE("jj", "--color", "never", "--ignore-working-copy", "workspace", "list", "--no-graph", "--template", `name ++ "\t" ++ target.description().first_line() ++ "\n"`)(func(output []byte, err error) carapace.Action {
 				if err != nil {
 					return carapace.ActionValues()
 				}
 
 				vals := make([]string, 0)
-				for _, line := range strings.Split(string(output), "\n") {
+				for line := range strings.SplitSeq(string(output), "\n") {
 					line = strings.TrimRight(line, "\r\n")
 					if strings.TrimSpace(line) == "" {
 						continue
@@ -52,6 +47,10 @@ func init() {
 				}
 				return carapace.ActionValuesDescribed(vals...).Tag("workspaces")
 			})
+			if dir != "" {
+				return exec.Chdir(dir)
+			}
+			return exec
 		}),
 	)
 }
