@@ -104,4 +104,13 @@ func init() {
 			)
 		}
 	})
+
+	carapace.Gen(rootCmd).PositionalCompletion(
+		carapace.ActionCallback(func(c carapace.Context) carapace.Action {
+			if supportsServer(c) { // probe only when listing the first word
+				serverCmd.Hidden = false
+			}
+			return carapace.ActionCommands(rootCmd)
+		}),
+	)
 }
