@@ -1,9 +1,9 @@
 package cmd
 
 import (
-	"strings"
-
 	"github.com/carapace-sh/carapace"
+	"github.com/carapace-sh/carapace-jjlex/pkg/actions/tools/jj"
+	"github.com/carapace-sh/carapace/pkg/traverse"
 	"github.com/spf13/cobra"
 )
 
@@ -25,32 +25,6 @@ func init() {
 	})
 
 	carapace.Gen(workspace_deleteCmd).PositionalCompletion(
-		carapace.ActionCallback(func(c carapace.Context) carapace.Action {
-			dir, err := workspace_deleteCmd.Flags().GetString("repo-dir")
-			if err != nil {
-				return carapace.ActionMessage(err.Error())
-			}
-
-			exec := carapace.ActionExecCommandE("jj", "--color", "never", "--ignore-working-copy", "workspace", "list", "--no-graph", "--template", `name ++ "\t" ++ target.description().first_line() ++ "\n"`)(func(output []byte, err error) carapace.Action {
-				if err != nil {
-					return carapace.ActionValues()
-				}
-
-				vals := make([]string, 0)
-				for line := range strings.SplitSeq(string(output), "\n") {
-					line = strings.TrimRight(line, "\r\n")
-					if strings.TrimSpace(line) == "" {
-						continue
-					}
-					name, desc, _ := strings.Cut(line, "\t")
-					vals = append(vals, strings.TrimSpace(name), strings.TrimSpace(desc))
-				}
-				return carapace.ActionValuesDescribed(vals...).Tag("workspaces")
-			})
-			if dir != "" {
-				return exec.Chdir(dir)
-			}
-			return exec
-		}),
+		jj.ActionWorkspaces().ChdirF(traverse.Flag(workspace_deleteCmd.Flag("repo-dir"))),
 	)
 }
