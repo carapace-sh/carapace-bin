@@ -19,6 +19,6 @@ func init() {
 	workspaceCmd.AddCommand(workspace_listCmd)
 
 	carapace.Gen(workspace_listCmd).FlagCompletion(carapace.ActionMap{
-		"repo-dir": carapace.ActionFiles(),
+		"repo-dir": carapace.ActionDirectories(),
 	})
 }

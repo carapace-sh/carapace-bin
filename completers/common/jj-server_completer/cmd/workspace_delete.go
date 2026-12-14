@@ -21,7 +21,7 @@ func init() {
 	workspaceCmd.AddCommand(workspace_deleteCmd)
 
 	carapace.Gen(workspace_deleteCmd).FlagCompletion(carapace.ActionMap{
-		"repo-dir": carapace.ActionFiles(),
+		"repo-dir": carapace.ActionDirectories(),
 	})
 
 	carapace.Gen(workspace_deleteCmd).PositionalCompletion(

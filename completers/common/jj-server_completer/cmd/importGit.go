@@ -25,6 +25,6 @@ func init() {
 	rootCmd.AddCommand(importGitCmd)
 
 	carapace.Gen(importGitCmd).FlagCompletion(carapace.ActionMap{
-		"git-dir": carapace.ActionFiles(),
+		"git-dir": carapace.ActionDirectories(),
 	})
 }
