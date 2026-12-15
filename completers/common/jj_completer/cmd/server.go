@@ -25,6 +25,6 @@ func init() {
 	rootCmd.AddCommand(serverCmd)
 
 	carapace.Gen(serverCmd).PositionalAnyCompletion(
-		bridge.ActionCarapaceBin("jj-server"),
+		bridge.ActionCarapaceBin("jj-server-cli"),
 	)
 }

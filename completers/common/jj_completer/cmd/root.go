@@ -110,7 +110,7 @@ func init() {
 			if supportsServer(c) { // probe only when listing the first word
 				serverCmd.Hidden = false
 			}
-			return carapace.ActionCommands(rootCmd)
+			return carapace.ActionCommands(rootCmd).Retain("server")
 		}),
 	)
 }
