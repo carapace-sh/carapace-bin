@@ -1,0 +1,50 @@
+package cmd
+
+import (
+	"github.com/carapace-sh/carapace"
+	tangled "github.com/carapace-sh/carapace-bin/pkg/actions/tools/tangled"
+	"github.com/spf13/cobra"
+)
+
+var rootCmd = &cobra.Command{
+	Use:   "tangled",
+	Short: "Work with Tangled repositories, issues and pull requests from the terminal",
+	Run:   func(cmd *cobra.Command, args []string) {},
+}
+
+func Execute() error {
+	return rootCmd.Execute()
+}
+
+func init() {
+	carapace.Gen(rootCmd).Standalone()
+
+	rootCmd.PersistentFlags().String("appview", "", "Appview to read from [config: api.appview, env: TANGLED_APPVIEW]")
+	rootCmd.PersistentFlags().String("color", "", "When to colorize output [config: ui.color]")
+	rootCmd.PersistentFlags().StringSlice("config", nil, "Set a config option for this command, such as ui.color=never (can be repeated)")
+	rootCmd.PersistentFlags().StringSlice("config-file", nil, "Read additional config from a TOML file, after the user config (can be repeated)")
+	rootCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
+	rootCmd.PersistentFlags().String("knot-url", "", "Send knot writes here instead of to the repository's knot")
+	rootCmd.PersistentFlags().Bool("no-pager", false, "Disable the pager [config: ui.pager]")
+	rootCmd.PersistentFlags().String("oauth-client-id", "", "OAuth client ID to log in with, or `loopback` for a development client")
+	rootCmd.PersistentFlags().String("plc-url", "https://plc.directory", "PLC directory used to verify the account an OAuth login returns")
+	rootCmd.PersistentFlags().BoolP("quiet", "q", false, "Silence status messages and hints")
+	rootCmd.PersistentFlags().StringP("repo", "R", "", "Repository to work with: OWNER/NAME, a Tangled URL or a DID")
+	rootCmd.PersistentFlags().String("spindle-url", "", "Send pipeline and secret calls here instead of to the repository's spindle")
+	rootCmd.PersistentFlags().StringP("user", "u", "", "Account to act as: the handle or DID of an account you've logged in with [default: the account pinned in this clone, then the one from `tangled auth switch`]")
+	rootCmd.PersistentFlags().CountP("verbose", "v", "Print logs to stderr; repeat for more detail [env: TANGLED_LOG]")
+	rootCmd.Flags().BoolP("version", "V", false, "Print version")
+	rootCmd.PersistentFlags().String("web-url", "", "Base URL for printed web links [config: web.url, env: TANGLED_WEB]")
+
+	carapace.Gen(rootCmd).FlagCompletion(carapace.ActionMap{
+		"color":       carapace.ActionValues("always", "auto", "never"),
+		"config-file": carapace.ActionFiles(),
+		"repo":        tangled.ActionRepositories(),
+		"user":        tangled.ActionAccounts(),
+	})
+
+	rootCmd.Flag("knot-url").Hidden = true
+	rootCmd.Flag("oauth-client-id").Hidden = true
+	rootCmd.Flag("plc-url").Hidden = true
+	rootCmd.Flag("spindle-url").Hidden = true
+}
