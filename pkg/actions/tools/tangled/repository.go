@@ -6,7 +6,6 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"os/exec"
 	"strings"
 	"time"
 
@@ -42,11 +41,59 @@ type repoRemote struct {
 }
 
 // remoteRepos parses the tangled remotes of this checkout.
-func remoteRepos() []repoRemote {
-	output, err := exec.Command("git", "remote", "-v").Output()
+// tangledHosts returns the hosts that count as tangled: the web.url host
+// plus any additional hosts from TANGLED_HOSTS.
+func tangledHosts(c carapace.Context) map[string]bool {
+	hosts := map[string]bool{"tangled.org": true}
+	if output, err := c.Command("tangled", "--quiet", "config", "get", "web.url").Output(); err == nil {
+		if parsed, err := url.Parse(strings.TrimSpace(string(output))); err == nil {
+			if host := strings.ToLower(parsed.Hostname()); host != "" {
+				hosts[host] = true
+			}
+		}
+	}
+	for _, host := range strings.Split(c.Getenv("TANGLED_HOSTS"), ",") {
+		if host = strings.ToLower(strings.TrimSpace(host)); host != "" {
+			hosts[host] = true
+		}
+	}
+	return hosts
+}
+
+// repoFromURL parses OWNER/NAME from a remote URL if its host is tangled.
+func repoFromURL(raw string, hosts map[string]bool) (string, bool) {
+	switch {
+	case strings.HasPrefix(raw, "https://"), strings.HasPrefix(raw, "ssh://"):
+		parsed, err := url.Parse(raw)
+		if err != nil {
+			return "", false
+		}
+		if !hosts[strings.ToLower(parsed.Hostname())] {
+			return "", false
+		}
+		return strings.TrimSuffix(strings.TrimPrefix(parsed.Path, "/"), ".git"), true
+	default: // scp-like syntax, such as git@tangled.org:OWNER/NAME.git
+		host, path, found := strings.Cut(raw, ":")
+		if !found {
+			return "", false
+		}
+		if index := strings.LastIndex(host, "@"); index != -1 {
+			host = host[index+1:]
+		}
+		if !hosts[strings.ToLower(host)] {
+			return "", false
+		}
+		return strings.TrimSuffix(strings.TrimPrefix(path, "/"), ".git"), true
+	}
+}
+
+// remoteRepos parses the tangled remotes of this checkout.
+func remoteRepos(c carapace.Context) []repoRemote {
+	output, err := c.Command("git", "remote", "-v").Output()
 	if err != nil {
 		return nil
 	}
+	hosts := tangledHosts(c)
 	seen := map[string]bool{}
 	repos := make([]repoRemote, 0)
 	for _, line := range strings.Split(string(output), "\n") {
@@ -54,19 +101,9 @@ func remoteRepos() []repoRemote {
 		if len(fields) < 2 {
 			continue
 		}
-		remote, remoteURL := fields[0], fields[1]
-		var name string
-		switch {
-		case strings.HasPrefix(remoteURL, "https://tangled.org/"):
-			name = strings.TrimSuffix(strings.TrimPrefix(remoteURL, "https://tangled.org/"), ".git")
-		case strings.HasPrefix(remoteURL, "git@tangled.org:"):
-			name = strings.TrimSuffix(strings.TrimPrefix(remoteURL, "git@tangled.org:"), ".git")
-		default:
-			continue
-		}
-		if name != "" && !seen[name] {
+		if name, ok := repoFromURL(fields[1], hosts); ok && name != "" && !seen[name] {
 			seen[name] = true
-			repos = append(repos, repoRemote{Repository: name, Remote: remote})
+			repos = append(repos, repoRemote{Repository: name, Remote: fields[0]})
 		}
 	}
 	return repos
@@ -106,7 +143,7 @@ func appviewXRPC(c carapace.Context, nsid string, params map[string]string) ([]b
 func ActionRepositories() carapace.Action {
 	return carapace.ActionCallback(func(c carapace.Context) carapace.Action {
 		vals := make([]string, 0)
-		for _, repo := range remoteRepos() {
+		for _, repo := range remoteRepos(c) {
 			vals = append(vals, repo.Repository, repo.Remote)
 		}
 		return carapace.ActionValuesDescribed(vals...)
@@ -135,7 +172,7 @@ func actionRepoOwners() carapace.Action {
 	return carapace.ActionCallback(func(c carapace.Context) carapace.Action {
 		vals := make([]string, 0)
 		seen := map[string]bool{}
-		for _, repo := range remoteRepos() {
+		for _, repo := range remoteRepos(c) {
 			if owner, _, found := strings.Cut(repo.Repository, "/"); found && !seen[owner] {
 				seen[owner] = true
 				vals = append(vals, owner, repo.Remote)
@@ -172,7 +209,7 @@ func actionRepoNames(owner string) carapace.Action {
 	return carapace.ActionCallback(func(c carapace.Context) carapace.Action {
 		vals := make([]string, 0)
 		seen := map[string]bool{}
-		for _, repo := range remoteRepos() {
+		for _, repo := range remoteRepos(c) {
 			if candidate, _, found := strings.Cut(repo.Repository, "/"); found && candidate == owner {
 				if name, _, found := strings.Cut(repo.Repository, "/"); found && !seen[name] {
 					seen[name] = true
