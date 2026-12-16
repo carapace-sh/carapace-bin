@@ -4,6 +4,7 @@ import (
 	"github.com/carapace-sh/carapace"
 	tangled "github.com/carapace-sh/carapace-bin/pkg/actions/tools/tangled"
 	"github.com/spf13/cobra"
+	"github.com/spf13/pflag"
 )
 
 var rootCmd = &cobra.Command{
@@ -42,6 +43,18 @@ func init() {
 		"config-file": carapace.ActionFiles(),
 		"repo":        tangled.ActionRepositories(),
 		"user":        tangled.ActionAccounts(),
+	})
+
+	carapace.Gen(rootCmd).PreInvoke(func(cmd *cobra.Command, flag *pflag.Flag, action carapace.Action) carapace.Action {
+		return carapace.ActionCallback(func(c carapace.Context) carapace.Action {
+			if f := rootCmd.Flag("repo"); f.Changed {
+				c.Setenv("TANGLED_REPO", f.Value.String())
+			}
+			if f := rootCmd.Flag("user"); f.Changed {
+				c.Setenv("TANGLED_USER", f.Value.String())
+			}
+			return action.Invoke(c).ToA()
+		})
 	})
 
 	rootCmd.Flag("knot-url").Hidden = true
