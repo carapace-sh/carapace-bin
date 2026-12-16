@@ -40,6 +40,7 @@ func init() {
 
 	carapace.Gen(rootCmd).FlagCompletion(carapace.ActionMap{
 		"color":       carapace.ActionValues("always", "auto", "never"),
+		"config":      tangled.ActionConfig(),
 		"config-file": carapace.ActionFiles(),
 		"repo":        tangled.ActionRepos(),
 		"user":        tangled.ActionAccounts(),
