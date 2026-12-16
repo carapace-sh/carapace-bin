@@ -41,7 +41,7 @@ func init() {
 	carapace.Gen(rootCmd).FlagCompletion(carapace.ActionMap{
 		"color":       carapace.ActionValues("always", "auto", "never"),
 		"config-file": carapace.ActionFiles(),
-		"repo":        tangled.ActionRepositories(),
+		"repo":        tangled.ActionRepos(),
 		"user":        tangled.ActionAccounts(),
 	})
 
@@ -52,6 +52,9 @@ func init() {
 			}
 			if f := rootCmd.Flag("user"); f.Changed {
 				c.Setenv("TANGLED_USER", f.Value.String())
+			}
+			if f := rootCmd.Flag("appview"); f.Changed {
+				c.Setenv("TANGLED_APPVIEW", f.Value.String())
 			}
 			return action.Invoke(c).ToA()
 		})
