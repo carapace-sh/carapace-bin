@@ -3,6 +3,8 @@ package cmd
 import (
 	"github.com/carapace-sh/carapace"
 	tangled "github.com/carapace-sh/carapace-bin/pkg/actions/tools/tangled"
+	"github.com/carapace-sh/carapace-bin/pkg/styles"
+	"github.com/carapace-sh/carapace/pkg/style"
 	"github.com/spf13/cobra"
 )
 
@@ -25,7 +27,13 @@ func init() {
 
 	carapace.Gen(issue_listCmd).FlagCompletion(carapace.ActionMap{
 		"order": carapace.ActionValues("newest", "oldest"),
-		"state": carapace.ActionValues("all", "closed", "completed", "merged", "open"),
+		"state": carapace.ActionStyledValues(
+			"all", style.Default,
+			"closed", styles.Tangled.StateClosed,
+			"completed", styles.Tangled.StateCompleted,
+			"merged", styles.Tangled.StateMerged,
+			"open", styles.Tangled.StateOpen,
+		),
 	})
 
 	carapace.Gen(issue_listCmd).FlagCompletion(carapace.ActionMap{

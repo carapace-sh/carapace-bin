@@ -4,6 +4,8 @@ import (
 	"encoding/json"
 
 	"github.com/carapace-sh/carapace"
+	"github.com/carapace-sh/carapace-bin/pkg/styles"
+	"github.com/carapace-sh/carapace/pkg/style"
 )
 
 type login struct {
@@ -24,8 +26,15 @@ func ActionAccounts() carapace.Action {
 		}
 		vals := make([]string, 0)
 		for _, l := range logins {
-			vals = append(vals, l.Handle, l.DID)
+			s := style.Default
+			switch {
+			case !l.Valid:
+				s = styles.Tangled.AccountInvalid
+			case l.Current:
+				s = styles.Tangled.AccountCurrent
+			}
+			vals = append(vals, l.Handle, l.DID, s)
 		}
-		return carapace.ActionValuesDescribed(vals...)
+		return carapace.ActionStyledValuesDescribed(vals...)
 	}).Tag("accounts")
 }

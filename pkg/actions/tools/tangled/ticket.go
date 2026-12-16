@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 
 	"github.com/carapace-sh/carapace"
+	"github.com/carapace-sh/carapace-bin/pkg/styles"
 )
 
 type ticketItem struct {
@@ -24,9 +25,9 @@ func actionTickets(command string) carapace.Action {
 		}
 		vals := make([]string, 0)
 		for _, item := range items {
-			vals = append(vals, rkey(item.URI), trimmed(item.Value.Title.Text))
+			vals = append(vals, rkey(item.URI), trimmed(item.Value.Title.Text), styles.Tangled.ForState(item.State, carapace.Context{}))
 		}
-		return carapace.ActionValuesDescribed(vals...)
+		return carapace.ActionStyledValuesDescribed(vals...)
 	})
 }
 
