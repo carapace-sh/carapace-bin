@@ -29,6 +29,7 @@ func init() {
 
 	carapace.Gen(util_event_listenCmd).FlagCompletion(carapace.ActionMap{
 		"collection": carapace.ActionValues("artifact", "comment", "patch", "reaction", "refs", "ticket").List(","),
+		"jetstream":  carapace.ActionValues("wss://index.tangled.network/subscribe"),
 	})
 
 	carapace.Gen(util_event_listenCmd).FlagCompletion(carapace.ActionMap{

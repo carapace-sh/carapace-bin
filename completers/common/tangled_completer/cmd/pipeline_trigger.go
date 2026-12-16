@@ -3,6 +3,7 @@ package cmd
 import (
 	"github.com/carapace-sh/carapace"
 	"github.com/carapace-sh/carapace-bin/pkg/actions/tools/git"
+	tangled "github.com/carapace-sh/carapace-bin/pkg/actions/tools/tangled"
 	"github.com/spf13/cobra"
 )
 
@@ -25,6 +26,7 @@ func init() {
 	carapace.Gen(pipeline_triggerCmd).FlagCompletion(carapace.ActionMap{
 		"ref":      git.ActionRefs(git.RefOption{LocalBranches: true, RemoteBranches: true, Heads: true, Tags: true}),
 		"revision": git.ActionRefs(git.RefOption{LocalBranches: true, RemoteBranches: true, Heads: true, Tags: true}),
+		"workflow": tangled.ActionWorkflows(),
 	})
 
 	pipelineCmd.AddCommand(pipeline_triggerCmd)

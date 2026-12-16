@@ -18,7 +18,8 @@ func init() {
 	carapace.Gen(artifact_listCmd).Standalone()
 
 	carapace.Gen(artifact_listCmd).FlagCompletion(carapace.ActionMap{
-		"tag": git.ActionTags(),
+		"order": carapace.ActionValues("newest", "oldest"),
+		"tag":   git.ActionTags(),
 	})
 
 	artifact_listCmd.Flags().BoolP("help", "h", false, "Print help")
