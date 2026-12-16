@@ -27,7 +27,7 @@ func init() {
 	})
 
 	carapace.Gen(issue_editCmd).PositionalCompletion(
-		tangled.ActionIssues(),
+		tangled.ActionIssues(tangled.TicketOpts{}.Default()),
 	)
 
 	carapace.Gen(issue_editCmd).FlagCompletion(carapace.ActionMap{

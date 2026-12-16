@@ -23,7 +23,7 @@ func init() {
 	pull_viewCmd.Flags().Bool("web", false, "Open it in the browser instead of printing it")
 
 	carapace.Gen(pull_viewCmd).PositionalCompletion(
-		tangled.ActionPulls(),
+		tangled.ActionPulls(tangled.TicketOpts{}.Default()),
 	)
 
 	carapace.Gen(pull_viewCmd).FlagCompletion(carapace.ActionMap{

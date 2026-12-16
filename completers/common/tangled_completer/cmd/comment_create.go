@@ -30,7 +30,7 @@ func init() {
 	})
 
 	carapace.Gen(comment_createCmd).PositionalCompletion(
-		tangled.ActionTickets(),
+		tangled.ActionTickets(tangled.TicketOpts{}.Default()),
 	)
 
 	carapace.Gen(comment_createCmd).FlagCompletion(carapace.ActionMap{

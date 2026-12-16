@@ -31,7 +31,7 @@ func init() {
 	})
 
 	carapace.Gen(pull_resubmitCmd).PositionalCompletion(
-		tangled.ActionPulls(),
+		tangled.ActionPulls(tangled.TicketOpts{}.Default()),
 	)
 
 	carapace.Gen(pull_resubmitCmd).FlagCompletion(carapace.ActionMap{

@@ -27,7 +27,7 @@ func init() {
 	)
 
 	carapace.Gen(reaction_createCmd).FlagCompletion(carapace.ActionMap{
-		"on": tangled.ActionTickets(),
+		"on": tangled.ActionTickets(tangled.TicketOpts{}.Default()),
 	})
 
 	carapace.Gen(reaction_createCmd).FlagCompletion(carapace.ActionMap{

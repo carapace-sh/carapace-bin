@@ -35,7 +35,7 @@ func init() {
 	})
 
 	carapace.Gen(pull_mergeCmd).PositionalCompletion(
-		tangled.ActionPulls(),
+		tangled.ActionPulls(tangled.TicketOpts{Open: true}),
 	)
 
 	carapace.Gen(pull_mergeCmd).FlagCompletion(carapace.ActionMap{
