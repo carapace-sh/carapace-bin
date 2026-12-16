@@ -20,6 +20,12 @@ func Uid(host string, opts ...string) func(s string, uc uid.Context) (*url.URL, 
 			Path:   s,
 		}
 		values := uid.Query()
+		if repo, ok := uc.LookupEnv("TANGLED_REPO"); ok {
+			values.Add("TANGLED_REPO", repo)
+		}
+		if user, ok := uc.LookupEnv("TANGLED_USER"); ok {
+			values.Add("TANGLED_USER", user)
+		}
 		if workTree, err := traverse.GitWorkTree(uc); err == nil {
 			values.Add("worktree", workTree)
 		} else if dir, err := traverse.Parent(".jj")(uc); err == nil {
