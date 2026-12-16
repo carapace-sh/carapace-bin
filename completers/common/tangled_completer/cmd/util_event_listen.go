@@ -33,7 +33,7 @@ func init() {
 	})
 
 	carapace.Gen(util_event_listenCmd).FlagCompletion(carapace.ActionMap{
-		"ticket": tangled.ActionTickets(),
+		"ticket": tangled.ActionTickets(tangled.TicketOpts{}.Default()),
 	})
 	util_eventCmd.AddCommand(util_event_listenCmd)
 }

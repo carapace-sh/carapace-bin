@@ -17,8 +17,34 @@ type ticketItem struct {
 	} `json:"value"`
 }
 
-func actionTickets(host, command string) carapace.Action {
-	return carapace.ActionExecCommand("tangled", "--quiet", command, "list", "--template", "json", "--limit", "1000")(func(output []byte) carapace.Action {
+type TicketOpts struct {
+	// state filters tickets
+	Closed bool
+	Open   bool
+}
+
+func (o TicketOpts) Default() TicketOpts {
+	o.Closed = true
+	o.Open = true
+	return o
+}
+
+func (o TicketOpts) state() string {
+	switch {
+	case o.Open && o.Closed:
+		return "all"
+	case o.Open:
+		return "open"
+	default:
+		return "closed"
+	}
+}
+
+func actionTickets(host, command string, opts TicketOpts) carapace.Action {
+	if !opts.Open && !opts.Closed {
+		return carapace.ActionValues()
+	}
+	return carapace.ActionExecCommand("tangled", "--quiet", command, "list", "--template", "json", "--order", "newest", "--state", opts.state(), "--limit", "1000")(func(output []byte) carapace.Action {
 		var items []ticketItem
 		if err := json.Unmarshal(output, &items); err != nil {
 			return carapace.ActionMessage("failed to parse tickets: " + err.Error())
@@ -35,22 +61,22 @@ func actionTickets(host, command string) carapace.Action {
 //
 //	4976 (Changing "forked from")
 //	4974 (another issue)
-func ActionIssues() carapace.Action {
-	return actionTickets("issue", "issue").Tag("issues")
+func ActionIssues(opts TicketOpts) carapace.Action {
+	return actionTickets("issue", "issue", opts).Tag("issues")
 }
 
 // ActionPulls completes pull request numbers
 //
 //	4978 (Show Dolly with a white outline)
 //	4960 (another pull request)
-func ActionPulls() carapace.Action {
-	return actionTickets("pull", "pull").Tag("pull requests")
+func ActionPulls(opts TicketOpts) carapace.Action {
+	return actionTickets("pull", "pull", opts).Tag("pull requests")
 }
 
 // ActionTickets completes issue and pull request numbers
 //
 //	4976 (Changing "forked from")
 //	4978 (Show Dolly with a white outline)
-func ActionTickets() carapace.Action {
-	return carapace.Batch(ActionIssues(), ActionPulls()).ToA().Tag("tickets").UidF(Uid("ticket")).QueryF(Uid("ticket"))
+func ActionTickets(opts TicketOpts) carapace.Action {
+	return carapace.Batch(ActionIssues(opts), ActionPulls(opts)).ToA().Tag("tickets").UidF(Uid("ticket")).QueryF(Uid("ticket"))
 }

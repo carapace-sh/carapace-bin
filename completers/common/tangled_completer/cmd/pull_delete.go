@@ -21,7 +21,7 @@ func init() {
 	pull_deleteCmd.Flags().BoolP("version", "V", false, "Print version")
 
 	carapace.Gen(pull_deleteCmd).PositionalCompletion(
-		tangled.ActionPulls(),
+		tangled.ActionPulls(tangled.TicketOpts{}.Default()),
 	)
 
 	carapace.Gen(pull_deleteCmd).FlagCompletion(carapace.ActionMap{

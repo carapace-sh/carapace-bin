@@ -20,7 +20,7 @@ func init() {
 	issue_closeCmd.Flags().BoolP("version", "V", false, "Print version")
 
 	carapace.Gen(issue_closeCmd).PositionalCompletion(
-		tangled.ActionIssues(),
+		tangled.ActionIssues(tangled.TicketOpts{Open: true}),
 	)
 
 	carapace.Gen(issue_closeCmd).FlagCompletion(carapace.ActionMap{
