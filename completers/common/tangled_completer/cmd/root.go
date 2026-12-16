@@ -9,6 +9,7 @@ import (
 var rootCmd = &cobra.Command{
 	Use:   "tangled",
 	Short: "Work with Tangled repositories, issues and pull requests from the terminal",
+	Long:  "https://tangled.org/",
 	Run:   func(cmd *cobra.Command, args []string) {},
 }
 
