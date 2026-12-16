@@ -28,5 +28,5 @@ func ActionArtifacts() carapace.Action {
 			vals = append(vals, rkey(item.URI), trimmed(item.Value.Name))
 		}
 		return carapace.ActionValuesDescribed(vals...)
-	}).Tag("artifacts")
+	}).Tag("artifacts").UidF(Uid("artifact")).QueryF(Uid("artifact"))
 }

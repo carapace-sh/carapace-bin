@@ -34,5 +34,5 @@ func ActionRepositories() carapace.Action {
 			}
 		}
 		return carapace.ActionValuesDescribed(vals...)
-	}).Tag("repositories")
+	}).Tag("repositories").UidF(Uid("repository")).QueryF(Uid("repository"))
 }

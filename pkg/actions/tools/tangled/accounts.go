@@ -36,5 +36,5 @@ func ActionAccounts() carapace.Action {
 			vals = append(vals, l.Handle, l.DID, s)
 		}
 		return carapace.ActionStyledValuesDescribed(vals...)
-	}).Tag("accounts")
+	}).Tag("accounts").UidF(Uid("account"))
 }

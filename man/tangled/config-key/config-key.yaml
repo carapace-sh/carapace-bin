@@ -1,0 +1,20 @@
+ui.template: |
+  Which output template list and view commands render with: `default`, `json` or the name of a
+  template configured under `templates.<name>`. See `tangled config list --show-origin` to check
+  where a value is currently set from.
+
+ui.color: |
+  When to colorize output: `always`, `auto` or `never`. Defaults to `auto`, which colorizes when
+  the output goes to a terminal. `NO_COLOR` disables color for every command.
+
+ui.pager: |
+  The pager used for long output. `NO_COLOR` and `PAGER` are honored before the config file;
+  `--no-pager` disables the pager for a single command.
+
+api.appview: |
+  The AppView API to read from, such as `https://api.tangled.org`. Override with `--appview` or
+  the `TANGLED_APPVIEW` environment variable.
+
+web.url: |
+  The base URL used for printed web links, such as `https://tangled.org`. Override with
+  `--web-url` or the `TANGLED_WEB` environment variable.

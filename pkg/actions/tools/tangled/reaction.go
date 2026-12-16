@@ -26,5 +26,5 @@ func ActionReactionKinds() carapace.Action {
 		"😆", "laugh",
 		"🚀", "rocket",
 		"🫤", "confused",
-	).Tag("reactions")
+	).Tag("reactions").UidF(Uid("reaction-kind"))
 }

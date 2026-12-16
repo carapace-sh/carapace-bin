@@ -25,5 +25,5 @@ func ActionSecrets() carapace.Action {
 			vals = append(vals, item.Key)
 		}
 		return carapace.ActionValues(vals...)
-	}).Tag("secrets")
+	}).Tag("secrets").UidF(Uid("secret")).QueryF(Uid("secret"))
 }

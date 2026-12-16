@@ -31,7 +31,7 @@ func ActionTemplates() carapace.Action {
 			}
 		}
 		return carapace.ActionValuesDescribed(vals...)
-	}).Tag("templates")
+	}).Tag("templates").UidF(Uid("template"))
 }
 
 // ActionConfigKeys completes configuration option names
@@ -49,5 +49,5 @@ func ActionConfigKeys() carapace.Action {
 			}
 		}
 		return carapace.ActionValues(vals...)
-	}).Tag("config keys")
+	}).Tag("config keys").UidF(Uid("config-key"))
 }

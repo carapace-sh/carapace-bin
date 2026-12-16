@@ -44,7 +44,7 @@ func ActionPipelines() carapace.Action {
 			vals = append(vals, item.ID, commit+" "+kind)
 		}
 		return carapace.ActionValuesDescribed(vals...)
-	}).Tag("pipelines")
+	}).Tag("pipelines").UidF(Uid("pipeline")).QueryF(Uid("pipeline"))
 }
 
 // ActionWorkflows completes workflow names of a pipeline
@@ -85,5 +85,5 @@ func ActionWorkflows() carapace.Action {
 			}
 		}
 		return carapace.ActionValuesDescribed(vals...)
-	}).Tag("workflows")
+	}).Tag("workflows").UidF(Uid("workflow")).QueryF(Uid("workflow"))
 }

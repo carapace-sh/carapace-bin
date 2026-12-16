@@ -1,0 +1,10 @@
+default: |
+  The built-in plain-text rendering for list and view output. Each command has its own default
+  template, listed by `tangled config list --include-defaults` under `templates.default.*`.
+
+json: |
+  Built-in JSON rendering: one JSON object per item, useful for scripting and for piping into
+  other tools.
+
+markdown: |
+  Built-in markdown rendering for list and view output.
