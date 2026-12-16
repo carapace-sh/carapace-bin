@@ -1,6 +1,7 @@
 package tangled
 
 import (
+	"slices"
 	"strings"
 
 	"github.com/carapace-sh/carapace"
@@ -49,10 +50,11 @@ func actionTemplateFunctions() carapace.Action {
 }
 
 // actionTemplateKeywords completes keyword identifiers for a self type
-// (equivalent to self.field() calls).
+// (equivalent to self.field() calls). Falls back to deriving keywords from
+// the type's zero-arg methods when no curated set exists.
 func actionTemplateKeywords(self string) carapace.Action {
 	return carapace.ActionCallback(func(c carapace.Context) carapace.Action {
-		keywords := tangledVocabulary.SelfKeywords[self]
+		keywords := tangledVocabulary.SelfKeywordsOf(self)
 		if len(keywords) == 0 {
 			return carapace.ActionValues()
 		}
@@ -94,13 +96,13 @@ func actionTemplateMethods(typeName string) carapace.Action {
 	})
 }
 
-// actionTemplateExpression completes expressions for a self type.
+// actionTemplateExpression completes expressions for a self type. Tangled
+// has no string patterns, so no pattern prefixes are offered.
 func actionTemplateExpression(self string) carapace.Action {
 	return carapace.Batch(
 		actionTemplateFunctions(),
 		actionTemplateKeywords(self),
 		carapace.ActionValuesDescribed("self", "Current context object ("+self+")"),
-		jj.ActionStringPatterns().Suffix(":"),
 	).ToA().NoSpace()
 }
 
@@ -110,18 +112,30 @@ func actionForTemplateFunctionArg(ctx *jjtemplate.CompletionContext) carapace.Ac
 		// Free text inside a string literal.
 		return carapace.ActionValues()
 	}
-	return carapace.Batch(
-		actionTemplateFunctions(),
-		jj.ActionStringPatterns().Suffix(":"),
-	).ToA().NoSpace()
+	if ctx.Function != nil && ctx.Function.IsZeroArg {
+		return carapace.ActionValues(")")
+	}
+	// The parser expects `=` grammar-wise for any partial identifier in
+	// argument position, but tangled registers no keyword arguments.
+	if slices.Contains(ctx.ExpectedTokens, jjtemplate.ExpectedEquals) {
+		return carapace.ActionValues()
+	}
+	return actionTemplateFunctions().NoSpace()
+}
+
+// actionForTemplatePatternValue completes the value of a string pattern.
+// Tangled has no string patterns, so nothing is completed here.
+func actionForTemplatePatternValue(ctx *jjtemplate.CompletionContext) carapace.Action {
+	return carapace.ActionValues()
 }
 
 // actionTemplateContext dispatches completion for a template position, with
 // tangled's vocabulary hooks.
 func actionTemplateContext(ctx *jjtemplate.CompletionContext, value string, expression carapace.Action) carapace.Action {
 	return jj.ActionTemplateContext(ctx, value, expression, jj.TemplateContextHooks{
-		Methods:     actionTemplateMethods,
-		FunctionArg: actionForTemplateFunctionArg,
+		PatternValue: actionForTemplatePatternValue,
+		Methods:      actionTemplateMethods,
+		FunctionArg:  actionForTemplateFunctionArg,
 	})
 }
 
