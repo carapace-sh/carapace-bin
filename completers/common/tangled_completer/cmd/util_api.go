@@ -23,5 +23,21 @@ func init() {
 		"method": carapace.ActionValues("get", "post"),
 	})
 
+	carapace.Gen(util_apiCmd).PositionalCompletion(
+		carapace.ActionValuesDescribed(
+			"com.atproto.identity.resolveHandle", "resolve a handle to a DID",
+			"com.atproto.repo.listRecords", "list records of a collection in a repository",
+			"org.tangled.actor.searchActorsTypeahead", "find accounts by the beginning of their handle",
+			"org.tangled.label.listDefinitions", "list label definitions of a repository",
+			"org.tangled.repo.getRepoByName", "fetch a repository by owner DID and name",
+			"org.tangled.repo.listArtifacts", "list artifacts of a repository",
+			"org.tangled.repo.listCollaborators", "list collaborators of a repository",
+			"org.tangled.repo.listForks", "list forks of a repository",
+			"org.tangled.repo.listIssues", "list issues of a repository",
+			"org.tangled.repo.listPulls", "list pulls of a repository",
+			"org.tangled.repo.listRepos", "list repositories of an account",
+		),
+	)
+
 	utilCmd.AddCommand(util_apiCmd)
 }

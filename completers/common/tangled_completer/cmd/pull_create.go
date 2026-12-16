@@ -34,7 +34,9 @@ func init() {
 	carapace.Gen(pull_createCmd).FlagCompletion(carapace.ActionMap{
 		"attach":        carapace.ActionFiles(),
 		"head":          git.ActionRefs(git.RefOption{LocalBranches: true, RemoteBranches: true, Heads: true, Tags: true}),
+		"label":         tangled.ActionLabels(),
 		"source-branch": git.ActionLocalBranches(),
+		"target":        git.ActionRefs(git.RefOption{LocalBranches: true, RemoteBranches: true}),
 	})
 
 	carapace.Gen(pull_createCmd).FlagCompletion(carapace.ActionMap{
