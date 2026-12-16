@@ -31,6 +31,7 @@ func init() {
 	// TODO completion
 	carapace.Gen(labels_createCmd).FlagCompletion(carapace.ActionMap{
 		"color":  color.ActionHexColors(),
+		"file":   carapace.ActionFiles(),
 		"login":  tea.ActionLogins(),
 		"output": tea.ActionOutputFormats(),
 		"remote": git.ActionRemotes(),
