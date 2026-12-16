@@ -40,7 +40,6 @@ type repoRemote struct {
 	Remote     string
 }
 
-// remoteRepos parses the tangled remotes of this checkout.
 // tangledHosts returns the hosts that count as tangled: the web.url host
 // plus any additional hosts from TANGLED_HOSTS.
 func tangledHosts(c carapace.Context) map[string]bool {
@@ -71,7 +70,7 @@ func repoFromURL(raw string, hosts map[string]bool) (string, bool) {
 		if !hosts[strings.ToLower(parsed.Hostname())] {
 			return "", false
 		}
-		return strings.TrimSuffix(strings.TrimPrefix(parsed.Path, "/"), ".git"), true
+		return strings.TrimSuffix(strings.Trim(strings.TrimPrefix(parsed.Path, "/"), "/"), ".git"), true
 	default: // scp-like syntax, such as git@tangled.org:OWNER/NAME.git
 		host, path, found := strings.Cut(raw, ":")
 		if !found {
@@ -83,27 +82,34 @@ func repoFromURL(raw string, hosts map[string]bool) (string, bool) {
 		if !hosts[strings.ToLower(host)] {
 			return "", false
 		}
-		return strings.TrimSuffix(strings.TrimPrefix(path, "/"), ".git"), true
+		return strings.TrimSuffix(strings.Trim(strings.TrimPrefix(path, "/"), "/"), ".git"), true
 	}
 }
 
-// remoteRepos parses the tangled remotes of this checkout.
+// remoteRepos parses the tangled remotes of this checkout, falling back to
+// jj remotes when git has none, as the tangled CLI does.
 func remoteRepos(c carapace.Context) []repoRemote {
-	output, err := c.Command("git", "remote", "-v").Output()
-	if err != nil {
-		return nil
-	}
 	hosts := tangledHosts(c)
 	seen := map[string]bool{}
 	repos := make([]repoRemote, 0)
-	for _, line := range strings.Split(string(output), "\n") {
-		fields := strings.Fields(line)
-		if len(fields) < 2 {
-			continue
+	collect := func(output []byte) {
+		for _, line := range strings.Split(string(output), "\n") {
+			fields := strings.Fields(line)
+			if len(fields) < 2 {
+				continue
+			}
+			if name, ok := repoFromURL(fields[1], hosts); ok && name != "" && !seen[name] {
+				seen[name] = true
+				repos = append(repos, repoRemote{Repository: name, Remote: fields[0]})
+			}
 		}
-		if name, ok := repoFromURL(fields[1], hosts); ok && name != "" && !seen[name] {
-			seen[name] = true
-			repos = append(repos, repoRemote{Repository: name, Remote: fields[0]})
+	}
+	if output, err := c.Command("git", "remote", "-v").Output(); err == nil {
+		collect(output)
+	}
+	if len(repos) == 0 {
+		if output, err := c.Command("jj", "git", "remote", "list").Output(); err == nil {
+			collect(output)
 		}
 	}
 	return repos
