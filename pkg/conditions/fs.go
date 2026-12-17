@@ -12,7 +12,7 @@ import (
 //	ConditionParent("go.mod", "go.sum")
 func ConditionParent(s ...string) condition.Condition {
 	return func(c carapace.Context) bool {
-		_, err := traverse.Parent(s...)(carapace.NewContext())
+		_, err := traverse.Parent(s...)(c)
 		return err == nil
 	}
 }
