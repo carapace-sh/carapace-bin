@@ -17,7 +17,7 @@ func init() {
 	carapace.Gen(repo_createCmd).Standalone()
 
 	repo_createCmd.Flags().String("default-branch", "", "Default branch [default: chosen by the knot]")
-	repo_createCmd.Flags().StringP("description", "d", "", "Description, or - to read it from stdin")
+	repo_createCmd.Flags().StringP("description", "d", "", "Description. Pass - to read from stdin")
 	repo_createCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
 	repo_createCmd.Flags().String("knot", "", "Knot to host the repository [config: repo.default-knot]")
 	repo_createCmd.Flags().String("spindle", "", "Spindle: a did:web or a URL")

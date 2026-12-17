@@ -8,7 +8,7 @@ flags:
     -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
     -V, --version: Print version
     -c, --comments: Include the comments
-    -h, --help: Print help
+    -h, --help: Print help (see more with '--help')
 completion:
     flag:
         color:

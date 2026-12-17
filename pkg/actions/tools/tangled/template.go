@@ -77,6 +77,8 @@ func ActionConfig() carapace.Action {
 				return carapace.ActionValues("auto", "kitty", "none").StyleF(style.ForKeyword)
 			case key == "ui.hyperlinks":
 				return carapace.ActionValues("always", "auto", "never").StyleF(style.ForKeyword)
+			case key == "ui.interactive":
+				return carapace.ActionValues("always", "auto", "never").StyleF(style.ForKeyword)
 			case key == "ui.template":
 				return ActionTemplates()
 			case key == "web.url":

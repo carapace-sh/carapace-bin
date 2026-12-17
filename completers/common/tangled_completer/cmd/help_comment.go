@@ -7,7 +7,7 @@ import (
 
 var help_commentCmd = &cobra.Command{
 	Use:   "comment",
-	Short: "Work with comments",
+	Short: "Comment on issues or pull requests in a repository",
 	Run:   func(cmd *cobra.Command, args []string) {},
 }
 

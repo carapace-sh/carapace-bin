@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: list
+aliases:
+    - ls
+description: List the labels of the repository
+flags:
+    --order=:
+        description: Show the newest or oldest first
+        default: newest
+    -L, --limit=:
+        description: Limit the number of results, up to 1000
+        default: "30"
+    -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+    -V, --version: Print version
+    -h, --help: Print help (see more with '--help')
+completion:
+    flag:
+        color:
+            - auto
+            - always
+            - never
+        config-file:
+            - $files
+        order:
+            - newest
+            - oldest

@@ -7,7 +7,7 @@ flags:
         description: HTTP method
         default: get
     -f, --field=*: Query parameter for GET, or JSON field for POST (can be repeated)
-    -h, --help: Print help
+    -h, --help: Print help (see more with '--help')
 completion:
     flag:
         color:

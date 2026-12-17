@@ -14,7 +14,7 @@ var __generate_manCmd = &cobra.Command{
 func init() {
 	carapace.Gen(__generate_manCmd).Standalone()
 
-	__generate_manCmd.Flags().BoolP("help", "h", false, "Print help")
+	__generate_manCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
 	__generate_manCmd.Flags().BoolP("version", "V", false, "Print version")
 
 	carapace.Gen(__generate_manCmd).PositionalCompletion(

@@ -5,7 +5,7 @@ flags:
     --exit-status: Exit with status 1 if the pipeline didn't succeed
     -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
     -V, --version: Print version
-    -b, --branch=: Branch to show, instead of the default branch
+    -b, --branch=: 'Branch to show [default: the branch of this checkout, or else the default branch]'
     -h, --help: Print help (see more with '--help')
 completion:
     flag:
@@ -19,4 +19,6 @@ documentation:
     command: |-
         Show the latest pipeline on a branch.
 
-        The branch is the default branch of the repository, unless you pass --branch. The pipeline is the newest one that ran on the commit at the tip of the branch.
+        Without `--branch`, the branch is the one you have checked out. In a jj checkout, it is the nearest bookmark on @ or its ancestors above the default branch. When there is none, or outside a checkout, or with `--repo`, it is the default branch of the repository.
+
+        The pipeline is the newest one that ran on the commit at the tip of the pushed branch, so push the branch first.

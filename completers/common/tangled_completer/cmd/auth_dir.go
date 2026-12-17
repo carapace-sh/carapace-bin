@@ -7,7 +7,7 @@ import (
 
 var auth_dirCmd = &cobra.Command{
 	Use:   "dir",
-	Short: "Print the directory where logins are stored",
+	Short: "Print the directory where login details are stored",
 	Run:   func(cmd *cobra.Command, args []string) {},
 }
 

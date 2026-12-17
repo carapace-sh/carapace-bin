@@ -17,7 +17,7 @@ func init() {
 	carapace.Gen(issue_viewCmd).Standalone()
 
 	issue_viewCmd.Flags().BoolP("comments", "c", false, "Include the comments")
-	issue_viewCmd.Flags().BoolP("help", "h", false, "Print help")
+	issue_viewCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
 	issue_viewCmd.Flags().StringP("template", "T", "", "Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]")
 	issue_viewCmd.Flags().BoolP("version", "V", false, "Print version")
 	issue_viewCmd.Flags().Bool("web", false, "Open it in the browser instead of printing it")

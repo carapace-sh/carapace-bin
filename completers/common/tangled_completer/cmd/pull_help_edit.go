@@ -7,7 +7,7 @@ import (
 
 var pull_help_editCmd = &cobra.Command{
 	Use:   "edit",
-	Short: "Edit the title or body of a pull request",
+	Short: "Modify a pull request",
 	Run:   func(cmd *cobra.Command, args []string) {},
 }
 

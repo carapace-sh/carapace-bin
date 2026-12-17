@@ -18,3 +18,40 @@ api.appview: |
 web.url: |
   The base URL used for printed web links, such as `https://tangled.org`. Override with
   `--web-url` or the `TANGLED_WEB` environment variable.
+
+repo.default-knot: |
+  The knot that hosts newly created repositories and forks. Override with `--knot` on
+  `repo create` and `repo fork`.
+
+ui.editor: |
+  The editor used to compose issue and pull request titles, bodies and comments. `VISUAL` and
+  `EDITOR` are honored before the config file; override with `TANGLED_EDITOR`.
+
+ui.interactive: |
+  When commands open your editor to compose text: `auto` (whenever the output is a terminal),
+  `always` or `never`. Override with `TANGLED_INTERACTIVE`.
+
+ui.graphics: |
+  When to render images with terminal graphics protocols: `auto`, `always` or `never`.
+
+ui.hyperlinks: |
+  When to emit terminal hyperlinks instead of printed URLs: `auto`, `always` or `never`.
+  Override with `TANGLED_HYPERLINKS`.
+
+ui.diff-pager: |
+  The pager used for diffs. Falls back to `ui.pager` when unset, and is disabled by `--no-pager`.
+  Override with `TANGLED_DIFF_PAGER`.
+
+write.retries: |
+  Number of attempts per step when writing to a knot; `1` means no retries.
+
+write.backoff: |
+  How the wait between write retries grows: `none`, `constant` or `exponential` (default).
+
+write.retry-delay: |
+  Delay before the first write retry, in milliseconds.
+
+write.on-attest-failure: |
+  What to do when the attestation record can't be written to your PDS: `rollback` (default,
+  undo the write on the knot), `keep` (keep the write without an attestation), or `defer`
+  (keep the write and queue the attestation for `tangled util attestation flush`).

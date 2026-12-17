@@ -7,7 +7,7 @@ import (
 
 var help_pipelineCmd = &cobra.Command{
 	Use:   "pipeline",
-	Short: "Work with CI pipelines",
+	Short: "Work with CI pipelines: view statuses, tail logs and trigger new pipelines",
 	Run:   func(cmd *cobra.Command, args []string) {},
 }
 

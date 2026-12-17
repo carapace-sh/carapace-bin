@@ -15,7 +15,7 @@ var util_attestationCmd = &cobra.Command{
 func init() {
 	carapace.Gen(util_attestationCmd).Standalone()
 
-	util_attestationCmd.Flags().BoolP("help", "h", false, "Print help")
+	util_attestationCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
 	util_attestationCmd.Flags().BoolP("version", "V", false, "Print version")
 	utilCmd.AddCommand(util_attestationCmd)
 }

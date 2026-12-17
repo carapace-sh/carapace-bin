@@ -15,7 +15,7 @@ var repoCmd = &cobra.Command{
 func init() {
 	carapace.Gen(repoCmd).Standalone()
 
-	repoCmd.Flags().BoolP("help", "h", false, "Print help")
+	repoCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
 	repoCmd.Flags().BoolP("version", "V", false, "Print version")
 	rootCmd.AddCommand(repoCmd)
 }

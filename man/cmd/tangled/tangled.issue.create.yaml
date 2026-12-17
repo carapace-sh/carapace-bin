@@ -4,12 +4,14 @@ aliases:
     - new
 description: Create an issue
 flags:
+    --assign=*: 'Assign an account. The argument can be one of: a handle, a DID, or `me`'
+    --label=*: Add a label
     -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
     -V, --version: Print version
-    -a, --attach=*: Attach an image or MP4 video (can be repeated); put ![alt](FILE) in the body to place it, otherwise it goes at the end
-    -b, --body=: Body in Markdown, or - to read it from stdin
-    -h, --help: Print help
-    -t, --title=!: Title of the issue
+    -a, --attach=*: Attach an image or MP4 video (can be repeated)
+    -b, --body=: Body in Markdown. Pass - to read from stdin
+    -h, --help: Print help (see more with '--help')
+    -t, --title=: 'Title of the issue [default: written in your editor]'
 completion:
     flag:
         attach:
@@ -20,3 +22,23 @@ completion:
             - never
         config-file:
             - $files
+documentation:
+    command: |-
+        Create an issue.
+
+        When `--title` is not supplied, the CLI opens your editor to compose the issue. Write the title on the first line and the body below it. The editor command can be specified by ui.editor, or environment variables VISUAL or EDITOR. You can set TANGLED_INTERACTIVE=never to turn off this behavior.
+
+        Examples:
+
+            # Write the title and the body in your editor
+            tangled issue create
+
+            tangled issue create -t "It crashes on push" -b "steps: ..."
+
+            # Label it, and assign it to yourself
+            tangled issue create -t "It crashes on push" --label bug --assign me
+    flag:
+        attach: |-
+            Attach an image or MP4 video (can be repeated)
+
+            You may reference these files with ![alt](FILE) in the Markdown body. If not, attachments are placed at the end of the Markdown body.

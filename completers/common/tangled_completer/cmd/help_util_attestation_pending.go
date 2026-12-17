@@ -7,7 +7,7 @@ import (
 
 var help_util_attestation_pendingCmd = &cobra.Command{
 	Use:   "pending",
-	Short: "List attestations that are waiting to be written",
+	Short: "List pending attestations",
 	Run:   func(cmd *cobra.Command, args []string) {},
 }
 

@@ -2,7 +2,7 @@
 name: logout
 description: Log out and delete the session from this machine
 flags:
-    --all: Log out of every account
+    --all: Log out of all logged in accounts
     -V, --version: Print version
     -h, --help: Print help (see more with '--help')
 completion:
@@ -17,7 +17,7 @@ documentation:
     command: |-
         Log out and delete the session from this machine.
 
-        This logs out of the account that commands act as; pass -u to log out of another one. If that was the default account, another login becomes the default.
+        This logs out of the account that commands act as; pass `--user` to log out of another one. If that was the default account, another login becomes the default.
 
         Examples:
 

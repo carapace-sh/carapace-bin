@@ -2,7 +2,7 @@
 name: artifact
 aliases:
     - artifacts
-description: Work with artifacts
+description: Upload or delete release artifacts
 flags:
     -V, --version: Print version
     -h, --help: Print help (see more with '--help')
@@ -18,7 +18,7 @@ documentation:
     command: |-
         Work with artifacts.
 
-        An artifact is a file attached to a tag, such as a release build. The repository's knot stores both the file and its record. To upload or delete, log in as an account that can triage the repository. You can list artifacts without logging in.
+        An artifact is a file attached to a tag, such as a release build. The repository's knot stores both the file and its record.
 
         Examples:
 

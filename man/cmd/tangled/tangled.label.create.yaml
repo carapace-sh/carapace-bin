@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: create
+aliases:
+    - new
+description: Create a label
+flags:
+    --background=: Background color as a hex value, such as a855f7
+    --bg=: Background color as a hex value, such as a855f7
+    --key=: 'Key that tickets store [default: made from the name, such as needs-review]'
+    -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+    -V, --version: Print version
+    -h, --help: Print help (see more with '--help')
+completion:
+    flag:
+        color:
+            - auto
+            - always
+            - never
+        config-file:
+            - $files
+documentation:
+    command: |-
+        Create a label.
+
+        The key is the name in lowercase, with a dash for each run of spaces and punctuation, so `Needs Review` gets the key `needs-review`. Pass `--key` to choose another. Keys are immutable and cannot be reclaimed once deleted.
+
+        Examples:
+
+            tangled label create bug --background d73a4a
+
+            tangled label create "good first issue" --key gfi

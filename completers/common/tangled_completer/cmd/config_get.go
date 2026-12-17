@@ -15,7 +15,7 @@ var config_getCmd = &cobra.Command{
 func init() {
 	carapace.Gen(config_getCmd).Standalone()
 
-	config_getCmd.Flags().BoolP("help", "h", false, "Print help")
+	config_getCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
 	config_getCmd.Flags().BoolP("version", "V", false, "Print version")
 
 	carapace.Gen(config_getCmd).PositionalCompletion(

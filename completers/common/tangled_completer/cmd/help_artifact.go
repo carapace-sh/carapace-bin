@@ -7,7 +7,7 @@ import (
 
 var help_artifactCmd = &cobra.Command{
 	Use:   "artifact",
-	Short: "Work with artifacts",
+	Short: "Upload or delete release artifacts",
 	Run:   func(cmd *cobra.Command, args []string) {},
 }
 

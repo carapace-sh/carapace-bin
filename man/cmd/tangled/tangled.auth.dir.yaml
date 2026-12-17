@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: dir
-description: Print the directory where logins are stored
+description: Print the directory where login details are stored
 flags:
     -V, --version: Print version
     -h, --help: Print help (see more with '--help')
@@ -14,11 +14,6 @@ completion:
             - $files
 documentation:
     command: |-
-        Print the directory where logins are stored.
+        Print the directory where login details are stored.
 
-        The directory holds the saved accounts and their sessions, in files that only you can read. Set TANGLED_STATE_DIR to use another directory.
-
-        Examples:
-
-            tangled auth dir
-            ls "$(tangled auth dir)"
+        Configurable with TANGLED_STATE_DIR.

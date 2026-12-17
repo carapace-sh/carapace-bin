@@ -4,8 +4,8 @@ description: Reply to a comment on an issue
 flags:
     -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
     -V, --version: Print version
-    -a, --attach=*: Attach an image or MP4 video (can be repeated); put ![alt](FILE) in the body to place it, otherwise it goes at the end
-    -b, --body=: Body in Markdown, or - to read it from stdin
+    -a, --attach=*: Attach an image or MP4 video (can be repeated)
+    -b, --body=: Body in Markdown. Pass - to read from stdin
     -h, --help: Print help (see more with '--help')
 completion:
     flag:
@@ -21,7 +21,9 @@ documentation:
     command: |-
         Reply to a comment on an issue.
 
-        Replies are only one level deep, so you can't reply to a reply. Comments on pull requests don't take replies: to continue a thread there, pin your comment to the same commit with `tangled comment create --revision`.
+        Replies are only one level deep, so you can't reply to a reply. Comments on pull requests cannot be threaded at all presently: to continue a thread there, you may pin your comment to the same commit with `tangled comment create --revision`.
+
+        When neither `--body` nor `--attach` is supplied, the CLI opens your editor on a draft that shows the comment you reply to below a dotted line. The editor command can be specified by ui.editor, or environment variables VISUAL or EDITOR. You can set TANGLED_INTERACTIVE=never to turn off this behavior.
 
         Examples:
 
@@ -29,3 +31,8 @@ documentation:
 
             # A comment's web link works too
             tangled comment reply 'https://tangled.org/alice/core/issues/42#comment-3mzcomment222' -b thanks
+    flag:
+        attach: |-
+            Attach an image or MP4 video (can be repeated)
+
+            You may reference these files with ![alt](FILE) in the Markdown body. If not, attachments are placed at the end of the Markdown body.

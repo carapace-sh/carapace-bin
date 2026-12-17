@@ -7,7 +7,7 @@ import (
 
 var help_pullCmd = &cobra.Command{
 	Use:   "pull",
-	Short: "Work with pull requests",
+	Short: "Operate on pull requests in a repository",
 	Run:   func(cmd *cobra.Command, args []string) {},
 }
 

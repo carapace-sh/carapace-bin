@@ -3,7 +3,7 @@ name: markdown
 description: Write the command reference as Markdown
 flags:
     -V, --version: Print version
-    -h, --help: Print help
+    -h, --help: Print help (see more with '--help')
 completion:
     flag:
         color:

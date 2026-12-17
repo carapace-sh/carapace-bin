@@ -16,7 +16,7 @@ var comment_deleteCmd = &cobra.Command{
 func init() {
 	carapace.Gen(comment_deleteCmd).Standalone()
 
-	comment_deleteCmd.Flags().BoolP("help", "h", false, "Print help")
+	comment_deleteCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
 	comment_deleteCmd.Flags().StringP("template", "T", "", "Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]")
 	comment_deleteCmd.Flags().BoolP("version", "V", false, "Print version")
 

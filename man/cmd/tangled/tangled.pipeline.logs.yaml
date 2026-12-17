@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: logs
-description: Stream a pipeline's logs until its workflows finish
+description: Stream a pipeline's logs until completion
 flags:
     --exit-status: Exit with status 1 if any workflow didn't succeed
     --json: Print each log frame as a line of JSON
@@ -17,6 +17,6 @@ completion:
             - $files
 documentation:
     command: |-
-        Stream a pipeline's logs until its workflows finish.
+        Stream a pipeline's logs until completion.
 
-        The spindle sends every line from the start, then follows the workflows while they run. With more than one workflow, each line is prefixed with the name of its workflow.
+        The spindle sends every log line from the beginning, then tails the workflows while they run. When more than one workflow is running, each line is prefixed with the name of its workflow.

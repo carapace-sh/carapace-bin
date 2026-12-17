@@ -3,7 +3,8 @@ name: approve
 description: Approve a pipeline whose workflows are waiting for approval
 flags:
     -V, --version: Print version
-    -h, --help: Print help
+    -h, --help: Print help (see more with '--help')
+    -p, --pipeline=!: Pipeline ID, as shown by `tangled pipeline list`
 completion:
     flag:
         color:

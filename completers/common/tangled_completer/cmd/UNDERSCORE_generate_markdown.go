@@ -14,7 +14,7 @@ var __generate_markdownCmd = &cobra.Command{
 func init() {
 	carapace.Gen(__generate_markdownCmd).Standalone()
 
-	__generate_markdownCmd.Flags().BoolP("help", "h", false, "Print help")
+	__generate_markdownCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
 	__generate_markdownCmd.Flags().BoolP("version", "V", false, "Print version")
 
 	carapace.Gen(__generate_markdownCmd).PositionalCompletion(

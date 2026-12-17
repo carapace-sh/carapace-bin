@@ -15,7 +15,7 @@ var pull_closeCmd = &cobra.Command{
 func init() {
 	carapace.Gen(pull_closeCmd).Standalone()
 
-	pull_closeCmd.Flags().BoolP("help", "h", false, "Print help")
+	pull_closeCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
 	pull_closeCmd.Flags().StringP("template", "T", "", "Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]")
 	pull_closeCmd.Flags().BoolP("version", "V", false, "Print version")
 

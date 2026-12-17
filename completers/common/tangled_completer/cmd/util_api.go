@@ -15,7 +15,7 @@ func init() {
 	carapace.Gen(util_apiCmd).Standalone()
 
 	util_apiCmd.Flags().StringSliceP("field", "f", nil, "Query parameter for GET, or JSON field for POST (can be repeated)")
-	util_apiCmd.Flags().BoolP("help", "h", false, "Print help")
+	util_apiCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
 	util_apiCmd.Flags().StringP("method", "X", "get", "HTTP method")
 	util_apiCmd.Flags().BoolP("version", "V", false, "Print version")
 

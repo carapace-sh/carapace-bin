@@ -7,7 +7,7 @@ import (
 
 var help_reactionCmd = &cobra.Command{
 	Use:   "reaction",
-	Short: "Work with reactions",
+	Short: "React to issues, pull requests, or comments in a repository",
 	Run:   func(cmd *cobra.Command, args []string) {},
 }
 

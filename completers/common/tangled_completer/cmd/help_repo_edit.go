@@ -7,7 +7,7 @@ import (
 
 var help_repo_editCmd = &cobra.Command{
 	Use:   "edit",
-	Short: "Edit the description, website, spindle or topics of the repository",
+	Short: "Modify the repository",
 	Run:   func(cmd *cobra.Command, args []string) {},
 }
 

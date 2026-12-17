@@ -1,3 +1,3 @@
 # yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: pipeline
-description: Work with CI pipelines
+description: 'Work with CI pipelines: view statuses, tail logs and trigger new pipelines'

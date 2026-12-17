@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: edit
+description: Modify a label
+flags:
+    --background=: New background color as a hex value, such as a855f7
+    --bg=: New background color as a hex value, such as a855f7
+    --no-background: Remove the background color
+    -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+    -V, --version: Print version
+    -h, --help: Print help (see more with '--help')
+    -n, --name=: New name
+completion:
+    flag:
+        color:
+            - auto
+            - always
+            - never
+        config-file:
+            - $files
+documentation:
+    command: |-
+        Change the name or color of a label.
+
+        Examples:
+
+            tangled label edit bug --name defect
+
+            tangled label edit defect --no-background

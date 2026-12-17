@@ -15,7 +15,7 @@ var __generateCmd = &cobra.Command{
 func init() {
 	carapace.Gen(__generateCmd).Standalone()
 
-	__generateCmd.Flags().BoolP("help", "h", false, "Print help")
+	__generateCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
 	__generateCmd.Flags().BoolP("version", "V", false, "Print version")
 	rootCmd.AddCommand(__generateCmd)
 }

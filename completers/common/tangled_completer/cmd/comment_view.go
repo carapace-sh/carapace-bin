@@ -16,7 +16,7 @@ var comment_viewCmd = &cobra.Command{
 func init() {
 	carapace.Gen(comment_viewCmd).Standalone()
 
-	comment_viewCmd.Flags().BoolP("help", "h", false, "Print help")
+	comment_viewCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
 	comment_viewCmd.Flags().StringP("template", "T", "", "Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]")
 	comment_viewCmd.Flags().BoolP("version", "V", false, "Print version")
 	comment_viewCmd.Flags().Bool("web", false, "Open it in the browser instead of printing it")

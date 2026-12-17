@@ -15,16 +15,17 @@ var pipeline_cancelCmd = &cobra.Command{
 func init() {
 	carapace.Gen(pipeline_cancelCmd).Standalone()
 
-	pipeline_cancelCmd.Flags().BoolP("help", "h", false, "Print help")
+	pipeline_cancelCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
+	pipeline_cancelCmd.Flags().StringP("pipeline", "p", "", "Pipeline ID, as shown by `tangled pipeline list`")
 	pipeline_cancelCmd.Flags().BoolP("version", "V", false, "Print version")
 	pipeline_cancelCmd.Flags().StringSliceP("workflow", "w", nil, "Only this workflow, such as build.yml (can be repeated)")
-
-	carapace.Gen(pipeline_cancelCmd).PositionalCompletion(
-		tangled.ActionPipelines(),
-	)
+	pipeline_cancelCmd.MarkFlagRequired("pipeline")
 
 	carapace.Gen(pipeline_cancelCmd).FlagCompletion(carapace.ActionMap{
 		"workflow": tangled.ActionWorkflows(),
+	})
+	carapace.Gen(pipeline_cancelCmd).FlagCompletion(carapace.ActionMap{
+		"pipeline": tangled.ActionPipelines(),
 	})
 	pipelineCmd.AddCommand(pipeline_cancelCmd)
 }

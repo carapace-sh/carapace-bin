@@ -2,18 +2,19 @@
 name: create
 aliases:
     - new
-description: Create a pull request from a commit
+description: Create a pull request from a branch
 flags:
-    --head=!: 'Commit to propose: a full hash or a revision in this checkout'
-    --label=*: Add a label (can be repeated)
-    --source-branch=: Branch that contains the head commit
-    --target=!: Branch to merge into
+    --assign=*: 'Assign an account. The argument can be one of: a handle, a DID, or `me`'
+    --fill: Adopt the title and body from the last commit
+    --from=: Source branch
+    --label=*: Add a label
+    --to=: Branch to merge into
     -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
     -V, --version: Print version
-    -a, --attach=*: Attach an image or MP4 video (can be repeated); put ![alt](FILE) in the body to place it, otherwise it goes at the end
-    -b, --body=: Body in Markdown, or - to read it from stdin
+    -a, --attach=*: Attach an image or MP4 video (can be repeated)
+    -b, --body=: Body in Markdown. Pass - to read from stdin
     -h, --help: Print help (see more with '--help')
-    -t, --title=!: Title of the pull request
+    -t, --title=: Title of the pull request
 completion:
     flag:
         attach:
@@ -26,14 +27,36 @@ completion:
             - $files
 documentation:
     command: |-
-        Create a pull request from a commit.
+        Create a pull request.
 
-        Push the commit to the repository's knot first; this command doesn't push it. --head takes a full commit hash, or a revision in this checkout.
+        Push changes to the remote first. Without `--from`, the source branch is the one detected from the local checkout: in a git checkout, it's the current branch, in a jj checkout, it is the bookmark on @ or its ancestors above the target branch. Without `--to`, the target branch is set to the default branch of the repository.
 
         Examples:
 
-            # Propose the commit you have checked out for main
-            tangled pull create -t "Fix the push" --target main --head HEAD --source-branch feature/foo
+            # Open a PR from the current branch to the default branch
+            tangled pull create
 
-            # Read the body from a file
-            tangled pull create -t "Fix the push" -b - --target main --head HEAD < notes.md
+            # Use the message of the last commit as it is
+            tangled pull create --fill
+
+            # Select a branch to open a PR from
+            tangled pull create --from fix-push
+
+            # Select a target branch to merge into
+            tangled pull create --from fix-push --to release-1.2 -t "Fix the push" -b - < notes.md
+
+            # Label it, and ask bob to review it
+            tangled pull create --fill --label "needs review" --assign bob.tngl.sh
+    flag:
+        attach: |-
+            Attach an image or MP4 video (can be repeated)
+
+            You may reference these files with ![alt](FILE) in the Markdown body. If not, attachments are placed at the end of the Markdown body.
+        from: |-
+            Source branch
+
+            When not supplied, the source branch is detected from the local checkout: in a git checkout, it's the current branch, in a jj checkout, it is the bookmark on @ or its ancestors above the target branch.
+        to: |-
+            Branch to merge into
+
+            When not supplied, the target branch is set to the default branch of the repository.

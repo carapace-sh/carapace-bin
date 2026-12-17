@@ -7,7 +7,7 @@ import (
 
 var help_comment_editCmd = &cobra.Command{
 	Use:   "edit",
-	Short: "Edit the body or pin of a comment",
+	Short: "Modify a comment",
 	Run:   func(cmd *cobra.Command, args []string) {},
 }
 

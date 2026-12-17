@@ -7,7 +7,7 @@ import (
 
 var help_auth_loginCmd = &cobra.Command{
 	Use:   "login",
-	Short: "Log in through your PDS in the browser",
+	Short: "Log in through your PDS in the browser; run it again to add another account",
 	Run:   func(cmd *cobra.Command, args []string) {},
 }
 
