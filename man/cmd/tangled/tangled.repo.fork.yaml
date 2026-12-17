@@ -18,8 +18,6 @@ documentation:
     command: |-
         Fork the repository to your account.
 
-        The knot clones the repository into a new one, then the fork is declared on your PDS. If the declaration fails, the fork is deleted from the knot again. By default the fork has the same name as the repository.
-
         Examples:
 
             # Fork the repository of this checkout to the knot from repo.default-knot

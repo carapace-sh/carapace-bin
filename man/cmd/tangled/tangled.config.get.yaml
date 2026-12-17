@@ -3,7 +3,7 @@ name: get
 description: Print the value of a config option
 flags:
     -V, --version: Print version
-    -h, --help: Print help
+    -h, --help: Print help (see more with '--help')
 completion:
     flag:
         color:

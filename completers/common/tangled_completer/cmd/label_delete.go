@@ -19,6 +19,10 @@ func init() {
 	label_deleteCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
 	label_deleteCmd.Flags().StringP("template", "T", "", "Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]")
 	label_deleteCmd.Flags().BoolP("version", "V", false, "Print version")
+	carapace.Gen(label_deleteCmd).PositionalCompletion(
+		tangled.ActionLabels(),
+	)
+
 	carapace.Gen(label_deleteCmd).FlagCompletion(carapace.ActionMap{
 		"template": tangled.ActionTemplates(),
 	})

@@ -20,4 +20,4 @@ documentation:
     command: |-
         Delete the repository.
 
-        Only the owner can delete it. The declaration is deleted from your PDS first, then the repository from its knot. If the knot fails, retry later with `tangled repo delete -R DID`.
+        Only the owner can delete a repository. In non-interactive contexts, you can pass `--yes` to avoid a confirmation request.

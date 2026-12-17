@@ -4,11 +4,12 @@ aliases:
     - show
 description: Show a pull request
 flags:
+    --no-patch: Don't show the diff
     --web: Open it in the browser instead of printing it
     -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
     -V, --version: Print version
     -c, --comments: Include the comments
-    -h, --help: Print help
+    -h, --help: Print help (see more with '--help')
 completion:
     flag:
         color:
@@ -17,3 +18,20 @@ completion:
             - never
         config-file:
             - $files
+documentation:
+    command: |-
+        Show a pull request.
+
+        When an ID is not supplied, the CLI shows the open pull request from the branch that is checked out locally. In a jj colocated repository, the CLI attempts to identify the bookmark based on @ or its ancestors that are ahead of the default branch. When there are several such branches, it attempts to identify one with an open pull request.
+
+        By default, the view subcommand shows the diff of the latest version of the pull request. You can suppress this with `--no-patch`. You may choose a different pager for diffs using ui.diff-pager.
+
+        Examples:
+
+            # The pull request of the current branch
+            tangled pull view
+
+            tangled pull view 17 --comments --no-patch
+
+            # Show the diff with delta
+            tangled pull view --config ui.diff-pager=delta

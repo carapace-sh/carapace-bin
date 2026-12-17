@@ -9,9 +9,9 @@ flags:
         default: "30"
     -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
     -V, --version: Print version
-    -h, --help: Print help
-    -r, --revision=*: 'Only pipelines for this commit: a hash, branch or HEAD, resolved in this checkout (can be repeated)'
-    -t, --trigger=*: Only pipelines started by these events (can be repeated or comma-separated)
+    -h, --help: Print help (see more with '--help')
+    -r, --revision=*: 'Filter on pipelines for these commit-ish: a hash, branch or HEAD, that can be resolved in this checkout (can be repeated)'
+    -t, --trigger=*: Filter on pipelines started by these event kinds (can be repeated or comma-separated)
 completion:
     flag:
         color:

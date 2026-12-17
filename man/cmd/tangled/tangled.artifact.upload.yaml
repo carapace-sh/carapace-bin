@@ -21,4 +21,4 @@ documentation:
     command: |-
         Upload files and attach them to a tag.
 
-        Each file is uploaded to the knot, then an artifact record that points at the tag's commit is written. If a file fails, the upload stops, and the files before it stay attached.
+        Each file is uploaded to the knot, then an artifact record that points at the tag's commit is written. If a file fails, the upload stops. Uploaded files may be garbage collected after some time.

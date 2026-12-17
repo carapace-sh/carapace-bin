@@ -24,9 +24,5 @@ func init() {
 		"template": tangled.ActionWriteTemplates(),
 	})
 
-	carapace.Gen(reaction_deleteCmd).PositionalCompletion(
-		tangled.ActionReactionKinds(),
-	)
-
 	reactionCmd.AddCommand(reaction_deleteCmd)
 }

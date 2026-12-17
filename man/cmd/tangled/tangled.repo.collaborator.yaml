@@ -19,7 +19,7 @@ documentation:
     command: |-
         Work with the collaborators of the repository.
 
-        A collaborator can push to the repository, and maintain its issues, pull requests and CI secrets. The repository's knot stores the collaborators. To add or remove a collaborator, log in as the owner. You can list them without logging in.
+        A collaborator can push to the repository, and maintain its issues, pull requests and CI secrets. To add or remove a collaborator, you will need to be logged in as the owner of the repository.
 
         Examples:
 

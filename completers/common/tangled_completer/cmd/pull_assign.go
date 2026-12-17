@@ -24,6 +24,10 @@ func init() {
 		tangled.ActionPulls(tangled.TicketOpts{}.Default()),
 	)
 
+	carapace.Gen(pull_assignCmd).PositionalAnyCompletion(
+		carapace.Batch(tangled.ActionAccounts(), carapace.ActionValues("me")).ToA(),
+	)
+
 	carapace.Gen(pull_assignCmd).FlagCompletion(carapace.ActionMap{
 		"template": tangled.ActionWriteTemplates(),
 	})

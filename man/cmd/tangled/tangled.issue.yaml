@@ -2,10 +2,10 @@
 name: issue
 aliases:
     - issues
-description: Work with issues
+description: Operate on issues in a repository
 flags:
     -V, --version: Print version
-    -h, --help: Print help
+    -h, --help: Print help (see more with '--help')
 completion:
     flag:
         color:

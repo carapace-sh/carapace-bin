@@ -20,4 +20,4 @@ documentation:
     command: |-
         Delete an artifact by its ID, or by its name on a tag.
 
-        Without --tag, ARTIFACT is the artifact's ID, as shown by `tangled artifact list`, or its AT URI. With --tag, ARTIFACT is the file name on that tag.
+        Without `--tag`, ARTIFACT is the artifact's ID (see `tangled artifact list`), or its AT URI. When a tag is passed with `--tag`, ARTIFACT is the file name on that tag.

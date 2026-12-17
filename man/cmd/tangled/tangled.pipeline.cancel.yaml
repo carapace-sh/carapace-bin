@@ -3,7 +3,8 @@ name: cancel
 description: Cancel a pipeline, or some of its workflows
 flags:
     -V, --version: Print version
-    -h, --help: Print help
+    -h, --help: Print help (see more with '--help')
+    -p, --pipeline=!: Pipeline ID, as shown by `tangled pipeline list`
     -w, --workflow=*: Only this workflow, such as build.yml (can be repeated)
 completion:
     flag:

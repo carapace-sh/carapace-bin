@@ -18,4 +18,4 @@ completion:
         config-file:
             - $files
 documentation:
-    command: "React to an issue, pull request or comment.\n\nUse --on for an issue or pull request, and --on-comment for a comment. Their IDs can look alike, so the flag says which kind you mean.\n\nExamples:\n\n    tangled reaction create rocket --on 42\n    tangled reaction create \U0001F440 --on-comment 3mzcomment222"
+    command: "React to an issue, pull request or comment.\n\nUse `--on` for an issue or pull request, and `--on-comment` for a comment.\n\nExamples:\n\n    tangled reaction create rocket --on 42\n    tangled reaction create \U0001F440 --on-comment 3mzcomment222"

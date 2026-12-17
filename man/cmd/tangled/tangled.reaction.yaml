@@ -2,10 +2,10 @@
 name: reaction
 aliases:
     - reactions
-description: Work with reactions
+description: React to issues, pull requests, or comments in a repository
 flags:
     -V, --version: Print version
-    -h, --help: Print help
+    -h, --help: Print help (see more with '--help')
 completion:
     flag:
         color:

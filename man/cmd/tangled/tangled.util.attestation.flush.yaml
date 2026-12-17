@@ -16,4 +16,6 @@ documentation:
     command: |-
         Write pending attestations to your PDS.
 
-        An attestation is a record on your PDS that confirms a write you made on a knot. When one can't be written, `write.on-attest-failure = "defer"` keeps the write on the knot and queues the attestation here, so you can retry later.
+        An attestation is a record on your PDS that attests a write you made on a knot.
+
+        Typically attestations are written to your PDS during standard operations, however, sometimes these things fail (as many things do in life). Not to worry however, when your config has `write.on-attest-failure = "defer"`, these attestations are queued up and can be flushed using this command.

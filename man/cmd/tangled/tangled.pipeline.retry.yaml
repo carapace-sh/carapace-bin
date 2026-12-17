@@ -7,6 +7,7 @@ flags:
     --failed: Only the workflows that failed, timed out or were cancelled
     -V, --version: Print version
     -h, --help: Print help (see more with '--help')
+    -p, --pipeline=!: Pipeline ID, as shown by `tangled pipeline list`
     -w, --workflow=*: Only this workflow, such as build.yml (can be repeated)
 completion:
     flag:
@@ -18,6 +19,6 @@ completion:
             - $files
 documentation:
     command: |-
-        Run a pipeline again, or some of its workflows.
+        Retry a pipeline, or some of that pipeline's workflows.
 
-        The spindle starts a new pipeline and leaves the original one as it was. The ID of the new pipeline is printed.
+        A new pipeline is created with the same parameters as the original pipeline, the original pipeline is preserved.

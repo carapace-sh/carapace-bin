@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: label
+aliases:
+    - labels
+description: Work with the labels of a repository
+flags:
+    -V, --version: Print version
+    -h, --help: Print help (see more with '--help')
+completion:
+    flag:
+        color:
+            - auto
+            - always
+            - never
+        config-file:
+            - $files
+documentation:
+    command: |-
+        Work with the labels of a repository.
+
+        A label has a name, an optional background color, and a key.
+
+        To add labels to an issue or a pull request, or remove them, see `tangled issue label` and `tangled pull label`.
+
+        Examples:
+
+            tangled label list
+
+            tangled label create "needs review" --background a855f7
+
+            tangled label edit "needs review" --name review --background 22c55e
+
+            tangled label delete review

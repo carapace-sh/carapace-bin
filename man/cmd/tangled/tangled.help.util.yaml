@@ -1,3 +1,3 @@
 # yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: util
-description: Low-level utilities
+description: Low-level utilities, handle with care

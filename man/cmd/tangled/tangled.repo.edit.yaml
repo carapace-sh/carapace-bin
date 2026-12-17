@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: edit
-description: Edit the description, website, spindle or topics of the repository
+description: Modify the repository
 flags:
     --add-topic=*: Add a topic (can be repeated)
     --no-description: Remove the description
@@ -13,7 +13,7 @@ flags:
     --website=: New website URL
     -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
     -V, --version: Print version
-    -d, --description=: New description, or - to read it from stdin
+    -d, --description=: New description. Pass - to read from stdin
     -h, --help: Print help (see more with '--help')
 completion:
     flag:
@@ -27,4 +27,4 @@ documentation:
     command: |-
         Edit the description, website, spindle or topics of the repository.
 
-        Only the owner can edit them. The manifest is read from the knot, changed, and written back.
+        Only the owner can edit these details.

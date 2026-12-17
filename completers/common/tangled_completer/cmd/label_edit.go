@@ -22,6 +22,10 @@ func init() {
 	label_editCmd.Flags().Bool("no-background", false, "Remove the background color")
 	label_editCmd.Flags().StringP("template", "T", "", "Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]")
 	label_editCmd.Flags().BoolP("version", "V", false, "Print version")
+	carapace.Gen(label_editCmd).PositionalCompletion(
+		tangled.ActionLabels(),
+	)
+
 	carapace.Gen(label_editCmd).FlagCompletion(carapace.ActionMap{
 		"template": tangled.ActionTemplates(),
 	})

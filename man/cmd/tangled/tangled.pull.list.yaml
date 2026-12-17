@@ -12,7 +12,7 @@ flags:
         default: "30"
     -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
     -V, --version: Print version
-    -h, --help: Print help
+    -h, --help: Print help (see more with '--help')
     -s, --state=:
         description: Only show items in this state; closed includes merged pull requests
         default: open

@@ -17,4 +17,4 @@ documentation:
     command: |-
         Choose which remote to use in this checkout.
 
-        The choice is stored as remote.<name>.tangled-resolved in the git config. Without a remote name, it lists the remotes you can choose from.
+        The choice is stored as remote.<name>.tangled-resolved in the git config. When a remote is not specified, a list of remotes is printed to choose from.

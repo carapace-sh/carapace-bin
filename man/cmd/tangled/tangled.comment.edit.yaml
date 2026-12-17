@@ -1,12 +1,12 @@
 # yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: edit
-description: Edit the body or pin of a comment
+description: Modify a comment
 flags:
     --unpin: Remove the comment's pin
     -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
     -V, --version: Print version
-    -a, --attach=*: Attach an image or MP4 video (can be repeated); put ![alt](FILE) in the body to place it, otherwise it goes at the end
-    -b, --body=: New body in Markdown, or - to read it from stdin
+    -a, --attach=*: Attach an image or MP4 video (can be repeated)
+    -b, --body=: New body in Markdown. Pass - to read from stdin
     -h, --help: Print help (see more with '--help')
     -r, --revision=: Pin the comment to a commit of the pull request, or move its pin
 completion:
@@ -25,9 +25,16 @@ documentation:
 
         Replies are set when a comment is created and cannot be changed. To continue a thread on a pull request, pin the comment to the same commit.
 
+        When none of `--body`, `--attach`, `--revision` or `--unpin` are supplied, the CLI opens your editor on the current body. The editor command can be specified by ui.editor, or environment variables VISUAL or EDITOR. You can set TANGLED_INTERACTIVE=never to turn off this behavior.
+
         Examples:
 
             tangled comment edit 3mzcomment222 -b "the fix is in 4a0de78"
 
             # Move the pin to the commit you have checked out
             tangled comment edit 3mzpinned2222 --revision HEAD
+    flag:
+        attach: |-
+            Attach an image or MP4 video (can be repeated)
+
+            You may reference these files with ![alt](FILE) in the Markdown body. If not, attachments are placed at the end of the Markdown body.

@@ -16,18 +16,17 @@ documentation:
     command: |-
         Configure git to push to this repository over HTTPS.
 
-        Knots only accept pushes over HTTPS with a short-lived token from your PDS. This command sets a git credential helper for the repository's knot, in this repository's git config only. On each push, the helper requests a fresh token from your PDS with the session from `tangled auth login`.
+        This sets `tangled` as the git credential helper in the .git/config of this checkout. On each push, the credential helper requests a fresh token from your PDS, passes it to the knot, and pushes over HTTPS.
 
-        Run it once in each clone, and again if the repository moves to another knot. Pushes over SSH don't need it.
-
-        With -u, this also pins that account in the clone's git config (tangled.user), so pushes and commands in the clone act as it whatever the default account is.
-
-        Log in with `tangled auth login` first. In CI, log in with a password: `TANGLED_PASSWORD=<password> tangled auth login <handle>`.
+        The credential helper pushes as the currently logged in account: run `tangled auth status` to see which one that is. If you have several accounts and want a different one in each repository, pin one per repository with the global `--user` flag.
 
         Examples:
 
             tangled auth setup-git
             git push origin main
 
-            # Push from this clone as a work account
-            tangled auth setup-git -u work.example.com
+            # Push from one clone as a personal account, and from another as a work account
+            cd ~/code/personal-project
+            tangled auth setup-git -u alice.tngl.sh
+            cd ~/code/work-project
+            tangled auth setup-git -u alice.work.example.com

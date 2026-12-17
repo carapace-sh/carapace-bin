@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: switch
-description: Choose the account that commands act as by default
+description: Choose the current account from the list of logged in accounts
 flags:
     -V, --version: Print version
     -h, --help: Print help (see more with '--help')
@@ -14,13 +14,15 @@ completion:
             - $files
 documentation:
     command: |-
-        Choose the account that commands act as by default.
+        Choose the current account from the list of logged in accounts.
 
-        With no account and two logins, this switches to the other one. -u and an account pinned in a clone with `tangled auth setup-git -u` take precedence over the default.
+        If you have exactly two accounts and supply no account argument, this command simply switches to the other one.
+
+        The global `--user` flag, and accounts pinned with `tangled auth setup-git --user`, take precedence over the current account.
 
         Examples:
 
             tangled auth switch alice.tngl.sh
 
-            # Act as another account for one command
-            tangled issue create -u work.example.com
+            # With exactly two accounts, switch to the other one
+            tangled auth switch

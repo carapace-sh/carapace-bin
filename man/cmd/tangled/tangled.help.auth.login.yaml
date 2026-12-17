@@ -1,3 +1,3 @@
 # yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: login
-description: Log in through your PDS in the browser
+description: Log in through your PDS in the browser; run it again to add another account

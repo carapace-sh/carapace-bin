@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: label
+description: Add or remove the labels of an issue
+flags:
+    --clear: Remove every label before adding the ones given
+    -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+    -V, --version: Print version
+    -h, --help: Print help (see more with '--help')
+    -r, --remove=*: Remove a label (can be repeated)
+completion:
+    flag:
+        color:
+            - auto
+            - always
+            - never
+        config-file:
+            - $files
+documentation:
+    command: |-
+        Add or remove the labels of an issue.
+
+        The labels you name are added. `--remove` removes a label, and `--clear` removes every label before the ones you name are added. A label is its name or its key; `tangled label list` shows them. The author of the issue can change its labels, and so can the owner and collaborators.
+
+        Examples:
+
+            tangled issue label 42 bug "needs triage"
+
+            tangled issue label 42 -r "needs triage"
+
+            # Keep only the label bug
+            tangled issue label 42 --clear bug

@@ -16,11 +16,11 @@ documentation:
     command: |-
         Work with config options.
 
-        Settings are read in this order, and later ones take precedence: built-in defaults, NO_COLOR and PAGER, the user config file, TANGLED_* environment variables, then --config-file, --config and flags such as --color.
+        Configs are stacked like so: built-in defaults, NO_COLOR, PAGER, VISUAL and EDITOR, the user config file, TANGLED_* environment variables, then `--config-file`, `--config` and flags such as `--color`.
 
         Examples:
 
-            # Show every option you've set, and where you set it
+            # Show every option you've set, and the provenance of that option
             tangled config list --show-origin
 
             # Show the template that `tangled issue list` uses

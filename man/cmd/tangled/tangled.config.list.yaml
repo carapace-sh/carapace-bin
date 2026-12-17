@@ -7,7 +7,7 @@ flags:
     --include-defaults: Include the built-in defaults
     --show-origin: Show where each option was set
     -V, --version: Print version
-    -h, --help: Print help
+    -h, --help: Print help (see more with '--help')
 completion:
     flag:
         color:

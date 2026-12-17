@@ -4,7 +4,7 @@ description: Commands for git to run
 hidden: true
 flags:
     -V, --version: Print version
-    -h, --help: Print help
+    -h, --help: Print help (see more with '--help')
 completion:
     flag:
         color:

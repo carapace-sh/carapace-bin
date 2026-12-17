@@ -7,10 +7,10 @@ flags:
 persistentflags:
     --appview=: 'Appview to read from [config: api.appview, env: TANGLED_APPVIEW]'
     --color=: 'When to colorize output [config: ui.color]'
-    --config-file=*: Read additional config from a TOML file, after the user config (can be repeated)
-    --config=*: Set a config option for this command, such as ui.color=never (can be repeated)
+    --config-file=*: Read additional config from a TOML file, after the user config
+    --config=*: Set a config option for this command, such as ui.color=never
     --knot-url=&: Send knot writes here instead of to the repository's knot
-    --no-pager: 'Disable the pager [config: ui.pager]'
+    --no-pager: 'Disable the pager [config: ui.pager, ui.diff-pager]'
     --oauth-client-id=&: OAuth client ID to log in with, or `loopback` for a development client
     --plc-url=&:
         description: PLC directory used to verify the account an OAuth login returns
@@ -19,7 +19,7 @@ persistentflags:
     --web-url=: 'Base URL for printed web links [config: web.url, env: TANGLED_WEB]'
     -R, --repo=: 'Repository to work with: OWNER/NAME, a Tangled URL or a DID'
     -q, --quiet: Silence status messages and hints
-    -u, --user=: 'Account to act as: the handle or DID of an account you''ve logged in with [default: the account pinned in this clone, then the one from `tangled auth switch`]'
+    -u, --user=: 'Account to act as: the handle or DID of an account you''ve logged in with'
     -v, --verbose*: 'Print logs to stderr; repeat for more detail [env: TANGLED_LOG]'
 completion:
     flag:
@@ -31,19 +31,33 @@ completion:
             - $files
 documentation:
     command: |-
-        Work with Tangled repositories, issues and pull requests from the terminal.
+        Work with Tangled repositories, issues, pull requests and more from the terminal.
 
-        Inside a git or jj checkout, the repository is found from your remotes, so most commands don't need a repository argument. Elsewhere, pass --repo.
+        When inside a git or jj checkout, `tangled` is able to automatically detect the correct remote. You may also pass the `--repo` global flag to set the repository.
 
         Examples:
 
             # List the open issues of the repository in this checkout
             tangled issue list
 
-            # The same, for any repository
+            # The same, but for any repository
             tangled issue list -R tangled.org/core
 
-            # Log in before you write anything
-            tangled auth login alice.bsky.social
+            # Log in
+            tangled auth login akshay.tngl.sh
     flag:
         help: Print help (see a summary with '-h')
+        repo: |-
+            Repository to work with: OWNER/NAME, a Tangled URL or a DID
+
+            By default, the CLI is able to detect the repository context based on the current git or jj checkout. You can use this flag to override or nudge the CLI in the right direction.
+        user: |-
+            Account to act as: the handle or DID of an account you've logged in with
+
+            By default, the account pinned in this clone is used (see `tangled auth setup-git --help`). If none is pinned, the currently active account is selected.
+        verbose: |-
+            Print logs to stderr; repeat for more detail
+
+            `-v` prints info logs, and debug logs from tangled itself. `-vv` adds trace logs from tangled and debug logs from the Tangled SDK. `-vvv` prints trace logs from everything.
+
+            For finer control, set TANGLED_LOG to a filter such as `tangled_cli=debug,jacquard_oauth=trace`. TANGLED_LOG works on its own; with `--verbose`, the levels above take precedence for tangled and the SDK.

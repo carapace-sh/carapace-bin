@@ -4,10 +4,10 @@ aliases:
     - pr
     - pulls
     - prs
-description: Work with pull requests
+description: Operate on pull requests in a repository
 flags:
     -V, --version: Print version
-    -h, --help: Print help
+    -h, --help: Print help (see more with '--help')
 completion:
     flag:
         color:

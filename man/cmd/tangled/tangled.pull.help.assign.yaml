@@ -1,0 +1,3 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: assign
+description: Assign accounts to a pull request, or unassign them

@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: skill
+description: Print the agent skill for this version of tangled
+flags:
+    -V, --version: Print version
+    -h, --help: Print help (see more with '--help')
+completion:
+    flag:
+        color:
+            - auto
+            - always
+            - never
+        config-file:
+            - $files
+documentation:
+    command: |-
+        Print the agent skill for this version of tangled.
+
+        The skill teaches coding agents how to use tangled. It ships inside the binary, so it always matches the version you have installed.
+
+        Examples:
+
+            # Print the skill
+            tangled skill show
+
+            # Print the path to a copy of the skill on disk
+            tangled skill path

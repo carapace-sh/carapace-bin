@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: assign
+description: Assign accounts to an issue, or unassign them
+flags:
+    --clear: Unassign everyone before assigning the accounts given
+    -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+    -V, --version: Print version
+    -h, --help: Print help (see more with '--help')
+    -r, --remove=*: Unassign an account (can be repeated)
+completion:
+    flag:
+        color:
+            - auto
+            - always
+            - never
+        config-file:
+            - $files
+documentation:
+    command: |-
+        Assign accounts to an issue, or unassign them.
+
+        The accounts you name are assigned, and an issue can have several. `--remove` unassigns an account, and `--clear` unassigns everyone before the accounts you name are assigned. Each argument can be one of: a handle, a DID, or `me`. Only the owner and collaborators can change assignees.
+
+        Examples:
+
+            tangled issue assign 42 me
+
+            tangled issue assign 42 alice.tngl.sh bob.tngl.sh
+
+            tangled issue assign 42 -r me
+
+            # Make bob the only assignee
+            tangled issue assign 42 --clear bob.tngl.sh

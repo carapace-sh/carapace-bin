@@ -3,7 +3,7 @@ name: path
 description: Print the path to the user config file
 flags:
     -V, --version: Print version
-    -h, --help: Print help
+    -h, --help: Print help (see more with '--help')
 completion:
     flag:
         color:

@@ -25,7 +25,4 @@ completion:
             - newest
             - oldest
 documentation:
-    command: |-
-        List collaborators, newest first.
-
-        The list leaves out the owner of the repository.
+    command: List collaborators, newest first. The owner of the repository is not included in the list.

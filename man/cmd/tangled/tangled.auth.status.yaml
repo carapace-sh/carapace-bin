@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://carapace.sh/schemas/command.json
 name: status
-description: List the accounts you're logged in as, and refresh the session if needed
+description: Check the authentication status of all logged in accounts
 flags:
     -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
     -V, --version: Print version
@@ -15,6 +15,6 @@ completion:
             - $files
 documentation:
     command: |-
-        List the accounts you're logged in as, and refresh the session if needed.
+        Check the authentication status of all logged in accounts.
 
-        A `*` marks the account that commands act as: the one from -u or TANGLED_USER, else the one pinned in this clone with `tangled auth setup-git -u`, else the default from `tangled auth switch`. tangled refreshes that account's session, so this also checks that it still works.
+        This lists the accounts you're logged in as, and refreshes their sessions if necessary.

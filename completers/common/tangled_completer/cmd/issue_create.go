@@ -20,6 +20,7 @@ func init() {
 	issue_createCmd.Flags().StringSliceP("attach", "a", nil, "Attach an image or MP4 video (can be repeated)")
 	issue_createCmd.Flags().StringP("body", "b", "", "Body in Markdown. Pass - to read from stdin")
 	issue_createCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
+	issue_createCmd.Flags().StringSlice("label", nil, "Add a label")
 	issue_createCmd.Flags().StringP("template", "T", "", "Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]")
 	issue_createCmd.Flags().StringP("title", "t", "", "Title of the issue [default: written in your editor]")
 	issue_createCmd.Flags().BoolP("version", "V", false, "Print version")
@@ -28,6 +29,7 @@ func init() {
 	carapace.Gen(issue_createCmd).FlagCompletion(carapace.ActionMap{
 		"assign": tangled.ActionAccounts(),
 		"attach": carapace.ActionFiles(),
+		"label":  tangled.ActionLabels(),
 	})
 
 	carapace.Gen(issue_createCmd).FlagCompletion(carapace.ActionMap{

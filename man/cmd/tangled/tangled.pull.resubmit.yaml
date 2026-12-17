@@ -21,13 +21,17 @@ documentation:
     command: |-
         Submit a new version of a pull request's commits.
 
-        Push the commits first; this command doesn't push them. Without options, it does what the resubmit button on the website does: the new version ends at the tip of the pull request's branch, and starts from where that branch meets the target branch. --head and --base take a full commit hash, or a revision in this checkout.
+        Push the commits first. This command doesn't push them. When an ID is not supplied, this command updates the open pull request from the branch you have checked out. See `tangled pull create` for branch/bookmark detection rules.
 
         Examples:
 
-            # Submit the pushed tip of the pull request's branch
+            # Submit the pushed tip of the current branch
             git push origin fix-crash
-            tangled pull resubmit 17
+            tangled pull resubmit
+
+            # Similarly, in a jj checkout
+            jj git push --bookmark fix-crash
+            tangled pull resubmit
 
             # Submit a commit of this checkout
             tangled pull resubmit 17 --head HEAD
