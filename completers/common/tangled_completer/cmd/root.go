@@ -10,6 +10,7 @@ import (
 
 	"github.com/carapace-sh/carapace"
 	tangled "github.com/carapace-sh/carapace-bin/pkg/actions/tools/tangled"
+	"github.com/carapace-sh/carapace-bridge/pkg/actions/bridge"
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
 )
@@ -27,6 +28,9 @@ func Execute() error {
 
 func init() {
 	carapace.Gen(rootCmd).Standalone()
+	rootCmd.AddGroup(
+		&cobra.Group{ID: "plugin", Title: "Plugin commands"},
+	)
 
 	rootCmd.PersistentFlags().String("appview", "", "Appview to read from [config: api.appview, env: TANGLED_APPVIEW]")
 	rootCmd.PersistentFlags().String("color", "", "When to colorize output [config: ui.color]")
@@ -85,9 +89,13 @@ func init() {
 			pluginCmd := &cobra.Command{
 				Use:                name,
 				Short:              "plugin",
+				GroupID:            "plugin",
 				DisableFlagParsing: true,
 				Run:                func(cmd *cobra.Command, args []string) {},
 			}
+			carapace.Gen(pluginCmd).PositionalAnyCompletion(
+				bridge.ActionCarapaceBin("tangled-" + name),
+			)
 			cmd.Root().AddCommand(pluginCmd)
 		}
 	})
