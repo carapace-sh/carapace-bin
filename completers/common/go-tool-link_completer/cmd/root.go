@@ -84,7 +84,10 @@ func init() {
 	// TODO extldflags completion
 	carapace.Gen(rootCmd).FlagCompletion(carapace.ActionMap{
 		"B": carapace.ActionValues("gobuildid", "none"),
-		"H": carapace.ActionValues("windowsgui"), // TODO other header types
+		"H": carapace.ActionValues(
+			"aix", "android", "darwin", "dragonfly", "freebsd", "illumos", "ios", "js",
+			"linux", "netbsd", "openbsd", "plan9", "solaris", "wasip1", "windows", "windowsgui",
+		),
 		"I": carapace.Batch(
 			carapace.ActionExecutables(),
 			carapace.ActionFiles(),
