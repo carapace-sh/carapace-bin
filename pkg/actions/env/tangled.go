@@ -12,6 +12,7 @@ func init() {
 		return variables{
 			Condition: condition.Executable("tangled"),
 			Variables: map[string]string{
+				"TANGLED":                 "Path to the tangled executable, set for plugin commands",
 				"TANGLED_APPVIEW":         "The appview to read from",
 				"TANGLED_CACHE_DIR":       "The directory where cached data is stored",
 				"TANGLED_CONFIG":          "Path to the user config file, instead of config.toml in TANGLED_CONFIG_DIR",
