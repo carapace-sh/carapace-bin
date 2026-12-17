@@ -22,7 +22,11 @@ func (c CompleterMap) Lookup(nameVariantGroup string) (*Completer, bool) {
 
 func (c CompleterMap) Filter(filter choices.Choice) CompleterMap {
 	if filter.Name == "" && filter.Variant == "" && filter.Group == "" {
-		return c
+		m := make(CompleterMap, len(c))
+		for name, variants := range c {
+			m[name] = slices.Clone(variants)
+		}
+		return m
 	}
 
 	toFilter := c
