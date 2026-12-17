@@ -17,7 +17,7 @@ enable = true
 
 [output.linkcheck2]
 follow-web-links = true
-exclude = [ 'archlinux\.org', 'fury\.site', 'github\.com']
+exclude = [ 'archlinux\.org', 'fury\.site', 'github\.com', 'gnu\.org']
 
 [preprocessor.asciinema]
 [preprocessor.catppuccin]
