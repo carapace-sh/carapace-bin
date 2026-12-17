@@ -9,15 +9,15 @@ import (
 
 var comment_editCmd = &cobra.Command{
 	Use:   "edit",
-	Short: "Edit the body or pin of a comment",
+	Short: "Modify a comment",
 	Run:   func(cmd *cobra.Command, args []string) {},
 }
 
 func init() {
 	carapace.Gen(comment_editCmd).Standalone()
 
-	comment_editCmd.Flags().StringSliceP("attach", "a", nil, "Attach an image or MP4 video (can be repeated); put ![alt](FILE) in the body to place it, otherwise it goes at the end")
-	comment_editCmd.Flags().StringP("body", "b", "", "New body in Markdown, or - to read it from stdin")
+	comment_editCmd.Flags().StringSliceP("attach", "a", nil, "Attach an image or MP4 video (can be repeated)")
+	comment_editCmd.Flags().StringP("body", "b", "", "New body in Markdown. Pass - to read from stdin")
 	comment_editCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
 	comment_editCmd.Flags().StringP("revision", "r", "", "Pin the comment to a commit of the pull request, or move its pin")
 	comment_editCmd.Flags().StringP("template", "T", "", "Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]")

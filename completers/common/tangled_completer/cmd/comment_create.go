@@ -17,8 +17,8 @@ var comment_createCmd = &cobra.Command{
 func init() {
 	carapace.Gen(comment_createCmd).Standalone()
 
-	comment_createCmd.Flags().StringSliceP("attach", "a", nil, "Attach an image or MP4 video (can be repeated); put ![alt](FILE) in the body to place it, otherwise it goes at the end")
-	comment_createCmd.Flags().StringP("body", "b", "", "Body in Markdown, or - to read it from stdin")
+	comment_createCmd.Flags().StringSliceP("attach", "a", nil, "Attach an image or MP4 video (can be repeated)")
+	comment_createCmd.Flags().StringP("body", "b", "", "Body in Markdown. Pass - to read from stdin")
 	comment_createCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
 	comment_createCmd.Flags().StringP("revision", "r", "", "Pin the comment to a commit of the pull request: a full hash or a revision in this checkout")
 	comment_createCmd.Flags().StringP("template", "T", "", "Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]")

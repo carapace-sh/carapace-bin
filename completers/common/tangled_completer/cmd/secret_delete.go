@@ -16,7 +16,7 @@ var secret_deleteCmd = &cobra.Command{
 func init() {
 	carapace.Gen(secret_deleteCmd).Standalone()
 
-	secret_deleteCmd.Flags().BoolP("help", "h", false, "Print help")
+	secret_deleteCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
 	secret_deleteCmd.Flags().BoolP("version", "V", false, "Print version")
 
 	carapace.Gen(secret_deleteCmd).PositionalCompletion(

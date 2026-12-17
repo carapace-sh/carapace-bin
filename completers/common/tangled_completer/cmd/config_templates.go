@@ -14,7 +14,7 @@ var config_templatesCmd = &cobra.Command{
 func init() {
 	carapace.Gen(config_templatesCmd).Standalone()
 
-	config_templatesCmd.Flags().BoolP("help", "h", false, "Print help")
+	config_templatesCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
 	config_templatesCmd.Flags().BoolP("version", "V", false, "Print version")
 	configCmd.AddCommand(config_templatesCmd)
 }

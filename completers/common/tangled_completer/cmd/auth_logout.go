@@ -14,7 +14,7 @@ var auth_logoutCmd = &cobra.Command{
 func init() {
 	carapace.Gen(auth_logoutCmd).Standalone()
 
-	auth_logoutCmd.Flags().Bool("all", false, "Log out of every account")
+	auth_logoutCmd.Flags().Bool("all", false, "Log out of all logged in accounts")
 	auth_logoutCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
 	auth_logoutCmd.Flags().BoolP("version", "V", false, "Print version")
 	authCmd.AddCommand(auth_logoutCmd)

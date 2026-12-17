@@ -14,7 +14,7 @@ var git_credentialCmd = &cobra.Command{
 func init() {
 	carapace.Gen(git_credentialCmd).Standalone()
 
-	git_credentialCmd.Flags().BoolP("help", "h", false, "Print help")
+	git_credentialCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
 	git_credentialCmd.Flags().BoolP("version", "V", false, "Print version")
 
 	carapace.Gen(git_credentialCmd).PositionalCompletion(

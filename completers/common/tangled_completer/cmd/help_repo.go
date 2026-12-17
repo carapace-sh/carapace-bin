@@ -7,7 +7,7 @@ import (
 
 var help_repoCmd = &cobra.Command{
 	Use:   "repo",
-	Short: "Work with repositories",
+	Short: "Manage your repository",
 	Run:   func(cmd *cobra.Command, args []string) {},
 }
 

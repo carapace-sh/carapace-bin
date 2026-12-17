@@ -8,7 +8,7 @@ import (
 
 var repo_editCmd = &cobra.Command{
 	Use:   "edit",
-	Short: "Edit the description, website, spindle or topics of the repository",
+	Short: "Modify the repository",
 	Run:   func(cmd *cobra.Command, args []string) {},
 }
 
@@ -16,7 +16,7 @@ func init() {
 	carapace.Gen(repo_editCmd).Standalone()
 
 	repo_editCmd.Flags().StringSlice("add-topic", nil, "Add a topic (can be repeated)")
-	repo_editCmd.Flags().StringP("description", "d", "", "New description, or - to read it from stdin")
+	repo_editCmd.Flags().StringP("description", "d", "", "New description. Pass - to read from stdin")
 	repo_editCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
 	repo_editCmd.Flags().Bool("no-description", false, "Remove the description")
 	repo_editCmd.Flags().Bool("no-spindle", false, "Remove the spindle")

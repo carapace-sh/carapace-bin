@@ -7,7 +7,7 @@ import (
 
 var help_issueCmd = &cobra.Command{
 	Use:   "issue",
-	Short: "Work with issues",
+	Short: "Operate on issues in a repository",
 	Run:   func(cmd *cobra.Command, args []string) {},
 }
 

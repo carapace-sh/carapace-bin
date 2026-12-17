@@ -15,7 +15,7 @@ var gitCmd = &cobra.Command{
 func init() {
 	carapace.Gen(gitCmd).Standalone()
 
-	gitCmd.Flags().BoolP("help", "h", false, "Print help")
+	gitCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
 	gitCmd.Flags().BoolP("version", "V", false, "Print version")
 	rootCmd.AddCommand(gitCmd)
 }

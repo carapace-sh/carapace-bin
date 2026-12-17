@@ -7,7 +7,7 @@ import (
 
 var help_authCmd = &cobra.Command{
 	Use:   "auth",
-	Short: "Work with authentication",
+	Short: "Log in to your accounts, manage several accounts and set up git credential helpers",
 	Run:   func(cmd *cobra.Command, args []string) {},
 }
 

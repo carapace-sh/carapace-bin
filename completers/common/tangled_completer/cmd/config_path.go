@@ -14,7 +14,7 @@ var config_pathCmd = &cobra.Command{
 func init() {
 	carapace.Gen(config_pathCmd).Standalone()
 
-	config_pathCmd.Flags().BoolP("help", "h", false, "Print help")
+	config_pathCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
 	config_pathCmd.Flags().BoolP("version", "V", false, "Print version")
 	configCmd.AddCommand(config_pathCmd)
 }

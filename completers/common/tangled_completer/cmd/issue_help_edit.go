@@ -7,7 +7,7 @@ import (
 
 var issue_help_editCmd = &cobra.Command{
 	Use:   "edit",
-	Short: "Edit the title or body of an issue",
+	Short: "Modify an issue",
 	Run:   func(cmd *cobra.Command, args []string) {},
 }
 

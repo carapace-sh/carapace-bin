@@ -16,7 +16,7 @@ var repo_viewCmd = &cobra.Command{
 func init() {
 	carapace.Gen(repo_viewCmd).Standalone()
 
-	repo_viewCmd.Flags().BoolP("help", "h", false, "Print help")
+	repo_viewCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
 	repo_viewCmd.Flags().StringP("template", "T", "", "Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]")
 	repo_viewCmd.Flags().BoolP("version", "V", false, "Print version")
 

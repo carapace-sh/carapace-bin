@@ -8,7 +8,7 @@ import (
 
 var pipeline_logsCmd = &cobra.Command{
 	Use:   "logs",
-	Short: "Stream a pipeline's logs until its workflows finish",
+	Short: "Stream a pipeline's logs until completion",
 	Run:   func(cmd *cobra.Command, args []string) {},
 }
 

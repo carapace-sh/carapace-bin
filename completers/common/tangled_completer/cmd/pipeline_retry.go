@@ -18,15 +18,16 @@ func init() {
 
 	pipeline_retryCmd.Flags().Bool("failed", false, "Only the workflows that failed, timed out or were cancelled")
 	pipeline_retryCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
+	pipeline_retryCmd.Flags().StringP("pipeline", "p", "", "Pipeline ID, as shown by `tangled pipeline list`")
 	pipeline_retryCmd.Flags().BoolP("version", "V", false, "Print version")
 	pipeline_retryCmd.Flags().StringSliceP("workflow", "w", nil, "Only this workflow, such as build.yml (can be repeated)")
-
-	carapace.Gen(pipeline_retryCmd).PositionalCompletion(
-		tangled.ActionPipelines(),
-	)
+	pipeline_retryCmd.MarkFlagRequired("pipeline")
 
 	carapace.Gen(pipeline_retryCmd).FlagCompletion(carapace.ActionMap{
 		"workflow": tangled.ActionWorkflows(),
+	})
+	carapace.Gen(pipeline_retryCmd).FlagCompletion(carapace.ActionMap{
+		"pipeline": tangled.ActionPipelines(),
 	})
 	pipelineCmd.AddCommand(pipeline_retryCmd)
 }

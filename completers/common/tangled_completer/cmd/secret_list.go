@@ -16,7 +16,7 @@ var secret_listCmd = &cobra.Command{
 func init() {
 	carapace.Gen(secret_listCmd).Standalone()
 
-	secret_listCmd.Flags().BoolP("help", "h", false, "Print help")
+	secret_listCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
 	secret_listCmd.Flags().StringP("template", "T", "", "Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]")
 	secret_listCmd.Flags().BoolP("version", "V", false, "Print version")
 

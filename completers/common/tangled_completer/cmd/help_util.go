@@ -7,7 +7,7 @@ import (
 
 var help_utilCmd = &cobra.Command{
 	Use:   "util",
-	Short: "Low-level utilities",
+	Short: "Low-level utilities, handle with care",
 	Run:   func(cmd *cobra.Command, args []string) {},
 }
 

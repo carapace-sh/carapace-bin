@@ -18,7 +18,7 @@ var pull_listCmd = &cobra.Command{
 func init() {
 	carapace.Gen(pull_listCmd).Standalone()
 
-	pull_listCmd.Flags().BoolP("help", "h", false, "Print help")
+	pull_listCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
 	pull_listCmd.Flags().StringP("limit", "L", "30", "Limit the number of results, up to 1000")
 	pull_listCmd.Flags().String("order", "newest", "Show the newest or oldest first")
 	pull_listCmd.Flags().StringP("state", "s", "open", "Only show items in this state; closed includes merged pull requests")

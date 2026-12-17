@@ -7,7 +7,7 @@ import (
 
 var auth_help_switchCmd = &cobra.Command{
 	Use:   "switch",
-	Short: "Choose the account that commands act as by default",
+	Short: "Choose the current account from the list of logged in accounts",
 	Run:   func(cmd *cobra.Command, args []string) {},
 }
 

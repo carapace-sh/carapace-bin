@@ -16,7 +16,7 @@ var pipeline_statusCmd = &cobra.Command{
 func init() {
 	carapace.Gen(pipeline_statusCmd).Standalone()
 
-	pipeline_statusCmd.Flags().StringP("branch", "b", "", "Branch to show, instead of the default branch")
+	pipeline_statusCmd.Flags().StringP("branch", "b", "", "Branch to show [default: the branch of this checkout, or else the default branch]")
 	pipeline_statusCmd.Flags().Bool("exit-status", false, "Exit with status 1 if the pipeline didn't succeed")
 	pipeline_statusCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
 	pipeline_statusCmd.Flags().StringP("template", "T", "", "Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]")

@@ -15,7 +15,7 @@ var util_eventCmd = &cobra.Command{
 func init() {
 	carapace.Gen(util_eventCmd).Standalone()
 
-	util_eventCmd.Flags().BoolP("help", "h", false, "Print help")
+	util_eventCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
 	util_eventCmd.Flags().BoolP("version", "V", false, "Print version")
 	utilCmd.AddCommand(util_eventCmd)
 }

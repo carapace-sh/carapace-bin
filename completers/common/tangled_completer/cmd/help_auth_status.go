@@ -7,7 +7,7 @@ import (
 
 var help_auth_statusCmd = &cobra.Command{
 	Use:   "status",
-	Short: "List the accounts you're logged in as, and refresh the session if needed",
+	Short: "Check the authentication status of all logged in accounts",
 	Run:   func(cmd *cobra.Command, args []string) {},
 }
 

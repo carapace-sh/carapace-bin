@@ -8,16 +8,16 @@ import (
 
 var issue_editCmd = &cobra.Command{
 	Use:   "edit",
-	Short: "Edit the title or body of an issue",
+	Short: "Modify an issue",
 	Run:   func(cmd *cobra.Command, args []string) {},
 }
 
 func init() {
 	carapace.Gen(issue_editCmd).Standalone()
 
-	issue_editCmd.Flags().StringSliceP("attach", "a", nil, "Attach an image or MP4 video (can be repeated); put ![alt](FILE) in the body to place it, otherwise it goes at the end")
-	issue_editCmd.Flags().StringP("body", "b", "", "New body in Markdown, or - to read it from stdin")
-	issue_editCmd.Flags().BoolP("help", "h", false, "Print help")
+	issue_editCmd.Flags().StringSliceP("attach", "a", nil, "Attach an image or MP4 video (can be repeated)")
+	issue_editCmd.Flags().StringP("body", "b", "", "New body in Markdown. Pass - to read from stdin")
+	issue_editCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
 	issue_editCmd.Flags().StringP("template", "T", "", "Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]")
 	issue_editCmd.Flags().StringP("title", "t", "", "New title")
 	issue_editCmd.Flags().BoolP("version", "V", false, "Print version")

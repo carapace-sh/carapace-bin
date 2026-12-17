@@ -7,14 +7,14 @@ import (
 
 var utilCmd = &cobra.Command{
 	Use:   "util",
-	Short: "Low-level utilities",
+	Short: "Low-level utilities, handle with care",
 	Run:   func(cmd *cobra.Command, args []string) {},
 }
 
 func init() {
 	carapace.Gen(utilCmd).Standalone()
 
-	utilCmd.Flags().BoolP("help", "h", false, "Print help")
+	utilCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
 	utilCmd.Flags().BoolP("version", "V", false, "Print version")
 	rootCmd.AddCommand(utilCmd)
 }

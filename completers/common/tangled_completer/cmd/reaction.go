@@ -15,7 +15,7 @@ var reactionCmd = &cobra.Command{
 func init() {
 	carapace.Gen(reactionCmd).Standalone()
 
-	reactionCmd.Flags().BoolP("help", "h", false, "Print help")
+	reactionCmd.Flags().BoolP("help", "h", false, "Print help (see more with '--help')")
 	reactionCmd.Flags().BoolP("version", "V", false, "Print version")
 	rootCmd.AddCommand(reactionCmd)
 }
