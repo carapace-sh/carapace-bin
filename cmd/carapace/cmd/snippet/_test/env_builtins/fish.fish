@@ -11,15 +11,7 @@ function _carapace_completer
   set --local --export CARAPACE_SHELL_FUNCTIONS (functions --all)
   set --local --export CARAPACE_SHELL_JOBS (jobs 2>/dev/null | string match -r '^\d+\s+\d+\s+(running|stopped|suspended|continued)' | string replace -r '^(\d+).*' '%%$1')
   set --local --export CARAPACE_SHELL_VARIABLES (set --names)
-  set --local data
-  IFS='' set data (echo (commandline -cp)'' | sed "s/ \$/ ''/" | xargs carapace $argv[1] fish 2>/dev/null)
-  if [ $status -eq 1 ]
-    IFS='' set data (echo (commandline -cp)"'" | sed "s/ \$/ ''/" | xargs carapace $argv[1] fish 2>/dev/null)
-    if [ $status -eq 1 ]
-      IFS='' set data (echo (commandline -cp)'"' | sed "s/ \$/ ''/" | xargs carapace $argv[1] fish 2>/dev/null)
-    end
-  end
-  echo $data
+  CARAPACE_COMPLINE="$(commandline -cp)" carapace $argv[1] fish 2>/dev/null
 end
 
 complete -e example

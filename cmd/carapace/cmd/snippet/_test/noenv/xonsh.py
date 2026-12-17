@@ -13,13 +13,10 @@ def _carapace_completer(context):
     if context.command not in ['example']:
         return
 
-    def fix_prefix(s):
-        """quick fix for partially quoted prefix completion ('prefix',<TAB>)"""
-        return s.translate(str.maketrans('', '', '\'"'))
-
     carapace_env = {'CARAPACE_SHELL': 'xonsh'}
     output, _ = sub_proc_get_output(
-        'carapace', context.command, 'xonsh', *[a.value for a in context.args], fix_prefix(context.prefix),
+        'carapace', context.command, 'xonsh',
+        CARAPACE_COMPLINE=context.words_before_cursor + " " + context.raw_prefix,
         **carapace_env,
     )
 
@@ -28,7 +25,7 @@ def _carapace_completer(context):
     except:
         result = {}
     if len(result) == 0:
-        result = {RichCompletion(context.prefix, display=context.prefix, description='', prefix_len=len(context.raw_prefix), append_closing_quote=False)}
+        raise StopIteration
     return result
 
 add_one_completer('carapace', _carapace_completer, 'start')
