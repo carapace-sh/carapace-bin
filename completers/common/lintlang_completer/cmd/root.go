@@ -62,6 +62,7 @@ func init() {
 	scanCmd.Flags().StringP("format", "f", "terminal", "set the output format")
 	scanCmd.Flags().String("min-severity", "info", "set the minimum finding severity")
 	scanCmd.Flags().Bool("no-suggestions", false, "hide fix suggestions")
+	scanCmd.Flags().Bool("orchestration", false, "check for opposing directives across files")
 	scanCmd.Flags().StringArrayP("patterns", "p", nil, "check only the selected diagnostic patterns")
 	scanCmd.Flags().Bool("show-all", false, "show all terminal findings")
 	scanCmd.Flags().String("stdin-filename", "", "set the virtual path for standard input")
@@ -70,6 +71,8 @@ func init() {
 	scanCmd.Flag("exclude").Nargs = -1
 	scanCmd.Flag("patterns").Nargs = -1
 	scanCmd.MarkFlagsMutuallyExclusive("baseline", "write-baseline")
+	scanCmd.MarkFlagsMutuallyExclusive("fix", "orchestration")
+	scanCmd.MarkFlagsMutuallyExclusive("orchestration", "stdin-filename")
 	rootCmd.AddCommand(scanCmd)
 	carapace.Gen(scanCmd).FlagCompletion(carapace.ActionMap{
 		"baseline":       carapace.ActionFiles(),
@@ -83,7 +86,7 @@ func init() {
 	carapace.Gen(scanCmd).PositionalAnyCompletion(fileOrStdin)
 	carapace.Gen(scanCmd).DashAnyCompletion(fileOrStdin)
 	carapace.Gen(scanCmd).PreRun(func(cmd *cobra.Command, args []string) {
-		completion := fileOrStdin
+		completion, dashCompletion := fileOrStdin, fileOrStdin
 		patterns, exclude := cmd.Flag("patterns"), cmd.Flag("exclude")
 		patterns.Nargs, exclude.Nargs = -1, -1
 		// An attached pattern or exclude value takes one argument in argparse.
@@ -92,6 +95,8 @@ func init() {
 				break
 			}
 			switch {
+			case arg == "--orchestration":
+				completion, dashCompletion = carapace.ActionFiles(), carapace.ActionFiles()
 			case arg == "--discover" && i == len(args)-2:
 				// Carapace sees a space-separated optional root as a positional.
 				completion = carapace.ActionDirectories()
@@ -106,12 +111,14 @@ func init() {
 			}
 		}
 		carapace.Gen(cmd).PositionalAnyCompletion(completion)
+		carapace.Gen(cmd).DashAnyCompletion(dashCompletion)
 	})
 
 	carapace.Gen(patternsCmd).Standalone()
 	rootCmd.AddCommand(patternsCmd)
 
 	carapace.Gen(initCmd).Standalone()
+	initCmd.Flags().Bool("advisory", false, "report findings without blocking the GitHub workflow")
 	initCmd.Flags().Bool("force", false, "replace an existing LintLang workflow")
 	initCmd.Flags().Bool("github", false, "create a GitHub Actions workflow")
 	initCmd.Flags().String("path", "", "scan a repository-relative file or directory")
