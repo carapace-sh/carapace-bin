@@ -14,5 +14,8 @@ var micServeCmd = &cobra.Command{
 
 func init() {
 	carapace.Gen(micServeCmd).Standalone()
+
+	micServeCmd.Flags().String("addr", "127.0.0.1:4713", "Address to listen on; keep it on loopback")
+
 	rootCmd.AddCommand(micServeCmd)
 }
