@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: pipeline
+aliases:
+    - pipelines
+description: Work with CI pipelines
+flags:
+    -V, --version: Print version
+    -h, --help: Print help (see more with '--help')
+completion:
+    flag:
+        color:
+            - auto
+            - always
+            - never
+        config-file:
+            - $files
+documentation:
+    command: |-
+        Work with CI pipelines.
+
+        Pipelines run on the spindle that the repository's settings name. You can read them without logging in.
+
+        Examples:
+
+            # List the last 30 pipelines
+            tangled pipeline list
+
+            # List the pipelines of the commit you have checked out
+            tangled pipeline list --revision HEAD
+
+            # Follow a pipeline, and fail if any workflow fails
+            tangled pipeline logs -p 3mzcmrxt3wqeh --exit-status
+
+            # Show the latest pipeline on the default branch
+            tangled pipeline status
+
+            # Start the manual workflows on the commit you have checked out
+            tangled pipeline trigger --input ENVIRONMENT=staging
+
+            # Run the failed workflows of a pipeline again
+            tangled pipeline retry 3mzcmrxt3wqeh --failed

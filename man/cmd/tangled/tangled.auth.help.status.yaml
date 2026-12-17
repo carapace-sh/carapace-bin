@@ -1,0 +1,3 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: status
+description: List the accounts you're logged in as, and refresh the session if needed

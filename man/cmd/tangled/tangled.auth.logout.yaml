@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: logout
+description: Log out and delete the session from this machine
+flags:
+    --all: Log out of every account
+    -V, --version: Print version
+    -h, --help: Print help (see more with '--help')
+completion:
+    flag:
+        color:
+            - auto
+            - always
+            - never
+        config-file:
+            - $files
+documentation:
+    command: |-
+        Log out and delete the session from this machine.
+
+        This logs out of the account that commands act as; pass -u to log out of another one. If that was the default account, another login becomes the default.
+
+        Examples:
+
+            tangled auth logout
+            tangled auth logout -u work.example.com
+            tangled auth logout --all

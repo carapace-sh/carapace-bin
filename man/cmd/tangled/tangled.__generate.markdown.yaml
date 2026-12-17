@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: markdown
+description: Write the command reference as Markdown
+flags:
+    -V, --version: Print version
+    -h, --help: Print help
+completion:
+    flag:
+        color:
+            - auto
+            - always
+            - never
+        config-file:
+            - $files
+    positional:
+        - - $files

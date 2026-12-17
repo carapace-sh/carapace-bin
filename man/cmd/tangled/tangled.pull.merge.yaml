@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: merge
+description: Merge a pull request into its target branch
+flags:
+    --author=: 'Author of the merge commit [default: the knot''s committer]'
+    --manual: Only mark the pull request as merged, when its commits are already on the target branch
+    -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+    -V, --version: Print version
+    -h, --help: Print help (see more with '--help')
+    -m, --message=: 'Message for the merge commit, or - to read it from stdin [default: Merge pull request #ID, then the title]'
+    -s, --style=:
+        description: How to land the commits on the target branch
+        default: rebase
+completion:
+    flag:
+        color:
+            - auto
+            - always
+            - never
+        config-file:
+            - $files
+        style:
+            - "rebase\tRebase the commits onto the target branch"
+            - "merge\tCreate a merge commit"
+            - rebase-merge
+            - squash-rebase
+            - squash-rebase-merge
+            - fast-forward-only
+documentation:
+    command: |-
+        Merge a pull request into its target branch.
+
+        The knot does the merge, and your checkout stays as it is. Log in as the owner or a collaborator first.
+
+        Examples:
+
+            # Rebase the commits onto the target branch
+            tangled pull merge 17
+
+            # Create a merge commit with your own message
+            tangled pull merge 17 --style merge -m "Merge the new push path"

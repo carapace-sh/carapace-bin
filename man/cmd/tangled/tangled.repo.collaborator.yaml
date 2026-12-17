@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: collaborator
+aliases:
+    - collab
+    - collaborators
+description: Work with the collaborators of the repository
+flags:
+    -V, --version: Print version
+    -h, --help: Print help (see more with '--help')
+completion:
+    flag:
+        color:
+            - auto
+            - always
+            - never
+        config-file:
+            - $files
+documentation:
+    command: |-
+        Work with the collaborators of the repository.
+
+        A collaborator can push to the repository, and maintain its issues, pull requests and CI secrets. The repository's knot stores the collaborators. To add or remove a collaborator, log in as the owner. You can list them without logging in.
+
+        Examples:
+
+            tangled repo collaborator add bob.tngl.sh
+
+            tangled repo collaborator list
+
+            # Remove by handle or by DID
+            tangled repo collaborator remove bob.tngl.sh
+            tangled repo collaborator remove did:plc:z72i7hdynmk6r22z27h6tvur

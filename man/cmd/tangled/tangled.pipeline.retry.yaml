@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: retry
+aliases:
+    - rerun
+description: Run a pipeline again, or some of its workflows
+flags:
+    --failed: Only the workflows that failed, timed out or were cancelled
+    -V, --version: Print version
+    -h, --help: Print help (see more with '--help')
+    -w, --workflow=*: Only this workflow, such as build.yml (can be repeated)
+completion:
+    flag:
+        color:
+            - auto
+            - always
+            - never
+        config-file:
+            - $files
+documentation:
+    command: |-
+        Run a pipeline again, or some of its workflows.
+
+        The spindle starts a new pipeline and leaves the original one as it was. The ID of the new pipeline is printed.

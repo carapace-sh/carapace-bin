@@ -1,0 +1,3 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: resubmit
+description: Submit a new version of a pull request's commits

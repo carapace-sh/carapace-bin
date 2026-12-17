@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: cancel
+description: Cancel a pipeline, or some of its workflows
+flags:
+    -V, --version: Print version
+    -h, --help: Print help
+    -w, --workflow=*: Only this workflow, such as build.yml (can be repeated)
+completion:
+    flag:
+        color:
+            - auto
+            - always
+            - never
+        config-file:
+            - $files

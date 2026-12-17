@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: status
+description: List the accounts you're logged in as, and refresh the session if needed
+flags:
+    -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+    -V, --version: Print version
+    -h, --help: Print help (see more with '--help')
+completion:
+    flag:
+        color:
+            - auto
+            - always
+            - never
+        config-file:
+            - $files
+documentation:
+    command: |-
+        List the accounts you're logged in as, and refresh the session if needed.
+
+        A `*` marks the account that commands act as: the one from -u or TANGLED_USER, else the one pinned in this clone with `tangled auth setup-git -u`, else the default from `tangled auth switch`. tangled refreshes that account's session, so this also checks that it still works.

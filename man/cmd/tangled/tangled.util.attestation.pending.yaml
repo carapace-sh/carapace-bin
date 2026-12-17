@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: pending
+description: List attestations that are waiting to be written
+flags:
+    -V, --version: Print version
+    -h, --help: Print help
+completion:
+    flag:
+        color:
+            - auto
+            - always
+            - never
+        config-file:
+            - $files

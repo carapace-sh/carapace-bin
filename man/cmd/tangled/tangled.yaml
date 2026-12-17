@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: tangled
+description: Work with Tangled repositories, issues and pull requests from the terminal
+flags:
+    -V, --version: Print version
+    -h, --help: Print help (see more with '--help')
+persistentflags:
+    --appview=: 'Appview to read from [config: api.appview, env: TANGLED_APPVIEW]'
+    --color=: 'When to colorize output [config: ui.color]'
+    --config-file=*: Read additional config from a TOML file, after the user config (can be repeated)
+    --config=*: Set a config option for this command, such as ui.color=never (can be repeated)
+    --knot-url=&: Send knot writes here instead of to the repository's knot
+    --no-pager: 'Disable the pager [config: ui.pager]'
+    --oauth-client-id=&: OAuth client ID to log in with, or `loopback` for a development client
+    --plc-url=&:
+        description: PLC directory used to verify the account an OAuth login returns
+        default: https://plc.directory
+    --spindle-url=&: Send pipeline and secret calls here instead of to the repository's spindle
+    --web-url=: 'Base URL for printed web links [config: web.url, env: TANGLED_WEB]'
+    -R, --repo=: 'Repository to work with: OWNER/NAME, a Tangled URL or a DID'
+    -q, --quiet: Silence status messages and hints
+    -u, --user=: 'Account to act as: the handle or DID of an account you''ve logged in with [default: the account pinned in this clone, then the one from `tangled auth switch`]'
+    -v, --verbose*: 'Print logs to stderr; repeat for more detail [env: TANGLED_LOG]'
+completion:
+    flag:
+        color:
+            - auto
+            - always
+            - never
+        config-file:
+            - $files
+documentation:
+    command: |-
+        Work with Tangled repositories, issues and pull requests from the terminal.
+
+        Inside a git or jj checkout, the repository is found from your remotes, so most commands don't need a repository argument. Elsewhere, pass --repo.
+
+        Examples:
+
+            # List the open issues of the repository in this checkout
+            tangled issue list
+
+            # The same, for any repository
+            tangled issue list -R tangled.org/core
+
+            # Log in before you write anything
+            tangled auth login alice.bsky.social
+    flag:
+        help: Print help (see a summary with '-h')

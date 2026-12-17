@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: delete
+aliases:
+    - rm
+description: Delete an artifact
+flags:
+    --tag=: Look the artifact up by its name on this tag
+    -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+    -V, --version: Print version
+    -h, --help: Print help (see more with '--help')
+completion:
+    flag:
+        color:
+            - auto
+            - always
+            - never
+        config-file:
+            - $files
+documentation:
+    command: |-
+        Delete an artifact by its ID, or by its name on a tag.
+
+        Without --tag, ARTIFACT is the artifact's ID, as shown by `tangled artifact list`, or its AT URI. With --tag, ARTIFACT is the file name on that tag.
