@@ -1,6 +1,13 @@
 package cmd
 
 import (
+	"os"
+	"os/exec"
+	"path/filepath"
+	"runtime"
+	"slices"
+	"strings"
+
 	"github.com/carapace-sh/carapace"
 	tangled "github.com/carapace-sh/carapace-bin/pkg/actions/tools/tangled"
 	"github.com/spf13/cobra"
@@ -65,4 +72,50 @@ func init() {
 	rootCmd.Flag("oauth-client-id").Hidden = true
 	rootCmd.Flag("plc-url").Hidden = true
 	rootCmd.Flag("spindle-url").Hidden = true
+
+	carapace.Gen(rootCmd).PreRun(func(cmd *cobra.Command, args []string) {
+		known := map[string]bool{}
+		for _, subcommand := range cmd.Root().Commands() {
+			known[subcommand.Name()] = true
+			for _, alias := range subcommand.Aliases {
+				known[alias] = true
+			}
+		}
+		for _, name := range plugins(known) {
+			pluginCmd := &cobra.Command{
+				Use:                name,
+				Short:              "plugin",
+				DisableFlagParsing: true,
+				Run:                func(cmd *cobra.Command, args []string) {},
+			}
+			cmd.Root().AddCommand(pluginCmd)
+		}
+	})
+}
+
+func plugins(known map[string]bool) []string {
+	names := []string{}
+	suffix := ""
+	if runtime.GOOS == "windows" {
+		suffix = ".exe"
+	}
+	for _, dir := range filepath.SplitList(os.Getenv("PATH")) {
+		entries, err := os.ReadDir(dir)
+		if err != nil {
+			continue
+		}
+		for _, entry := range entries {
+			if !strings.HasPrefix(entry.Name(), "tangled-") {
+				continue
+			}
+			plugin := strings.TrimSuffix(strings.TrimPrefix(entry.Name(), "tangled-"), suffix)
+			if plugin == "" || known[plugin] || slices.Contains(names, plugin) {
+				continue
+			}
+			if _, err := exec.LookPath(filepath.Join(dir, entry.Name())); err == nil {
+				names = append(names, plugin)
+			}
+		}
+	}
+	return names
 }
