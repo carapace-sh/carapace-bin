@@ -23,9 +23,8 @@ func (c Completers) Lookup(variant, group string) (*Completer, bool) {
 
 func (c Completers) Len() int { return len(c) }
 func (c Completers) Less(i, j int) bool { // TODO this needs testing (and likely some fixes)
-	// TODO needs tests and is likely wrong
-	if b := strings.Compare(c[i].Name, c[j].Name) != 0; b {
-		return b
+	if cmp := strings.Compare(c[i].Name, c[j].Name); cmp != 0 {
+		return cmp < 0
 	}
 
 	// choices have highest priority
