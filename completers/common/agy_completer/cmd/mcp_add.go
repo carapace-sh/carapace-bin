@@ -16,9 +16,9 @@ var mcpAddCmd = &cobra.Command{
 func init() {
 	carapace.Gen(mcpAddCmd).Standalone()
 
-	mcpAddCmd.Flags().StringArray("env", []string{}, "Environment variable (KEY=VALUE)")
-	mcpAddCmd.Flags().StringArray("header", []string{}, "HTTP header (KEY=VALUE)")
-	mcpAddCmd.Flags().String("type", "", "Server type (stdio, http)")
+	mcpAddCmd.Flags().StringArrayP("env", "e", []string{}, "Environment variable KEY=value (repeatable)")
+	mcpAddCmd.Flags().StringArrayP("header", "H", []string{}, "HTTP header Key: Value (repeatable)")
+	mcpAddCmd.Flags().StringP("type", "t", "stdio", "Server type: 'stdio' or 'http'")
 
 	mcpCmd.AddCommand(mcpAddCmd)
 
