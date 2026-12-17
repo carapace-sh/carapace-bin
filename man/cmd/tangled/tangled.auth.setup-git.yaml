@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: setup-git
+description: Configure git to push to this repository over HTTPS
+flags:
+    -V, --version: Print version
+    -h, --help: Print help (see more with '--help')
+completion:
+    flag:
+        color:
+            - auto
+            - always
+            - never
+        config-file:
+            - $files
+documentation:
+    command: |-
+        Configure git to push to this repository over HTTPS.
+
+        Knots only accept pushes over HTTPS with a short-lived token from your PDS. This command sets a git credential helper for the repository's knot, in this repository's git config only. On each push, the helper requests a fresh token from your PDS with the session from `tangled auth login`.
+
+        Run it once in each clone, and again if the repository moves to another knot. Pushes over SSH don't need it.
+
+        With -u, this also pins that account in the clone's git config (tangled.user), so pushes and commands in the clone act as it whatever the default account is.
+
+        Log in with `tangled auth login` first. In CI, log in with a password: `TANGLED_PASSWORD=<password> tangled auth login <handle>`.
+
+        Examples:
+
+            tangled auth setup-git
+            git push origin main
+
+            # Push from this clone as a work account
+            tangled auth setup-git -u work.example.com

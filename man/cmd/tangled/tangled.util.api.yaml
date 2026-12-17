@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: api
+description: Call an XRPC method on the appview and print the JSON response
+flags:
+    -V, --version: Print version
+    -X, --method=:
+        description: HTTP method
+        default: get
+    -f, --field=*: Query parameter for GET, or JSON field for POST (can be repeated)
+    -h, --help: Print help
+completion:
+    flag:
+        color:
+            - auto
+            - always
+            - never
+        config-file:
+            - $files
+        method:
+            - get
+            - post

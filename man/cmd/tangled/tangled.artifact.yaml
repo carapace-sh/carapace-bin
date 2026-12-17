@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: artifact
+aliases:
+    - artifacts
+description: Work with artifacts
+flags:
+    -V, --version: Print version
+    -h, --help: Print help (see more with '--help')
+completion:
+    flag:
+        color:
+            - auto
+            - always
+            - never
+        config-file:
+            - $files
+documentation:
+    command: |-
+        Work with artifacts.
+
+        An artifact is a file attached to a tag, such as a release build. The repository's knot stores both the file and its record. To upload or delete, log in as an account that can triage the repository. You can list artifacts without logging in.
+
+        Examples:
+
+            tangled artifact upload --tag v1.2.0 dist/core-1.2.tar.gz dist/core-1.2.zip
+
+            tangled artifact list --tag v1.2.0
+
+            # Delete by name on the tag, or by the ID from `tangled artifact list`
+            tangled artifact delete --tag v1.2.0 core-1.2.zip
+            tangled artifact delete 3mzcmrxt3wqeh

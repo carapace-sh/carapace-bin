@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: trigger
+description: Start the manual workflows on a commit
+flags:
+    --ref=: Ref the commit came from, such as main or refs/tags/v1
+    -V, --version: Print version
+    -h, --help: Print help (see more with '--help')
+    -i, --input=*: Input for the workflows, given to them as TANGLED_INPUT_<KEY> (can be repeated)
+    -r, --revision=:
+        description: 'Commit to run on: a hash, branch, tag or HEAD'
+        default: HEAD
+    -w, --workflow=*: Only this workflow, such as deploy.yml (can be repeated)
+completion:
+    flag:
+        color:
+            - auto
+            - always
+            - never
+        config-file:
+            - $files
+documentation:
+    command: |-
+        Start the manual workflows on a commit.
+
+        Only workflows with the manual trigger can be started. The ID of each pipeline that the spindle starts is printed.
+
+        Without --ref, the ref is the branch or tag that --revision names, or else the branch or tag of the repository whose tip is the commit, preferring the default branch.

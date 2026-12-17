@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: edit
+description: Edit the body or pin of a comment
+flags:
+    --unpin: Remove the comment's pin
+    -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+    -V, --version: Print version
+    -a, --attach=*: Attach an image or MP4 video (can be repeated); put ![alt](FILE) in the body to place it, otherwise it goes at the end
+    -b, --body=: New body in Markdown, or - to read it from stdin
+    -h, --help: Print help (see more with '--help')
+    -r, --revision=: Pin the comment to a commit of the pull request, or move its pin
+completion:
+    flag:
+        attach:
+            - $files
+        color:
+            - auto
+            - always
+            - never
+        config-file:
+            - $files
+documentation:
+    command: |-
+        Edit the body or pin of a comment.
+
+        Replies are set when a comment is created and cannot be changed. To continue a thread on a pull request, pin the comment to the same commit.
+
+        Examples:
+
+            tangled comment edit 3mzcomment222 -b "the fix is in 4a0de78"
+
+            # Move the pin to the commit you have checked out
+            tangled comment edit 3mzpinned2222 --revision HEAD

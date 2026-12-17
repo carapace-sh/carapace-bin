@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: __generate
+description: Generate man pages, completions and docs
+hidden: true

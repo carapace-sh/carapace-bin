@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: resubmit
+description: Submit a new version of a pull request's commits
+flags:
+    --after=: Only submit if the latest version is this one, counting from 0
+    --base=: 'Commit that the change starts from: a full hash or a revision in this checkout [default: where the head meets the target branch]'
+    --head=: 'Last commit of the change: a full hash or a revision in this checkout [default: the tip of the pull request''s branch]'
+    --source-branch=: 'Branch that contains the head commit [default: the branch of the latest version]'
+    -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+    -V, --version: Print version
+    -h, --help: Print help (see more with '--help')
+completion:
+    flag:
+        color:
+            - auto
+            - always
+            - never
+        config-file:
+            - $files
+documentation:
+    command: |-
+        Submit a new version of a pull request's commits.
+
+        Push the commits first; this command doesn't push them. Without options, it does what the resubmit button on the website does: the new version ends at the tip of the pull request's branch, and starts from where that branch meets the target branch. --head and --base take a full commit hash, or a revision in this checkout.
+
+        Examples:
+
+            # Submit the pushed tip of the pull request's branch
+            git push origin fix-crash
+            tangled pull resubmit 17
+
+            # Submit a commit of this checkout
+            tangled pull resubmit 17 --head HEAD

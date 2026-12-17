@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: config
+description: Work with config options
+flags:
+    -V, --version: Print version
+    -h, --help: Print help (see more with '--help')
+completion:
+    flag:
+        color:
+            - auto
+            - always
+            - never
+        config-file:
+            - $files
+documentation:
+    command: |-
+        Work with config options.
+
+        Settings are read in this order, and later ones take precedence: built-in defaults, NO_COLOR and PAGER, the user config file, TANGLED_* environment variables, then --config-file, --config and flags such as --color.
+
+        Examples:
+
+            # Show every option you've set, and where you set it
+            tangled config list --show-origin
+
+            # Show the template that `tangled issue list` uses
+            tangled config get templates.default.ticket_list

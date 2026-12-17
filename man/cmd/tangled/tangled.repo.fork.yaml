@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: fork
+description: Fork the repository to your account
+flags:
+    --knot=: 'Knot to host the fork [config: repo.default-knot]'
+    -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+    -V, --version: Print version
+    -h, --help: Print help (see more with '--help')
+completion:
+    flag:
+        color:
+            - auto
+            - always
+            - never
+        config-file:
+            - $files
+documentation:
+    command: |-
+        Fork the repository to your account.
+
+        The knot clones the repository into a new one, then the fork is declared on your PDS. If the declaration fails, the fork is deleted from the knot again. By default the fork has the same name as the repository.
+
+        Examples:
+
+            # Fork the repository of this checkout to the knot from repo.default-knot
+            tangled repo fork
+
+            # Fork another repository under a different name
+            tangled repo fork -R tangled.org/core --knot knot.example.com my-core

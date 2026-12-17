@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: login
+description: Log in through your PDS in the browser
+flags:
+    --auth-factor=: Two-factor code that your PDS emailed you, with --password
+    --no-browser: Print the login link instead of opening a browser
+    --no-switch: Keep the current default account instead of switching to this one
+    -V, --version: Print version
+    -h, --help: Print help (see more with '--help')
+    -p, --password=: Log in with the account's password instead of OAuth
+completion:
+    flag:
+        color:
+            - auto
+            - always
+            - never
+        config-file:
+            - $files
+documentation:
+    command: |-
+        Log in through your PDS in the browser.
+
+        This starts an OAuth login on your PDS, and listens on 127.0.0.1 for the response. The session requests the same scopes as the Tangled website, and is stored in a file in the state directory that only you can read.
+
+        You can log in as several accounts. Each login becomes the default account, unless you pass --no-switch; act as another account with -u, or change the default with `tangled auth switch`.
+
+        With --password, or with TANGLED_PASSWORD set, the login uses the account's password instead. Password sessions aren't scoped, so prefer OAuth.
+
+        Examples:
+
+            tangled auth login alice.bsky.social
+
+            # On a machine without a browser, open the link elsewhere
+            tangled auth login alice.bsky.social --no-browser
+
+            # In CI
+            TANGLED_PASSWORD=$PASSWORD tangled auth login alice.bsky.social

@@ -1,0 +1,3 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: listen
+description: Print the repository's live record events as JSON, one per line

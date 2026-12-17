@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=https://carapace.sh/schemas/command.json
+name: reply
+description: Reply to a comment on an issue
+flags:
+    -T, --template=: 'Output template: default, json, markdown, a named template from [templates], or a template expression; see `tangled config templates` [config: ui.template]'
+    -V, --version: Print version
+    -a, --attach=*: Attach an image or MP4 video (can be repeated); put ![alt](FILE) in the body to place it, otherwise it goes at the end
+    -b, --body=: Body in Markdown, or - to read it from stdin
+    -h, --help: Print help (see more with '--help')
+completion:
+    flag:
+        attach:
+            - $files
+        color:
+            - auto
+            - always
+            - never
+        config-file:
+            - $files
+documentation:
+    command: |-
+        Reply to a comment on an issue.
+
+        Replies are only one level deep, so you can't reply to a reply. Comments on pull requests don't take replies: to continue a thread there, pin your comment to the same commit with `tangled comment create --revision`.
+
+        Examples:
+
+            tangled comment reply 3mzcomment222 -b "good catch, fixed"
+
+            # A comment's web link works too
+            tangled comment reply 'https://tangled.org/alice/core/issues/42#comment-3mzcomment222' -b thanks
