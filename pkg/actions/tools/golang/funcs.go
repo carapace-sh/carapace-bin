@@ -40,17 +40,20 @@ func readFuncs(path string) []string {
 func ActionFuncs(files ...string) carapace.Action {
 	return carapace.ActionCallback(func(c carapace.Context) carapace.Action {
 		root := c.Dir
+		if root == "" {
+			root = "."
+		}
 		if path, err := util.FindReverse(root, "go.mod"); err == nil {
-			root = path
+			root = filepath.Dir(path)
 		} else if path, err = util.FindReverse(root, ".git"); err == nil {
-			root = path
+			root = filepath.Dir(path)
 		}
 
 		names := make(map[string]bool)
 
 		// TODO optimize performance - goroutines?
 		if len(files) == 0 {
-			filepath.Walk(filepath.Dir(root), func(path string, info fs.FileInfo, err error) error {
+			filepath.Walk(root, func(path string, info fs.FileInfo, err error) error {
 				if err != nil {
 					return err
 				}
