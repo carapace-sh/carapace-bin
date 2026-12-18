@@ -1,0 +1,357 @@
+'!=s~': |
+  `!=s` reports whether two strings are not equal.
+
+'!=~': |
+  `!=` reports whether two numbers are not equal.
+
+'%~': |
+  `%` computes the remainder of division.
+
+'*~': |
+  `*` multiplies numbers.
+
+'+~': |
+  `+` adds numbers or concatenates values (lists/strings) depending on arguments.
+
+'-~': |
+  `-` subtracts numbers.
+
+'/~': |
+  `/` divides numbers.
+
+'<=s~': |
+  `<=s` reports whether strings are in non-descending lexicographic order.
+
+'<=~': |
+  `<=` reports whether numbers are in non-descending order.
+
+'<s~': |
+  `<s` reports whether strings are in ascending lexicographic order.
+
+'<~': |
+  `<` reports whether numbers are in ascending order.
+
+'==s~': |
+  `==s` reports whether two strings are equal.
+
+'==~': |
+  `==` reports whether two numbers are equal.
+
+'>=s~': |
+  `>=s` reports whether strings are in non-ascending lexicographic order.
+
+'>=~': |
+  `>=` reports whether numbers are in non-ascending order.
+
+'>s~': |
+  `>s` reports whether strings are in descending lexicographic order.
+
+'>~': |
+  `>` reports whether numbers are in descending order.
+
+after-chdir: |
+  `after-chdir` is a list of hooks run after changing directory.
+
+all~: |
+  `all` passes through all input values.
+
+args: |
+  `args` contains command-line arguments passed to the elvish script.
+
+assoc~: |
+  `assoc` returns a container with a key/index replaced by a new value.
+
+base~: |
+  `base` converts a number to the given base representation.
+
+before-chdir: |
+  `before-chdir` is a list of hooks run before changing directory.
+
+before-exit: |
+  `before-exit` is a list of hooks run before elvish exits.
+
+benchmark~: |
+  `benchmark` runs a callable repeatedly and reports timing.
+
+bool~: |
+  `bool` converts a value to boolean.
+
+break~: |
+  `break` breaks out of the innermost loop.
+
+buildinfo: |
+  `buildinfo` contains build information for the running elvish binary.
+
+call~: |
+  `call` calls a command or function with the given arguments.
+
+cd~: |
+  `cd` changes the current working directory.
+
+compact~: |
+  `compact` removes `$nil` or empty values from a stream/list context.
+
+compare~: |
+  `compare` compares two values and returns -1, 0, or 1.
+
+conj~: |
+  `conj` appends values to a list or inserts into a map.
+
+constantly~: |
+  `constantly` returns a function that always yields the given value.
+
+continue~: |
+  `continue` skips to the next iteration of the innermost loop.
+
+count~: |
+  `count` counts the number of input values.
+
+defer~: |
+  `defer` schedules a command to run when the enclosing closure exits.
+
+deprecate~: |
+  `deprecate` prints a deprecation warning.
+
+dissoc~: |
+  `dissoc` removes a key from a map.
+
+drop~: |
+  `drop` drops the first n values from input.
+
+each~: |
+  `each` runs a command for each input value.
+
+echo~: |
+  `echo` writes arguments to standard output.
+
+eq~: |
+  `eq` reports whether values are equal.
+
+eval~: |
+  `eval` evaluates elvish code given as a string.
+
+exact-num~: |
+  `exact-num` converts a number to an exact representation.
+
+exec~: |
+  `exec` replaces the elvish process with an external command.
+
+exit~: |
+  `exit` exits elvish with the given status code.
+
+external~: |
+  `external` resolves and calls an external command by name.
+
+fail~: |
+  `fail` raises an exception with the given message.
+
+fg~: |
+  `fg` brings a background job to the foreground.
+
+from-json~: |
+  `from-json` parses JSON from input into elvish values.
+
+from-lines~: |
+  `from-lines` splits byte input into lines.
+
+from-terminated~: |
+  `from-terminated` splits byte input by a terminator.
+
+get-env~: |
+  `get-env` reads an environment variable value.
+
+has-env~: |
+  `has-env` reports whether an environment variable is set.
+
+has-external~: |
+  `has-external` reports whether an external command exists.
+
+has-key~: |
+  `has-key` reports whether a map or list has the given key or index.
+
+has-value~: |
+  `has-value` reports whether a container contains the given value.
+
+inexact-num~: |
+  `inexact-num` converts a number to an inexact (floating point) representation.
+
+is~: |
+  `is` reports whether values are identical.
+
+keep-if~: |
+  `keep-if` keeps input values for which a predicate returns true.
+
+keys~: |
+  `keys` outputs the keys of a map.
+
+kind-of~: |
+  `kind-of` reports the kind/type name of a value.
+
+make-map~: |
+  `make-map` constructs a map from key-value input pairs.
+
+multi-error~: |
+  `multi-error` combines multiple exceptions into one.
+
+nil: |
+  `nil` is the canonical nil value.
+
+nop~: |
+  `nop` accepts arguments and produces no output (no-op command).
+
+not-eq~: |
+  `not-eq` reports whether values are not identical.
+
+notify-bg-job-success: |
+  `notify-bg-job-success` controls whether successful background job completion is reported.
+
+not~: |
+  `not` reports whether a boolean value is false.
+
+ns~: |
+  `ns` constructs a namespace from a map.
+
+num-bg-jobs: |
+  `num-bg-jobs` is the number of background jobs.
+
+num~: |
+  `num` converts a value to a number.
+
+ok: |
+  `ok` is the canonical success/ok value used in some elvish APIs.
+
+one~: |
+  `one` passes through a single input value or fails if there is not exactly one.
+
+only-bytes~: |
+  `only-bytes` passes through byte input and errors on value input.
+
+only-values~: |
+  `only-values` passes through value input and errors on byte input.
+
+order~: |
+  `order` sorts values (and can reverse or use a key function).
+
+paths: |
+  `paths` is a list of directories searched for external commands.
+
+peach~: |
+  `peach` runs a command for each input value in parallel.
+
+pid: |
+  `pid` is the process ID of the running elvish process.
+
+pprint~: |
+  `pprint` pretty-prints a value.
+
+printf~: |
+  `printf` formats and prints arguments.
+
+print~: |
+  `print` writes arguments to standard output separated by spaces.
+
+put~: |
+  `put` outputs its arguments as elvish values.
+
+pwd: |
+  `pwd` is the current working directory.
+
+randint~: |
+  `randint` generates a random integer in a range.
+
+rand~: |
+  `rand` generates a random number.
+
+range~: |
+  `range` outputs a sequence of numbers or a subrange.
+
+read-bytes~: |
+  `read-bytes` reads a fixed number of bytes from input.
+
+read-line~: |
+  `read-line` reads a line from byte input.
+
+read-upto~: |
+  `read-upto` reads bytes up to a delimiter.
+
+render-styledown~: |
+  `render-styledown` renders Styledown markup into styled text.
+
+repeat~: |
+  `repeat` repeats a value a given number of times.
+
+repr~: |
+  `repr` prints an elvish representation of values.
+
+resolve~: |
+  `resolve` resolves a command name to its definition.
+
+return~: |
+  `return` returns from the current function.
+
+run-parallel~: |
+  `run-parallel` runs several closures in parallel.
+
+search-external~: |
+  `search-external` looks up an external command on PATH.
+
+set-env~: |
+  `set-env` sets an environment variable.
+
+show~: |
+  `show` shows information about a value (for debugging).
+
+sleep~: |
+  `sleep` pauses execution for a duration.
+
+slurp~: |
+  `slurp` reads all byte input into a single string value.
+
+src~: |
+  `src` outputs source information for the current or a given function.
+
+styled-segment~: |
+  `styled-segment` creates a styled text segment.
+
+styled~: |
+  `styled` creates styled text for terminal output.
+
+take~: |
+  `take` takes the first n values from input.
+
+tilde-abbr~: |
+  `tilde-abbr` abbreviates a path by replacing the home directory with `~`.
+
+time~: |
+  `time` measures how long a command takes to run.
+
+to-json~: |
+  `to-json` converts elvish values to JSON.
+
+to-lines~: |
+  `to-lines` writes each input value as a line.
+
+to-string~: |
+  `to-string` converts a value to a string.
+
+to-terminated~: |
+  `to-terminated` writes input values terminated by a delimiter.
+
+'true': |
+  `true` is the boolean true value.
+
+unset-env~: |
+  `unset-env` removes an environment variable.
+
+use-mod~: |
+  `use-mod` loads a module for use.
+
+value-out-indicator: |
+  `value-out-indicator` is the string shown before value output in interactive mode.
+
+version: |
+  `version` is the elvish version string.
+
+wcswidth~: |
+  `wcswidth` returns the display width of a string.
+
