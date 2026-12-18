@@ -17,13 +17,17 @@ def _carapace_completer(context):
         """quick fix for partially quoted prefix completion ('prefix',<TAB>)"""
         return s.translate(str.maketrans('', '', '\'"'))
 
-    carapace_env = {'CARAPACE_SHELL': 'xonsh'}
-    carapace_env.update({
-        'CARAPACE_SHELL_ALIASES': '\n'.join(__xonsh__.aliases.keys()),
-        'CARAPACE_SHELL_BUILTINS': '\n'.join(vars(__xonsh__.builtins).keys()),
-        'CARAPACE_SHELL_FUNCTIONS': '\n'.join(k for k, v in __xonsh__.ctx.items() if callable(v)),
-        'CARAPACE_SHELL_VARIABLES': '\n'.join(__xonsh__.env.keys()),
-    })
+    carapace_env = {'CARAPACE_SHELL': 'xonsh', 'CARAPACE_STATE_DIR': carapace_state}
+    import os
+    carapace_state = os.path.join('/run/user/1000', 'carapace', 'state', '1000', str(os.getpid()))
+    try:
+        os.makedirs(carapace_state, mode=0o700, exist_ok=True)
+        with open(os.path.join(carapace_state, 'aliases'), 'w') as f: f.write('\n'.join(__xonsh__.aliases.keys()))
+        with open(os.path.join(carapace_state, 'builtins'), 'w') as f: f.write('\n'.join(sorted(set(vars(__xonsh__.builtins).keys()) | set(dir(__import__('builtins'))))))
+        with open(os.path.join(carapace_state, 'functions'), 'w') as f: f.write('\n'.join(k for k, v in __xonsh__.ctx.items() if callable(v)))
+        with open(os.path.join(carapace_state, 'variables'), 'w') as f: f.write('\n'.join(__xonsh__.env.keys()))
+    except Exception:
+        pass
     output, _ = sub_proc_get_output(
         'carapace', context.command, 'xonsh', *[a.value for a in context.args], fix_prefix(context.prefix),
         **carapace_env,

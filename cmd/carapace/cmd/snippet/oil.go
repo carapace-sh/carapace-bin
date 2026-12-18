@@ -6,28 +6,27 @@ import (
 
 	"github.com/carapace-sh/carapace-bin/pkg/env"
 	shlex "github.com/carapace-sh/carapace-shlex/v2"
+	"github.com/carapace-sh/carapace/pkg/state"
 )
 
 func Oil(completers []string) string {
-	builtins := ""
+	builtins, stateEnv := "", ""
 	if slices.Contains(env.Builtins(), "oil") {
-		builtins = `  declare -x CARAPACE_SHELL_ALIASES="$(alias | sed 's/alias //' | sed 's/=.*//')"
-  declare -x CARAPACE_SHELL_BUILTINS="$(compgen -b)"
-  declare -x CARAPACE_SHELL_FUNCTIONS="$(compgen -A function)"
-  declare -x CARAPACE_SHELL_JOBS="$(jobs 2>/dev/null | while read -r line; do [[ $line =~ \[([0-9]+)\] ]] && echo "%%${BASH_REMATCH[1]}"; done)"
-  declare -x CARAPACE_SHELL_VARIABLES="$(compgen -v)"
-`
+		if fragment := stateSnippet("oil", "  ", state.Aliases, state.Builtins, state.Functions, state.Jobs, state.Variables); fragment != "" {
+			builtins = fragment + "\n"
+			stateEnv = ` CARAPACE_STATE_DIR="${_carapace_state}"`
+		}
 	}
 
-	return fmt.Sprintf(`%v%v
+	return fmt.Sprintf(`%[1]v%[2]v
 
 _carapace_completer() {
   declare -x CARAPACE_SHELL=oil
-%v
+%[3]v
   local command="${COMP_WORDS[0]}"
   local compline="${COMP_LINE:0:${COMP_POINT}}"
   local IFS=$'\n'
-  mapfile -t COMPREPLY < <(echo "$compline" | sed -e "s/ \$/ ''/" -e 's/"/\"/g' | xargs carapace "${command}" oil)
+  mapfile -t COMPREPLY < <(echo "$compline" | sed -e "s/ \$/ ''/" -e 's/"/\"/g' |%[4]v xargs carapace "${command}" oil)
   [[ "${COMPREPLY[@]}" == "" ]] && COMPREPLY=() # fix for mapfile creating a non-empty array from empty command output
   [[ ${COMPREPLY[0]} == *[/=@:.,$'\001'] ]] && compopt -o nospace
   # TODO use mapfile
@@ -35,6 +34,6 @@ _carapace_completer() {
   [[ ${#COMPREPLY[@]} -eq 1 ]] && COMPREPLY=(${COMPREPLY[@]%%$'\001'})
 }
 
-complete -F _carapace_completer %v
-`, pathSnippet("oil"), envSnippet("oil"), builtins, shlex.Join(completers, shlex.Oil))
+complete -F _carapace_completer %[5]v
+`, pathSnippet("oil"), envSnippet("oil"), builtins, stateEnv, shlex.Join(completers, shlex.Oil))
 }

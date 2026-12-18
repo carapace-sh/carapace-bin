@@ -30,3 +30,5 @@ require (
 )
 
 replace github.com/spf13/pflag => github.com/carapace-sh/carapace-pflag v1.3.0
+
+replace github.com/carapace-sh/carapace => github.com/carapace-sh/carapace v1.18.3-0.20261218181544-1a6ff1860410

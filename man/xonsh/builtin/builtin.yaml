@@ -1,0 +1,348 @@
+ArithmeticError: |
+  `ArithmeticError`: Base class for numeric calculation errors. (Python built-in exception.)
+AssertionError: |
+  `AssertionError`: Raised when an assert statement fails. (Python built-in exception.)
+AttributeError: |
+  `AttributeError`: Raised when an attribute reference or assignment fails. (Python built-in exception.)
+BaseException: |
+  `BaseException`: Base class of all built-in exceptions. (Python built-in exception.)
+BaseExceptionGroup: |
+  `BaseExceptionGroup`: Exception grouping several related exceptions; base class of ExceptionGroup. (Python built-in exception.)
+BlockingIOError: |
+  `BlockingIOError`: Raised when a non-blocking operation would block. (Python built-in exception.)
+BrokenPipeError: |
+  `BrokenPipeError`: Raised when writing to a pipe with no reader. (Python built-in exception.)
+BufferError: |
+  `BufferError`: Raised when a buffer related operation cannot be performed. (Python built-in exception.)
+BytesWarning: |
+  `BytesWarning`: Warning about possible errors with bytes and str comparison or mixing. (Python built-in exception.)
+ChildProcessError: |
+  `ChildProcessError`: Raised when an operation on a child process fails. (Python built-in exception.)
+ConnectionAbortedError: |
+  `ConnectionAbortedError`: Raised when a connection is aborted by the peer. (Python built-in exception.)
+ConnectionError: |
+  `ConnectionError`: Base class for connection related errors. (Python built-in exception.)
+ConnectionRefusedError: |
+  `ConnectionRefusedError`: Raised when a connection is refused by the peer. (Python built-in exception.)
+ConnectionResetError: |
+  `ConnectionResetError`: Raised when a connection is reset by the peer. (Python built-in exception.)
+DeprecationWarning: |
+  `DeprecationWarning`: Warning about deprecated features. (Python built-in exception.)
+EOFError: |
+  `EOFError`: Raised when input hits end of file without reading data. (Python built-in exception.)
+Ellipsis: |
+  `Ellipsis`: The Ellipsis singleton, written as three dots in source code. (Python built-in constant.)
+EncodingWarning: |
+  `EncodingWarning`: Warning about encoding related issues such as a missing encoding argument. (Python built-in exception.)
+EnvironmentError: |
+  `EnvironmentError`: Alias of OSError. (Python built-in exception.). (Python built-in exception.)
+Exception: |
+  `Exception`: Base class of all non-exiting built-in exceptions. (Python built-in exception.)
+ExceptionGroup: |
+  `ExceptionGroup`: Exception grouping several related exceptions. (Python built-in exception.)
+"False": |
+  `False`: The boolean false value. (Python built-in constant.)
+FileExistsError: |
+  `FileExistsError`: Raised when creating a file or directory that already exists. (Python built-in exception.)
+FileNotFoundError: |
+  `FileNotFoundError`: Raised when a file or directory is requested but does not exist. (Python built-in exception.)
+FloatingPointError: |
+  `FloatingPointError`: Raised when a floating point operation fails. (Python built-in exception.)
+FutureWarning: |
+  `FutureWarning`: Warning about constructs that will change semantics in a future version. (Python built-in exception.)
+GeneratorExit: |
+  `GeneratorExit`: Raised in a generator when it is closed. (Python built-in exception.)
+IOError: |
+  `IOError`: Alias of OSError. (Python built-in exception.). (Python built-in exception.)
+ImportError: |
+  `ImportError`: Raised when an import statement fails to find or load a module. (Python built-in exception.)
+ImportWarning: |
+  `ImportWarning`: Warning about likely mistakes in module imports. (Python built-in exception.)
+IndentationError: |
+  `IndentationError`: Raised when indentation is inconsistent with the expected level. (Python built-in exception.)
+IndexError: |
+  `IndexError`: Raised when a sequence subscript is out of range. (Python built-in exception.)
+InterruptedError: |
+  `InterruptedError`: Raised when a system call is interrupted by a signal. (Python built-in exception.)
+IsADirectoryError: |
+  `IsADirectoryError`: Raised when a file operation is applied to a directory. (Python built-in exception.)
+KeyError: |
+  `KeyError`: Raised when a mapping key is not found. (Python built-in exception.)
+KeyboardInterrupt: |
+  `KeyboardInterrupt`: Raised when the user presses the interrupt key such as Ctrl+C. (Python built-in exception.)
+LookupError: |
+  `LookupError`: Base class for errors raised when a key or index is invalid. (Python built-in exception.)
+MemoryError: |
+  `MemoryError`: Raised when an operation runs out of memory. (Python built-in exception.)
+ModuleNotFoundError: |
+  `ModuleNotFoundError`: Raised when a module could not be located during import. (Python built-in exception.)
+NameError: |
+  `NameError`: Raised when a local or global name is not found. (Python built-in exception.)
+"None": |
+  `None`: Singleton representing the absence of a value. (Python built-in constant.)
+NotADirectoryError: |
+  `NotADirectoryError`: Raised when a directory operation is applied to a non-directory. (Python built-in exception.)
+NotImplemented: |
+  `NotImplemented`: Singleton returned by binary special methods for unimplemented operations. (Python built-in constant.)
+NotImplementedError: |
+  `NotImplementedError`: Raised by abstract methods that subclasses must override. (Python built-in exception.)
+OSError: |
+  `OSError`: Raised when a system function returns a system related error. (Python built-in exception.)
+OverflowError: |
+  `OverflowError`: Raised when a result of an arithmetic operation is too large to be represented. (Python built-in exception.)
+PendingDeprecationWarning: |
+  `PendingDeprecationWarning`: Warning about features that will be deprecated in the future. (Python built-in exception.)
+PermissionError: |
+  `PermissionError`: Raised when an operation lacks sufficient access rights. (Python built-in exception.)
+ProcessLookupError: |
+  `ProcessLookupError`: Raised when a process is addressed that does not exist. (Python built-in exception.)
+PythonFinalizationError: |
+  `PythonFinalizationError`: Raised when an operation is attempted during interpreter shutdown. (Python built-in exception.)
+RecursionError: |
+  `RecursionError`: Raised when the maximum recursion depth is exceeded. (Python built-in exception.)
+ReferenceError: |
+  `ReferenceError`: Raised when a weak reference is accessed after its referent was garbage collected. (Python built-in exception.)
+ResourceWarning: |
+  `ResourceWarning`: Warning about resource usage issues such as unclosed files. (Python built-in exception.)
+RuntimeError: |
+  `RuntimeError`: Raised when an error is detected that does not fall into another category. (Python built-in exception.)
+RuntimeWarning: |
+  `RuntimeWarning`: Warning about dubious runtime behavior. (Python built-in exception.)
+StopAsyncIteration: |
+  `StopAsyncIteration`: Raised when an asynchronous iterator has no further items. (Python built-in exception.)
+StopIteration: |
+  `StopIteration`: Raised when an iterator has no further items. (Python built-in exception.)
+SyntaxError: |
+  `SyntaxError`: Raised when the parser encounters a syntax error. (Python built-in exception.)
+SyntaxWarning: |
+  `SyntaxWarning`: Warning about dubious syntax. (Python built-in exception.)
+SystemError: |
+  `SystemError`: Raised when the interpreter detects an internal error. (Python built-in exception.)
+SystemExit: |
+  `SystemExit`: Raised by the sys.exit function to request interpreter shutdown. (Python built-in exception.)
+TabError: |
+  `TabError`: Raised when indentation contains inconsistent tabs and spaces. (Python built-in exception.)
+TimeoutError: |
+  `TimeoutError`: Raised when an operation times out. (Python built-in exception.)
+"True": |
+  `True`: The boolean true value. (Python built-in constant.)
+TypeError: |
+  `TypeError`: Raised when an operation is applied to an object of inappropriate type. (Python built-in exception.)
+UnboundLocalError: |
+  `UnboundLocalError`: Raised when a local variable is referenced before assignment. (Python built-in exception.)
+UnicodeDecodeError: |
+  `UnicodeDecodeError`: Raised when decoding bytes fails. (Python built-in exception.)
+UnicodeEncodeError: |
+  `UnicodeEncodeError`: Raised when encoding a string fails. (Python built-in exception.)
+UnicodeError: |
+  `UnicodeError`: Base class for Unicode encoding and decoding errors. (Python built-in exception.)
+UnicodeTranslateError: |
+  `UnicodeTranslateError`: Raised when translating a string fails. (Python built-in exception.)
+UnicodeWarning: |
+  `UnicodeWarning`: Warning about Unicode related issues. (Python built-in exception.)
+UserWarning: |
+  `UserWarning`: Warning generated by user code through the warnings module. (Python built-in exception.)
+ValueError: |
+  `ValueError`: Raised when an operation receives an argument of the right type but an invalid value. (Python built-in exception.)
+Warning: |
+  `Warning`: Base class of all warning categories. (Python built-in exception.)
+XonshCalledProcessError: |
+  `XonshCalledProcessError`: Raised when a subprocess returns a nonzero exit
+  status and `$RAISE_SUBPROC_ERROR` is enabled. (xonsh built-in exception.)
+XonshError: |
+  `XonshError`: Base class for errors raised by the xonsh shell. (xonsh built-in
+  exception.)
+ZeroDivisionError: |
+  `ZeroDivisionError`: Raised when division or modulo by zero occurs. (Python built-in exception.)
+_IncompleteInputError: |
+  `_IncompleteInputError`: Raised when interactive input ends inside an incomplete statement. (Python built-in exception.)
+__build_class__: |
+  `__build_class__`: Helper used by the compiler to create class objects. (Python built-in.)
+__debug__: |
+  `__debug__`: Boolean flag indicating whether the interpreter runs in debug mode. (Python built-in constant.)
+__doc__: |
+  `__doc__`: Documentation string of the current module. (Python built-in variable.)
+__import__: |
+  `__import__`: Import function invoked by the import statement. (Python built-in.)
+__loader__: |
+  `__loader__`: Loader object that loaded the current module. (Python built-in variable.)
+__name__: |
+  `__name__`: Name of the current module. (Python built-in variable.)
+__package__: |
+  `__package__`: Package name of the current module. (Python built-in variable.)
+__spec__: |
+  `__spec__`: Module specification of the current module. (Python built-in variable.)
+__xonsh__: |
+  `__xonsh__`: Namespace exposing the current xonsh context, including the shell
+  instance, environment and event registry.
+abs: |
+  `abs`: Returns the absolute value of a number. (Python built-in.)
+aiter: |
+  `aiter`: Returns an asynchronous iterator for an asynchronous iterable. (Python built-in.)
+aliases: |
+  `aliases`: Mutable mapping of xonsh aliases, mapping names to argument lists,
+  functions or alias objects.
+all: |
+  `all`: Returns True if every element of an iterable is truthy. (Python built-in.)
+anext: |
+  `anext`: Returns the next item of an asynchronous iterator. (Python built-in.)
+any: |
+  `any`: Returns True if any element of an iterable is truthy. (Python built-in.)
+ascii: |
+  `ascii`: Returns a printable representation of an object with non-ASCII characters escaped. (Python built-in.)
+autoloaded_xontribs: |
+  `autoloaded_xontribs`: Mapping of xontribs available for automatic loading
+  at xonsh startup.
+bin: |
+  `bin`: Returns the binary representation of an integer. (Python built-in.)
+bool: |
+  `bool`: Boolean type, returning True or False for a value. (Python built-in type.). (Python built-in.)
+breakpoint: |
+  `breakpoint`: Enters the Python debugger at the call site. (Python built-in.)
+bytearray: |
+  `bytearray`: Mutable sequence of bytes. (Python built-in type.). (Python built-in.)
+bytes: |
+  `bytes`: Immutable sequence of bytes. (Python built-in type.). (Python built-in.)
+callable: |
+  `callable`: Returns True if an object can be called. (Python built-in.)
+chr: |
+  `chr`: Returns the character for a Unicode code point. (Python built-in.)
+classmethod: |
+  `classmethod`: Descriptor turning a method into a class method. (Python built-in type.). (Python built-in.)
+compile: |
+  `compile`: Compiles source code into a code object. (Python built-in.)
+compilex: |
+  `compilex`: Compiles xonsh source code into a Python code object.
+complex: |
+  `complex`: Complex number type. (Python built-in type.). (Python built-in.)
+copyright: |
+  `copyright`: Copyright notice of the Python interpreter. (Python built-in constant.). (Python built-in.)
+credits: |
+  `credits`: Acknowledgements of the Python project. (Python built-in constant.). (Python built-in.)
+default_aliases: |
+  `default_aliases`: Mapping of the default aliases provided by xonsh before
+  user configuration is applied.
+delattr: |
+  `delattr`: Deletes a named attribute of an object. (Python built-in.)
+dict: |
+  `dict`: Mutable mapping type. (Python built-in type.). (Python built-in.)
+dir: |
+  `dir`: Returns the list of names in an object or the current scope. (Python built-in.)
+divmod: |
+  `divmod`: Returns quotient and remainder of integer or floor division as a tuple. (Python built-in.)
+enumerate: |
+  `enumerate`: Iterator pairing each element of an iterable with its index. (Python built-in type.). (Python built-in.)
+eval: |
+  `eval`: Evaluates a Python expression given as a string or code object. (Python built-in.)
+evalx: |
+  `evalx`: Evaluates xonsh source code given as a string and returns the resulting
+  value.
+events: |
+  `events`: Registry for hooking into xonsh lifecycle events such as `on_postcommand`
+  and `on_precommand`.
+exec: |
+  `exec`: Executes Python code given as a string or code object. (Python built-in.)
+execx: |
+  `execx`: Executes xonsh source code given as a string in the current context.
+filter: |
+  `filter`: Iterator yielding elements of an iterable for which a function is true. (Python built-in type.). (Python built-in.)
+float: |
+  `float`: Floating point number type. (Python built-in type.). (Python built-in.)
+format: |
+  `format`: Formats a value using its format method or a format spec. (Python built-in.)
+frozenset: |
+  `frozenset`: Immutable set type. (Python built-in type.). (Python built-in.)
+getattr: |
+  `getattr`: Returns a named attribute of an object, with an optional default. (Python built-in.)
+globals: |
+  `globals`: Returns the global namespace of the current module as a mapping. (Python built-in.)
+hasattr: |
+  `hasattr`: Returns True if an object has a named attribute. (Python built-in.)
+hash: |
+  `hash`: Returns the hash value of an object. (Python built-in.)
+help: |
+  `help`: Starts the interactive help system or returns help for an object. (Python built-in.)
+hex: |
+  `hex`: Returns the hexadecimal representation of an integer. (Python built-in.)
+id: |
+  `id`: Returns the identity of an object. (Python built-in.)
+input: |
+  `input`: Reads a line from standard input, with an optional prompt. (Python built-in.)
+int: |
+  `int`: Integer type. (Python built-in type.). (Python built-in.)
+isinstance: |
+  `isinstance`: Returns True if an object is an instance of a class or tuple of classes. (Python built-in.)
+issubclass: |
+  `issubclass`: Returns True if a class is a subclass of another class or tuple of classes. (Python built-in.)
+iter: |
+  `iter`: Returns an iterator for an object. (Python built-in.)
+len: |
+  `len`: Returns the number of items of an object. (Python built-in.)
+license: |
+  `license`: License text of the Python interpreter. (Python built-in constant.). (Python built-in.)
+list: |
+  `list`: Mutable sequence type. (Python built-in type.). (Python built-in.)
+locals: |
+  `locals`: Returns the local namespace of the current scope as a mapping. (Python built-in.)
+map: |
+  `map`: Iterator applying a function to each element of one or more iterables. (Python built-in type.). (Python built-in.)
+max: |
+  `max`: Returns the largest item of an iterable or of its arguments. (Python built-in.)
+memoryview: |
+  `memoryview`: Typed view over the internal data of an object supporting the buffer protocol. (Python built-in type.). (Python built-in.)
+min: |
+  `min`: Returns the smallest item of an iterable or of its arguments. (Python built-in.)
+next: |
+  `next`: Returns the next item of an iterator, with an optional default. (Python built-in.)
+object: |
+  `object`: Base class of all Python classes. (Python built-in type.). (Python built-in.)
+oct: |
+  `oct`: Returns the octal representation of an integer. (Python built-in.)
+open: |
+  `open`: Opens a file and returns a file object. (Python built-in.)
+ord: |
+  `ord`: Returns the Unicode code point of a one-character string. (Python built-in.)
+pow: |
+  `pow`: Returns base to the power of exp, with an optional modulus. (Python built-in.)
+print: |
+  `print`: Writes values to standard output, separated by spaces by default. (Python built-in.)
+print_color: |
+  `print_color`: Prints a string while interpreting xonsh color tags such as
+  `{RED}` and `{RESET}`.
+printx: |
+  `printx`: Like the builtin `print` but interprets xonsh color tags in its
+  arguments.
+property: |
+  `property`: Descriptor managing attribute access through getter, setter and deleter methods. (Python built-in type.). (Python built-in.)
+range: |
+  `range`: Immutable sequence of integers over a defined span. (Python built-in type.). (Python built-in.)
+repr: |
+  `repr`: Returns a printable representation of an object. (Python built-in.)
+reversed: |
+  `reversed`: Iterator over the elements of a sequence in reverse order. (Python built-in type.). (Python built-in.)
+round: |
+  `round`: Rounds a number to a given precision. (Python built-in.)
+set: |
+  `set`: Mutable unordered collection of distinct hashable values. (Python built-in type.). (Python built-in.)
+setattr: |
+  `setattr`: Sets a named attribute of an object to a value. (Python built-in.)
+slice: |
+  `slice`: Immutable object representing an index range for slicing. (Python built-in type.). (Python built-in.)
+sorted: |
+  `sorted`: Returns a sorted list built from an iterable. (Python built-in.)
+staticmethod: |
+  `staticmethod`: Descriptor turning a method into a static method. (Python built-in type.). (Python built-in.)
+str: |
+  `str`: Text string type. (Python built-in type.). (Python built-in.)
+sum: |
+  `sum`: Adds up the items of an iterable, starting from an optional value. (Python built-in.)
+super: |
+  `super`: Proxy object delegating method calls to a parent or sibling class. (Python built-in type.). (Python built-in.)
+tuple: |
+  `tuple`: Immutable sequence type. (Python built-in type.). (Python built-in.)
+type: |
+  `type`: Returns the type of an object, or creates a new class. (Python built-in type.). (Python built-in.)
+vars: |
+  `vars`: Returns the namespace of an object or of the current scope. (Python built-in.)
+zip: |
+  `zip`: Iterator aggregating elements of several iterables into tuples. (Python built-in type.). (Python built-in.)

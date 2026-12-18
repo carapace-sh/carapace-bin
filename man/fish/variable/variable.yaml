@@ -1,0 +1,86 @@
+CDPATH: |
+  `CDPATH` is a list of base directories searched by `cd` for relative paths.
+COLUMNS: |
+  `COLUMNS` is the terminal width in columns.
+EUID: |
+  `EUID` is the effective user ID of the current process.
+FISH_VERSION: |
+  `FISH_VERSION` is the version of the running fish shell.
+HOME: |
+  `HOME` is the current user's home directory.
+IFS: |
+  `IFS` is not used by fish for word splitting the same way as POSIX shells; fish keeps it for compatibility in limited cases.
+LANG: |
+  `LANG` sets the default locale when more specific `LC_*` variables are unset.
+LINES: |
+  `LINES` is the terminal height in rows.
+PATH: |
+  `PATH` is the list of directories searched for executable commands.
+PWD: |
+  `PWD` is the current working directory.
+SHELL: |
+  `SHELL` is the path to the user's preferred shell (a convention, not set by fish itself).
+USER: |
+  `USER` is the current user name (conventionally set in the environment).
+_: |
+  `_` holds the last foreground command name in fish (used in some contexts; behavior differs from bash).
+__fish_added_user_paths: |
+  `__fish_added_user_paths` tracks paths added by `fish_add_path` for migration.
+__fish_bin_dir: |
+  `__fish_bin_dir` is the directory containing the fish binary.
+__fish_cache_dir: |
+  `__fish_cache_dir` is the cache directory fish uses for generated files.
+__fish_config_dir: |
+  `__fish_config_dir` is the user configuration directory (typically `~/.config/fish`).
+__fish_data_dir: |
+  `__fish_data_dir` is the data directory fish uses for shipped functions and completions.
+__fish_help_dir: |
+  `__fish_help_dir` is the directory containing fish help files.
+__fish_initialized: |
+  `__fish_initialized` records the fish universal variable schema version.
+__fish_man_dir: |
+  `__fish_man_dir` is the directory containing fish man pages.
+__fish_sysconf_dir: |
+  `__fish_sysconf_dir` is the system configuration directory for fish.
+__fish_user_data_dir: |
+  `__fish_user_data_dir` is the user data directory (typically `~/.local/share/fish`).
+__fish_vendor_completionsdirs: |
+  `__fish_vendor_completionsdirs` lists vendor completion directories fish searches.
+__fish_vendor_confdirs: |
+  `__fish_vendor_confdirs` lists vendor configuration snippet directories fish searches.
+__fish_vendor_functionsdirs: |
+  `__fish_vendor_functionsdirs` lists vendor function directories fish searches.
+argv: |
+  `argv` contains the arguments passed to the current script or function.
+fish_bind_mode: |
+  `fish_bind_mode` reports the active key binding mode (e.g. default, insert, visual).
+fish_complete_path: |
+  `fish_complete_path` lists directories searched for completion scripts.
+fish_function_path: |
+  `fish_function_path` lists directories searched for function definitions.
+fish_greeting: |
+  `fish_greeting` is the message shown at the start of an interactive session.
+fish_handle_reflow: |
+  `fish_handle_reflow` controls whether fish reflows wrapped command lines on resize.
+fish_kill_signal: |
+  `fish_kill_signal` records the signal used for the last killed command.
+fish_killring: |
+  `fish_killring` holds the kill ring entries used by yank operations.
+fish_pid: |
+  `fish_pid` is the process ID of the running fish shell.
+fish_terminal_color_theme: |
+  `fish_terminal_color_theme` reports the terminal color theme (light/dark) when known.
+fish_user_paths: |
+  `fish_user_paths` lists user paths prepended to `PATH` by fish.
+history: |
+  `history` is a special variable exposing the current history session name in some contexts; prefer the `history` builtin for history access.
+hostname: |
+  `hostname` is the system host name as seen by fish.
+pipestatus: |
+  `pipestatus` is the list of exit statuses from the last foreground pipeline.
+status_generation: |
+  `status_generation` increments when the $status variable changes.
+umask: |
+  `umask` holds the current file creation mask as seen by fish.
+version: |
+  `version` is the fish version string (same value as $FISH_VERSION).
