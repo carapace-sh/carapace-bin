@@ -3,6 +3,7 @@ package winget
 import (
 	"regexp"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/carapace-sh/carapace"
 )
@@ -47,7 +48,7 @@ func parsePackages(output string) []string {
 
 	starts := make([]int, 0)
 	for _, match := range columnRegexp.FindAllStringIndex(lines[header], -1) {
-		starts = append(starts, match[0])
+		starts = append(starts, utf8.RuneCountInString(lines[header][:match[0]]))
 	}
 	if len(starts) < 2 {
 		return []string{}
@@ -80,13 +81,14 @@ func dropSummary(output string) string {
 }
 
 func column(line string, starts []int, index int) string {
-	if index >= len(starts) || starts[index] > len(line) {
+	runes := []rune(line)
+	if index >= len(starts) || starts[index] > len(runes) {
 		return ""
 	}
 
-	end := len(line)
+	end := len(runes)
 	if index+1 < len(starts) && starts[index+1] < end {
 		end = starts[index+1]
 	}
-	return strings.TrimSpace(line[starts[index]:end])
+	return strings.TrimSpace(string(runes[starts[index]:end]))
 }
