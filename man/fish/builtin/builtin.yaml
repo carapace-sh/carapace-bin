@@ -1,0 +1,192 @@
+'!': |
+  `!` negates the exit status of the following pipeline.
+
+.: |
+  `.` runs a script file in the current shell context.
+
+':': |
+  `:` expands its arguments and returns success; used as a no-op.
+
+'[': |
+  `[` evaluates a conditional expression and returns the result (test synonym).
+
+_: |
+  `_` is a reserved name; in fish it is commonly used by convention for gettext and as a throwaway variable.
+
+abbr: |
+  `abbr` manages command abbreviations that expand in the command line.
+
+and: |
+  `and` runs the next command only if the previous command succeeded.
+
+argparse: |
+  `argparse` parses options in fish function scripts.
+
+begin: |
+  `begin` starts a block that groups commands into a compound statement.
+
+bg: |
+  `bg` resumes a stopped job in the background.
+
+bind: |
+  `bind` displays or changes key bindings for the command line editor.
+
+block: |
+  `block` prevents events from being delivered to the current block.
+
+break: |
+  `break` exits the innermost loop.
+
+breakpoint: |
+  `breakpoint` drops into an interactive debug prompt at the call site.
+
+builtin: |
+  `builtin` runs a fish builtin, bypassing functions of the same name.
+
+case: |
+  `case` matches a value in a `switch` block.
+
+cd: |
+  `cd` changes the current working directory.
+
+command: |
+  `command` runs an external command, bypassing functions of the same name.
+
+commandline: |
+  `commandline` reads or modifies the current command line buffer.
+
+complete: |
+  `complete` defines or lists command-line completions.
+
+contains: |
+  `contains` tests whether a value is present in a list.
+
+continue: |
+  `continue` skips to the next iteration of the innermost loop.
+
+count: |
+  `count` prints the number of arguments.
+
+disown: |
+  `disown` removes a job from the shell job list.
+
+echo: |
+  `echo` writes its arguments to standard output.
+
+else: |
+  `else` starts the alternative branch of an `if` block.
+
+emit: |
+  `emit` emits a generic fish event.
+
+end: |
+  `end` closes a `begin`, `if`, `for`, `while`, `switch`, or `function` block.
+
+eval: |
+  `eval` evaluates its arguments as a fish command.
+
+exec: |
+  `exec` replaces the shell process with another command.
+
+exit: |
+  `exit` exits the current shell session.
+
+'false': |
+  `false` returns a non-zero exit status.
+
+fg: |
+  `fg` brings a job to the foreground.
+
+fish_indent: |
+  `fish_indent` formats fish source code.
+
+fish_key_reader: |
+  `fish_key_reader` prints the names of pressed keys for bind configuration.
+
+for: |
+  `for` iterates over a list of values.
+
+function: |
+  `function` defines a named shell function.
+
+functions: |
+  `functions` lists, queries, or erases defined functions.
+
+history: |
+  `history` displays or manipulates command history.
+
+if: |
+  `if` conditionally executes a command block.
+
+jobs: |
+  `jobs` lists active jobs.
+
+math: |
+  `math` evaluates mathematical expressions.
+
+not: |
+  `not` negates the exit status of a command.
+
+or: |
+  `or` runs the next command only if the previous command failed.
+
+path: |
+  `path` queries and manipulates filesystem paths.
+
+printf: |
+  `printf` formats and prints arguments.
+
+pwd: |
+  `pwd` prints the current working directory.
+
+random: |
+  `random` generates random numbers or selects random values.
+
+read: |
+  `read` reads a line from standard input into variables.
+
+realpath: |
+  `realpath` resolves and prints absolute canonical paths.
+
+return: |
+  `return` exits the current function with a status.
+
+set: |
+  `set` displays or changes shell variables.
+
+set_color: |
+  `set_color` sets terminal text color for subsequent output.
+
+source: |
+  `source` evaluates a file in the current shell context.
+
+status: |
+  `status` queries fish runtime information such as login or interactive mode.
+
+string: |
+  `string` performs string operations such as match, replace, split, and trim.
+
+switch: |
+  `switch` matches a value against case patterns.
+
+test: |
+  `test` evaluates conditional expressions.
+
+time: |
+  `time` measures how long a command takes to run.
+
+'true': |
+  `true` returns a successful exit status.
+
+type: |
+  `type` describes how a command name would be interpreted.
+
+ulimit: |
+  `ulimit` gets or sets resource limits for processes.
+
+wait: |
+  `wait` waits for background jobs or processes to finish.
+
+while: |
+  `while` runs a command block repeatedly while a condition succeeds.
+
