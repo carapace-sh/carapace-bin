@@ -1,4 +1,3 @@
-use builtin
 # set paths = ['/tmp/carapace-snippet-fixtures/carapace/bin' $@paths]
 
 put example | each {|c|

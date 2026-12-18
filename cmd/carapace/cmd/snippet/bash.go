@@ -6,16 +6,16 @@ import (
 
 	"github.com/carapace-sh/carapace-bin/pkg/env"
 	shlex "github.com/carapace-sh/carapace-shlex/v2"
+	"github.com/carapace-sh/carapace/pkg/state"
 )
 
 func bashCompleter(captureBuiltins bool) string {
-	builtins := ""
+	builtins, stateEnv := "", ""
 	if captureBuiltins {
-		builtins = stateSnippet("bash", `compgen -a > "$_carapace_state/aliases"
-compgen -b > "$_carapace_state/builtins"
-compgen -A function > "$_carapace_state/functions"
-jobs 2>/dev/null | while read -r line; do [[ $line =~ \[([0-9]+)\] ]] && echo "%${BASH_REMATCH[1]}"; done > "$_carapace_state/jobs"
-compgen -v > "$_carapace_state/variables"`, "  ") + "\n"
+		if fragment := stateSnippet("bash", "  ", state.Aliases, state.Builtins, state.Functions, state.Jobs, state.Variables); fragment != "" {
+			builtins = fragment + "\n"
+			stateEnv = ` CARAPACE_STATE_DIR="${_carapace_state}"`
+		}
 	}
 
 	return fmt.Sprintf(`_carapace_completer() {
@@ -28,11 +28,11 @@ compgen -v > "$_carapace_state/variables"`, "  ") + "\n"
 %v
   local command="${COMP_WORDS[0]}" nospace data compline="${COMP_LINE:0:${COMP_POINT}}"
 
-  data=$(echo "${compline}''" | xargs carapace "${command}" bash 2>/dev/null)
+  data=$(echo "${compline}''" |%[2]v xargs carapace "${command}" bash 2>/dev/null)
   if [ $? -eq 1 ]; then
-    data=$(echo "${compline}'" | xargs carapace "${command}" bash 2>/dev/null)
+    data=$(echo "${compline}'" |%[2]v xargs carapace "${command}" bash 2>/dev/null)
     if [ $? -eq 1 ]; then
-    	data=$(echo "${compline}\"" | xargs carapace "${command}" bash 2>/dev/null)
+    	data=$(echo "${compline}\"" |%[2]v xargs carapace "${command}" bash 2>/dev/null)
     fi
   fi
 
@@ -44,7 +44,7 @@ compgen -v > "$_carapace_state/variables"`, "  ") + "\n"
   local IFS=$'\n'
   [[ "${COMPREPLY[*]}" == "" ]] && COMPREPLY=() # fix for mapfile creating a non-empty array from empty command output
 }
-`, builtins)
+`, builtins, stateEnv)
 }
 
 func Bash(completers []string) string {

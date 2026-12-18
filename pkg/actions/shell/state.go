@@ -7,12 +7,11 @@ import (
 	"github.com/carapace-sh/carapace/pkg/state"
 )
 
-const shellStateEnv = "CARAPACE_SHELL_STATE"
 const maxStateLines = 100000
 
 // readShellKey reads values from the state file of the given key within
 // the state directory provided by the calling shell through
-// CARAPACE_SHELL_STATE, falling back to the legacy CARAPACE_SHELL_<KEY>
+// CARAPACE_STATE_DIR, falling back to the legacy CARAPACE_SHELL_<KEY>
 // environment variable when unavailable.
 func readShellKey(name string) []string {
 	if content := state.Value(name); content != "" {

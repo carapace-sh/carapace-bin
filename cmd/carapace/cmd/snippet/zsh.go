@@ -6,20 +6,19 @@ import (
 
 	"github.com/carapace-sh/carapace-bin/pkg/env"
 	shlex "github.com/carapace-sh/carapace-shlex/v2"
+	"github.com/carapace-sh/carapace/pkg/state"
 )
 
 func Zsh(completers []string) string {
-	builtins := ""
+	builtins, stateEnv := "", ""
 	if slices.Contains(env.Builtins(), "zsh") {
-		builtins = stateSnippet("zsh", `hash -d > "$_carapace_state/hashdirs" 2>/dev/null
-print -l ${(k)aliases} > "$_carapace_state/aliases"
-print -roC1 -- ${(k)builtins} > "$_carapace_state/builtins"
-print -l ${(ok)functions} > "$_carapace_state/functions"
-print -l ${${(k)jobtexts}/#/%%%%} > "$_carapace_state/jobs"
-print -l ${(ok)parameters} > "$_carapace_state/variables"`, "  ") + "\n"
+		if fragment := stateSnippet("zsh", "  ", state.NamedDirectories, state.Aliases, state.Builtins, state.Functions, state.Jobs, state.Variables); fragment != "" {
+			builtins = fragment + "\n"
+			stateEnv = ` CARAPACE_STATE_DIR="${_carapace_state}"`
+		}
 	}
 
-	return fmt.Sprintf(`%v%v
+	return fmt.Sprintf(`%[1]v%[2]v
 
 function _carapace_completer {
   local command="$(basename $words[1])"
@@ -29,13 +28,13 @@ function _carapace_completer {
 
   declare -x CARAPACE_COMPLINE="${words}"
   declare -x CARAPACE_SHELL=zsh
-%v
+%[3]v
   # shellcheck disable=SC2086,SC2154,SC2155
-  lines="$(echo "${compline}''" | xargs carapace "${command}" zsh 2>/dev/null)"
+  lines="$(echo "${compline}''" |%[4]v xargs carapace "${command}" zsh 2>/dev/null)"
   if [ $? -eq 1 ]; then
-    lines="$(echo "${compline}'" | xargs carapace "${command}" zsh 2>/dev/null)"
+    lines="$(echo "${compline}'" |%[4]v xargs carapace "${command}" zsh 2>/dev/null)"
     if [ $? -eq 1 ]; then
-      lines="$(echo "${compline}\"" | xargs carapace "${command}" zsh 2>/dev/null)"
+      lines="$(echo "${compline}\"" |%[4]v xargs carapace "${command}" zsh 2>/dev/null)"
     fi
   fi
 
@@ -58,6 +57,6 @@ function _carapace_completer {
   done <<<"${data}"
 }
 
-compdef _carapace_completer %v
-`, pathSnippet("zsh"), envSnippet("zsh"), builtins, shlex.Join(completers, shlex.Zsh))
+compdef _carapace_completer %[5]v
+`, pathSnippet("zsh"), envSnippet("zsh"), builtins, stateEnv, shlex.Join(completers, shlex.Zsh))
 }
