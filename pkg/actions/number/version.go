@@ -17,33 +17,37 @@ import (
 //	v0.21.0 (next minor version)
 func ActionSemanticVersions(versions ...string) carapace.Action {
 	return carapace.ActionCallback(func(c carapace.Context) carapace.Action {
-		if len(versions) == 0 {
-			versions = append(versions, "v0.0.0")
+		input := versions
+		if len(input) == 0 {
+			input = []string{"v0.0.0"}
 		}
 
-		withoutPrefix := make(map[string]bool, 0)
-		for index, version := range versions {
+		normalized := make([]string, len(input))
+		withoutPrefix := make(map[string]bool)
+		for index, version := range input {
 			switch {
 			case semver.IsValid(version):
 				// valid
+				normalized[index] = version
 			case semver.IsValid("v" + version):
 				// support versions without 'v' prefix as well
-				withoutPrefix[version] = true
-				versions[index] = "v" + version
+				v := "v" + version
+				withoutPrefix[semver.Canonical(v)] = true
+				normalized[index] = v
 			default:
 				// skip invalid
-				versions[index] = ""
+				normalized[index] = ""
 			}
 		}
 
-		sort.Sort(semver.ByVersion(versions))
-		canonical := semver.Canonical(versions[len(versions)-1])
+		sort.Sort(semver.ByVersion(normalized))
+		canonical := semver.Canonical(normalized[len(normalized)-1])
 		if canonical == "" {
-			return carapace.ActionMessage("invalid version %#v", versions[0])
+			return carapace.ActionMessage("invalid version %#v", input[0])
 		}
 
 		prefix := "v"
-		if _, ok := withoutPrefix[strings.TrimPrefix(canonical, "v")]; ok {
+		if withoutPrefix[canonical] {
 			prefix = ""
 		}
 
