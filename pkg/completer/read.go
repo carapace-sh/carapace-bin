@@ -39,7 +39,7 @@ func ReadSpecs(dir, group string, parse bool) (CompleterMap, error) {
 		}
 
 		switch {
-		case r.MatchString(entry.Name()):
+		case !entry.IsDir() && r.MatchString(entry.Name()):
 			if !parse {
 				m[_spec.Name] = append(m[_spec.Name], Completer{
 					Name:    _spec.Name,
@@ -84,7 +84,7 @@ func ReadSpecs(dir, group string, parse bool) (CompleterMap, error) {
 			}
 
 			for _, variant := range variants {
-				if !r.MatchString(variant.Name()) {
+				if variant.IsDir() || !r.MatchString(variant.Name()) {
 					continue
 				}
 				if !parse {
@@ -106,13 +106,20 @@ func ReadSpecs(dir, group string, parse bool) (CompleterMap, error) {
 					return nil, err
 				}
 
-				if err := yaml.Unmarshal(content, &_spec); err != nil {
+				variantSpec := struct {
+					Name        string
+					Description string
+				}{
+					Name: entry.Name(),
+				}
+				if err := yaml.Unmarshal(content, &variantSpec); err != nil {
 					return nil, err
 				}
+				variantSpec.Name, _, _ = strings.Cut(variantSpec.Name, " ")
 
-				m[_spec.Name] = append(m[_spec.Name], Completer{
-					Name:        _spec.Name,
-					Description: _spec.Description,
+				m[variantSpec.Name] = append(m[variantSpec.Name], Completer{
+					Name:        variantSpec.Name,
+					Description: variantSpec.Description,
 					Group:       group,
 					Spec:        filepath.Join(dir, entry.Name(), variant.Name()),
 					Variant:     strings.TrimSuffix(variant.Name(), ".yaml"),
