@@ -19,6 +19,9 @@ func ActionInputFormats() carapace.Action {
 			})
 		}
 		fields := extensionFields(c.Value)
+		if len(fields) < 2 || fields[0] == "" {
+			return carapace.ActionValues()
+		}
 		fields = fields[:len(fields)-1] // omit currently completed extension
 		return ActionExtensions(fields[0]).Invoke(c).Filter(fields[1:]...).Prefix(strings.Join(fields, "")).ToA()
 	}).Tag("input formats")
@@ -37,6 +40,9 @@ func ActionOutputFormats() carapace.Action {
 			})
 		}
 		fields := extensionFields(c.Value)
+		if len(fields) < 2 || fields[0] == "" {
+			return carapace.ActionValues()
+		}
 		fields = fields[:len(fields)-1] // omit currently completed extension
 		return ActionExtensions(fields[0]).Invoke(c).Filter(fields[1:]...).Prefix(strings.Join(fields, "")).ToA()
 	}).Tag("output formats")
@@ -45,14 +51,19 @@ func ActionOutputFormats() carapace.Action {
 func extensionFields(s string) []string {
 	fields := []string{s}
 	for {
-		if last := fields[len(fields)-1]; len(last) == 0 {
+		last := fields[len(fields)-1]
+		if len(last) == 0 {
 			break
+		}
+		offset := 1
+		if len(fields) == 1 {
+			offset = 0
+		}
+		if index := strings.IndexAny(last[offset:], "+-"); index > -1 {
+			split := offset + index
+			fields = append(fields[:len(fields)-1], last[:split], last[split:])
 		} else {
-			if index := strings.IndexAny(last[1:], "+-"); index > -1 {
-				fields = append(fields[:len(fields)-1], last[:index+1], last[index+1:])
-			} else {
-				break
-			}
+			break
 		}
 	}
 	return fields
