@@ -55,6 +55,22 @@ func TestParsePackages(t *testing.T) {
 			output:   "Name  ID\n-----\nabc\n1 upgrades available.",
 			expected: "",
 		},
+		"ellipsis": {
+			output: strings.Join([]string{
+				fmt.Sprintf("%-36s %-19s %s", "Name", "ID", "Version"),
+				strings.Repeat("-", 70),
+				fmt.Sprintf("%-36s %-19s %s", "Microsoft Visual C++ 2015-2022 Redi…", "Microsoft.VCRedist", "14.40"),
+			}, "\n"),
+			expected: "Microsoft.VCRedist|Microsoft Visual C++ 2015-2022 Redi…",
+		},
+		"multibyte-header": {
+			output: strings.Join([]string{
+				fmt.Sprintf("%-6s %-10s %s", "Název", "ID", "Verze"),
+				strings.Repeat("-", 25),
+				fmt.Sprintf("%-6s %-10s %s", "abc", "a.b", "1.0"),
+			}, "\n"),
+			expected: "a.b|abc",
+		},
 	}
 
 	for name, test := range tests {
