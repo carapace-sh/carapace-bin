@@ -2,7 +2,9 @@ package env
 
 import (
 	"os"
+	"slices"
 	"strings"
+	"sync/atomic"
 
 	"github.com/carapace-sh/carapace"
 	"github.com/carapace-sh/carapace-bin/internal/condition"
@@ -128,6 +130,7 @@ func ActionValues(s string) carapace.Action {
 		}
 
 		batch := carapace.Batch()
+		var customFound atomic.Bool
 		for _, entry := range entries {
 			if !entry.IsDir() && strings.HasSuffix(entry.Name(), ".yaml") {
 				file := dir + "/carapace/variables/" + entry.Name()
@@ -139,15 +142,15 @@ func ActionValues(s string) carapace.Action {
 
 					if custom.Condition == nil || custom.Condition(c) {
 						if action, ok := custom.VariableCompletion[s]; ok {
-							found = true
+							customFound.Store(true)
 							usage := knownUsage
-							knownAction = carapace.ActionValues() // prevent default
 							if customUsage, ok := custom.Variables[s]; ok {
 								usage = customUsage
 							}
+							c.Env = slices.Clone(c.Env)
 							return carapace.Batch(
 								carapace.ActionValues().Usage(usage), // let action override usage if set
-								action,
+								action.Invoke(c).ToA(),
 							).ToA()
 						}
 					}
@@ -155,7 +158,12 @@ func ActionValues(s string) carapace.Action {
 				}))
 			}
 		}
-		if a := batch.Invoke(c).Merge().ToA(); found {
+		a := batch.Invoke(c).Merge().ToA()
+		if customFound.Load() {
+			found = true
+			knownAction = carapace.ActionValues() // prevent default
+		}
+		if found {
 			return carapace.Batch(
 				knownAction,
 				a,
