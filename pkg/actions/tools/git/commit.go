@@ -16,15 +16,9 @@ import (
 func ActionRefCommits(ref string) carapace.Action {
 	return carapace.ActionCallback(func(c carapace.Context) carapace.Action {
 		limit := 100
-		args := []string{"log", "--no-notes", "--first-parent", "--pretty=tformat:%h   %<(64,trunc)%s", "--max-count", strconv.Itoa(limit), ref}
+		args := []string{"log", "--no-notes", "--first-parent", "--pretty=tformat:%h%x09%<(64,trunc)%s", "--max-count", strconv.Itoa(limit), ref}
 		return carapace.ActionExecCommand("git", args...)(func(output []byte) carapace.Action {
-			lines := strings.Split(string(output), "\n")
-
-			vals := make([]string, 0)
-			for index, line := range lines[:len(lines)-1] {
-				vals = append(vals, fmt.Sprintf("%0"+strconv.Itoa(len(strconv.Itoa(limit-1)))+"d", index), strings.TrimSpace(line[10:]))
-			}
-			return carapace.ActionValuesDescribed(vals...).Prefix(ref + "~").Style(styles.Git.Commit)
+			return carapace.ActionValuesDescribed(parseRefCommits(string(output), limit)...).Prefix(ref + "~").Style(styles.Git.Commit)
 		})
 	}).Tag("ref commits")
 }
@@ -52,15 +46,44 @@ func ActionRefParents(ref string) carapace.Action {
 //	123456B ((refname) commit message)
 func ActionRecentCommits(limit int) carapace.Action {
 	return carapace.ActionCallback(func(c carapace.Context) carapace.Action {
-		args := []string{"log", "--exclude=refs/notes/*", "--all", "--no-merges", "--pretty=tformat:%h   %<(64,trunc)%s", "--max-count", strconv.Itoa(limit)}
+		args := []string{"log", "--exclude=refs/notes/*", "--all", "--no-merges", "--pretty=tformat:%h%x09%<(64,trunc)%s", "--max-count", strconv.Itoa(limit)}
 		return carapace.ActionExecCommand("git", args...)(func(output []byte) carapace.Action {
-			lines := strings.Split(string(output), "\n")
-
-			vals := make([]string, 0)
-			for _, line := range lines[:len(lines)-1] {
-				vals = append(vals, line[:7], strings.TrimSpace(line[10:]))
-			}
-			return carapace.ActionValuesDescribed(vals...).Style(styles.Git.Commit)
+			return carapace.ActionValuesDescribed(parseRecentCommits(string(output))...).Style(styles.Git.Commit)
 		})
 	}).Tag("recent commits")
+}
+
+func parseRefCommits(output string, limit int) []string {
+	width := len(strconv.Itoa(max(limit-1, 0)))
+	vals := make([]string, 0)
+	index := 0
+	for line := range strings.SplitSeq(output, "\n") {
+		line = strings.TrimSuffix(line, "\r")
+		if line == "" {
+			continue
+		}
+		hash, subject, ok := strings.Cut(line, "\t")
+		if !ok || hash == "" {
+			continue
+		}
+		vals = append(vals, fmt.Sprintf("%0*d", width, index), strings.TrimSpace(subject))
+		index++
+	}
+	return vals
+}
+
+func parseRecentCommits(output string) []string {
+	vals := make([]string, 0)
+	for line := range strings.SplitSeq(output, "\n") {
+		line = strings.TrimSuffix(line, "\r")
+		if line == "" {
+			continue
+		}
+		hash, subject, ok := strings.Cut(line, "\t")
+		if !ok || hash == "" {
+			continue
+		}
+		vals = append(vals, hash, strings.TrimSpace(subject))
+	}
+	return vals
 }
