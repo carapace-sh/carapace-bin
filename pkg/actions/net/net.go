@@ -190,14 +190,7 @@ func ActionDevices(includedDevices IncludedDevices) carapace.Action {
 func ActionConnections() carapace.Action {
 	return carapace.ActionCallback(func(c carapace.Context) carapace.Action {
 		return carapace.ActionExecCommand("nmcli", "--terse", "connection", "show")(func(output []byte) carapace.Action {
-			lines := strings.Split(string(output), "\n")
-			vals := make([]string, (len(lines)-1)*2)
-			for index, line := range lines[:len(lines)-1] {
-				parts := strings.Split(line, ":")
-				vals[index*2] = parts[0]
-				vals[index*2+1] = parts[2] + " " + parts[1]
-			}
-			return carapace.ActionValuesDescribed(vals...)
+			return carapace.ActionValuesDescribed(parseConnections(string(output))...)
 		})
 	}).Tag("network connections")
 }
@@ -209,17 +202,7 @@ func ActionConnections() carapace.Action {
 func ActionBssids() carapace.Action {
 	return carapace.ActionCallback(func(c carapace.Context) carapace.Action {
 		return carapace.ActionExecCommand("nmcli", "--terse", "--fields", "bssid,ssid,bars", "device", "wifi", "list")(func(output []byte) carapace.Action {
-			lines := strings.Split(string(output), "\n")
-
-			vals := make([]string, 0)
-			for _, line := range lines[:len(lines)-1] {
-				mac := strings.ReplaceAll(line[:22], `\:`, `:`)
-				splitted := strings.Split(line[23:], ":")
-				if name := splitted[0]; name != "" {
-					vals = append(vals, mac, splitted[0], styleForBars(splitted[1]))
-				}
-			}
-			return carapace.ActionStyledValuesDescribed(vals...)
+			return carapace.ActionStyledValuesDescribed(parseWifiNetworks(string(output), false)...)
 		})
 	}).Tag("bssids")
 }
@@ -231,19 +214,66 @@ func ActionBssids() carapace.Action {
 func ActionSsids() carapace.Action {
 	return carapace.ActionCallback(func(c carapace.Context) carapace.Action {
 		return carapace.ActionExecCommand("nmcli", "--terse", "--fields", "bssid,ssid,bars", "device", "wifi", "list")(func(output []byte) carapace.Action {
-			lines := strings.Split(string(output), "\n")
-
-			vals := make([]string, 0)
-			for _, line := range lines[:len(lines)-1] {
-				mac := strings.ReplaceAll(line[:22], `\:`, `:`)
-				splitted := strings.Split(line[23:], ":")
-				if name := splitted[0]; name != "" {
-					vals = append(vals, splitted[0], mac, styleForBars(splitted[1]))
-				}
-			}
-			return carapace.ActionStyledValuesDescribed(vals...)
+			return carapace.ActionStyledValuesDescribed(parseWifiNetworks(string(output), true)...)
 		})
 	}).Tag("ssids")
+}
+
+func splitNmcliTerse(line string) []string {
+	var fields []string
+	var buf strings.Builder
+	for i := 0; i < len(line); i++ {
+		if line[i] == '\\' && i+1 < len(line) && (line[i+1] == ':' || line[i+1] == '\\') {
+			buf.WriteByte(line[i+1])
+			i++
+			continue
+		}
+		if line[i] == ':' {
+			fields = append(fields, buf.String())
+			buf.Reset()
+			continue
+		}
+		buf.WriteByte(line[i])
+	}
+	fields = append(fields, buf.String())
+	return fields
+}
+
+func parseConnections(output string) []string {
+	vals := make([]string, 0)
+	for line := range strings.SplitSeq(output, "\n") {
+		line = strings.TrimSuffix(line, "\r")
+		if line == "" {
+			continue
+		}
+		parts := splitNmcliTerse(line)
+		if len(parts) < 3 {
+			continue
+		}
+		vals = append(vals, parts[0], parts[2]+" "+parts[1])
+	}
+	return vals
+}
+
+func parseWifiNetworks(output string, ssidFirst bool) []string {
+	vals := make([]string, 0)
+	for line := range strings.SplitSeq(output, "\n") {
+		line = strings.TrimSuffix(line, "\r")
+		if line == "" {
+			continue
+		}
+		parts := splitNmcliTerse(line)
+		if len(parts) < 3 || parts[1] == "" {
+			continue
+		}
+		mac, ssid, bars := parts[0], parts[1], parts[2]
+		if ssidFirst {
+			vals = append(vals, ssid, mac, styleForBars(bars))
+		} else {
+			vals = append(vals, mac, ssid, styleForBars(bars))
+		}
+	}
+	return vals
 }
 
 func styleForBars(s string) string {
