@@ -57,31 +57,57 @@ func ActionRepositories() carapace.Action {
 //	alpine:latest
 //	bash:latest
 func ActionRepositoryTags() carapace.Action {
-	return carapace.ActionMultiParts(":", func(c carapace.Context) carapace.Action {
+	return carapace.ActionCallback(func(c carapace.Context) carapace.Action {
 		return carapace.ActionExecCommand("docker", "image", "ls", "--format", "{{.Repository}}:{{.Tag}}", "--filter", "dangling=false")(func(output []byte) carapace.Action {
-			// TODO add checks to not cause an out of bounds error
-			lines := strings.Split(string(output), "\n")
-			switch len(c.Parts) {
-			case 0:
-				reposWithSuffix := make([]string, len(lines)-1)
-				for index, val := range lines[:len(lines)-1] {
-					if val != " " {
-						reposWithSuffix[index] = strings.SplitAfter(val, ":")[0]
-					}
-				}
-				return carapace.ActionValues(reposWithSuffix...).Tag("repositories")
-			case 1:
-				tags := make([]string, 0)
-				for _, val := range lines[:len(lines)-1] {
-					if strings.HasPrefix(val, c.Parts[0]) {
-						tag := strings.Split(val, ":")[1]
-						tags = append(tags, tag)
-					}
-				}
-				return carapace.ActionValues(tags...).Tag("tags")
-			default:
-				return carapace.ActionValues()
-			}
+			return repositoryTagsAction(string(output), c)
 		}).Style(styles.Docker.Image)
 	})
+}
+
+func repositoryTagsAction(output string, c carapace.Context) carapace.Action {
+	reposWithColon := make([]string, 0)
+	seenRepo := make(map[string]struct{})
+	tagsByRepo := make(map[string][]string)
+
+	for line := range strings.SplitSeq(output, "\n") {
+		line = strings.TrimSpace(line)
+		idx := strings.LastIndex(line, ":")
+		if idx <= 0 || idx == len(line)-1 {
+			continue
+		}
+		repo, tag := line[:idx], line[idx+1:]
+		if _, exists := seenRepo[repo]; !exists {
+			seenRepo[repo] = struct{}{}
+			reposWithColon = append(reposWithColon, repo+":")
+		}
+		tagsByRepo[repo] = append(tagsByRepo[repo], tag)
+	}
+
+	if last := strings.LastIndex(c.Value, ":"); last >= 0 {
+		repoPart := c.Value[:last]
+		lowerValue := strings.ToLower(c.Value)
+		matchingRepos := make([]string, 0)
+		for _, repo := range reposWithColon {
+			if strings.HasPrefix(strings.ToLower(repo), lowerValue) && repo != c.Value {
+				matchingRepos = append(matchingRepos, repo)
+			}
+		}
+
+		if tags, ok := tagsByRepo[repoPart]; ok {
+			tagCtx := c
+			tagCtx.Value = c.Value[last+1:]
+			tagAction := carapace.ActionValues(tags...).Tag("tags").Invoke(tagCtx).Prefix(repoPart + ":").ToA()
+
+			if len(matchingRepos) > 0 {
+				return carapace.Batch(
+					tagAction,
+					carapace.ActionValues(matchingRepos...).NoSpace(':').Tag("repositories"),
+				).ToA()
+			}
+			return tagAction
+		}
+		return carapace.ActionValues(matchingRepos...).NoSpace(':').Tag("repositories")
+	}
+
+	return carapace.ActionValues(reposWithColon...).NoSpace(':').Tag("repositories")
 }
