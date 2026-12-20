@@ -11,6 +11,7 @@ import (
 	"github.com/carapace-sh/carapace"
 	tangled "github.com/carapace-sh/carapace-bin/pkg/actions/tools/tangled"
 	"github.com/carapace-sh/carapace-bridge/pkg/actions/bridge"
+	"github.com/carapace-sh/carapace/pkg/style"
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
 )
@@ -50,7 +51,7 @@ func init() {
 	rootCmd.PersistentFlags().String("web-url", "", "Base URL for printed web links [config: web.url, env: TANGLED_WEB]")
 
 	carapace.Gen(rootCmd).FlagCompletion(carapace.ActionMap{
-		"color":       carapace.ActionValues("always", "auto", "never"),
+		"color":       carapace.ActionValues("always", "auto", "never").StyleF(style.ForKeyword),
 		"config":      tangled.ActionConfig(),
 		"config-file": carapace.ActionFiles(),
 		"repo":        tangled.ActionRepos(),
