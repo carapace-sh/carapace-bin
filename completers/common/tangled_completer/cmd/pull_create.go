@@ -2,7 +2,6 @@ package cmd
 
 import (
 	"github.com/carapace-sh/carapace"
-	"github.com/carapace-sh/carapace-bin/pkg/actions/tools/git"
 	tangled "github.com/carapace-sh/carapace-bin/pkg/actions/tools/tangled"
 	"github.com/spf13/cobra"
 )
@@ -32,9 +31,9 @@ func init() {
 	carapace.Gen(pull_createCmd).FlagCompletion(carapace.ActionMap{
 		"assign": tangled.ActionAccounts(),
 		"attach": carapace.ActionFiles(),
-		"from":   git.ActionRefs(git.RefOption{LocalBranches: true, RemoteBranches: true}),
+		"from":   tangled.ActionBranches(),
 		"label":  tangled.ActionLabels(),
-		"to":     git.ActionRefs(git.RefOption{LocalBranches: true, RemoteBranches: true}),
+		"to":     tangled.ActionBranches(),
 	})
 
 	carapace.Gen(pull_createCmd).FlagCompletion(carapace.ActionMap{

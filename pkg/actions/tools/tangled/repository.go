@@ -38,17 +38,29 @@ type reposResult struct {
 type repoRemote struct {
 	Repository string
 	Remote     string
+	URL        string
+}
+
+// webURL returns the base URL of the web app, as configured.
+func webURL(c carapace.Context) string {
+	output, err := c.Command("tangled", "--quiet", "config", "get", "web.url").Output()
+	if err == nil {
+		if base := strings.TrimSuffix(strings.TrimSpace(string(output)), "/"); base != "" {
+			if parsed, err := url.Parse(base); err == nil && parsed.Scheme != "" && parsed.Host != "" {
+				return base
+			}
+		}
+	}
+	return "https://tangled.org"
 }
 
 // tangledHosts returns the hosts that count as tangled: the web.url host
 // plus any additional hosts from TANGLED_HOSTS.
 func tangledHosts(c carapace.Context) map[string]bool {
 	hosts := map[string]bool{"tangled.org": true}
-	if output, err := c.Command("tangled", "--quiet", "config", "get", "web.url").Output(); err == nil {
-		if parsed, err := url.Parse(strings.TrimSpace(string(output))); err == nil {
-			if host := strings.ToLower(parsed.Hostname()); host != "" {
-				hosts[host] = true
-			}
+	if parsed, err := url.Parse(webURL(c)); err == nil {
+		if host := strings.ToLower(parsed.Hostname()); host != "" {
+			hosts[host] = true
 		}
 	}
 	for _, host := range strings.Split(c.Getenv("TANGLED_HOSTS"), ",") {
@@ -100,7 +112,7 @@ func remoteRepos(c carapace.Context) []repoRemote {
 			}
 			if name, ok := repoFromURL(fields[1], hosts); ok && name != "" && !seen[name] {
 				seen[name] = true
-				repos = append(repos, repoRemote{Repository: name, Remote: fields[0]})
+				repos = append(repos, repoRemote{Repository: name, Remote: fields[0], URL: fields[1]})
 			}
 		}
 	}
