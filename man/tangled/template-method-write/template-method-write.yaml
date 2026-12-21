@@ -1,0 +1,44 @@
+action: |
+  `action()`: `created`, `edited`, `closed`, `reopened`, `merged`, `deleted`, `added`, `removed`, `labelled`, `unlabelled`, `relabelled`, `assigned`, `unassigned` or `reassigned`.
+kind: |
+  `kind()`: `issue`, `pull request`, `comment`, `reaction`, `artifact`, `repository`, `collaborator` or `label`.
+id: |
+  `id()`: the record key; empty for a repository or a collaborator.
+name: |
+  `name()`: the repository or the collaborator, when there is no record key.
+repo: |
+  `repo()`: the repository, as OWNER/NAME.
+uri: |
+  `uri()`: the AT URI of the record.
+url: |
+  `url()`: the web link; empty after a delete.
+cid: |
+  `cid()`: the CID of the record.
+branch: |
+  `branch()`: the target branch of a merged pull request.
+attestation: |
+  `attestation()`: the attestation of the record on your PDS, as an [Attestation](tangled://template-method-attestation/state).
+len: |
+  `len()`: number of characters of the rendered text.
+contains: |
+  `contains(needle)`: substring test of the rendered text; also takes `glob:".."`, `regex:".."`, `exact:".."`.
+starts_with: |
+  `starts_with(prefix)`: prefix test.
+ends_with: |
+  `ends_with(suffix)`: suffix test.
+first_line: |
+  `first_line()`: the text up to the first newline.
+lines: |
+  `lines()`: a [List<String>](tangled://template-method-list/len) of lines.
+upper: |
+  `upper()`: upper case.
+lower: |
+  `lower()`: lower case.
+capitalize: |
+  `capitalize()`: the first letter in upper case.
+trim: |
+  `trim()`: without leading and trailing whitespace.
+substr: |
+  `substr(start, [end])`: characters from start to end; negative counts from the end.
+replace: |
+  `replace(from, to)`: replaces every occurrence of `from`.

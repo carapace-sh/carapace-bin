@@ -1,0 +1,10 @@
+background: |
+  `background(color, content)`: sets a hex background color; the text turns black or white to stay readable.
+color: |
+  `color(color, content)`: colors the content with a hex color such as `#a855f7`.
+markdown: |
+  `markdown(content)`: renders Markdown text with `md` color labels such as `md heading`, `md code` and `md link`.
+markdown_inline: |
+  `markdown_inline(content)`: renders code, bold, italic and strikethrough in one line of Markdown, and keeps the rest as written.
+row: |
+  `row(cell...)`: one table row; consecutive rows are aligned into columns, and the first column is never cut.

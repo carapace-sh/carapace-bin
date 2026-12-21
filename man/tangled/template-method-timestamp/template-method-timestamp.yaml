@@ -1,0 +1,8 @@
+ago: |
+  `ago()`: relative time, such as `3 days ago`.
+date: |
+  `date()`: local date as YYYY-MM-DD.
+format: |
+  `format(format)`: local time in strftime format, such as `"%Y-%m-%d %H:%M"`.
+unix: |
+  `unix()`: seconds since 1970.

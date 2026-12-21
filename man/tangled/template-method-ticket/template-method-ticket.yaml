@@ -1,0 +1,56 @@
+id: |
+  `id()`: the ticket's id, its record key, as an [Id](tangled://template-method-id/key).
+title: |
+  `title()`: the title.
+body: |
+  `body()`: the description.
+state: |
+  `state()`: open or closed, as a [State](tangled://template-method-state/name).
+author: |
+  `author()`: the author, as an [Account](tangled://template-method-account/name).
+labels: |
+  `labels()`: applied labels, as a [List](tangled://template-method-list/len) of [Label](tangled://template-method-label/name) objects.
+assignees: |
+  `assignees()`: assigned accounts, as a [List](tangled://template-method-list/len) of [Account](tangled://template-method-account/name) objects.
+created: |
+  `created()`: when it was opened, as a [Timestamp](tangled://template-method-timestamp/ago).
+comments: |
+  `comments()`: the comments, fetched only when used.
+url: |
+  `url()`: link on the web.
+kind: |
+  `kind()`: `issue` or `pull request`.
+is_pull: |
+  `is_pull()`: true for pull requests.
+target_branch: |
+  `target_branch()`: the target branch of a pull request.
+source_branch: |
+  `source_branch()`: the source branch of a pull request; OWNER/NAME:BRANCH for a fork.
+repo: |
+  `repo()`: OWNER/NAME of the repository.
+at_uri: |
+  `at_uri()`: the AT URI of the record.
+len: |
+  `len()`: number of characters of the rendered text.
+contains: |
+  `contains(needle)`: substring test of the rendered text; also takes `glob:".."`, `regex:".."`, `exact:".."`.
+starts_with: |
+  `starts_with(prefix)`: prefix test.
+ends_with: |
+  `ends_with(suffix)`: suffix test.
+first_line: |
+  `first_line()`: the text up to the first newline.
+lines: |
+  `lines()`: a [List<String>](tangled://template-method-list/len) of lines.
+upper: |
+  `upper()`: upper case.
+lower: |
+  `lower()`: lower case.
+capitalize: |
+  `capitalize()`: the first letter in upper case.
+trim: |
+  `trim()`: without leading and trailing whitespace.
+substr: |
+  `substr(start, [end])`: characters from start to end; negative counts from the end.
+replace: |
+  `replace(from, to)`: replaces every occurrence of `from`.

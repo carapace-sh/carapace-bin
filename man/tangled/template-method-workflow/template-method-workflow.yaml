@@ -1,0 +1,38 @@
+name: |
+  `name()`: the name of the workflow, such as build.yml.
+status: |
+  `status()`: the status of the workflow, as a [Status](tangled://template-method-status/name).
+duration: |
+  `duration()`: the run time, such as 1m 39s; empty until finished.
+duration_secs: |
+  `duration_secs()`: the duration in seconds.
+error: |
+  `error()`: the failure reason from the spindle, or empty.
+path: |
+  `path()`: the workflow file.
+url: |
+  `url()`: link on the web.
+len: |
+  `len()`: number of characters of the rendered text.
+contains: |
+  `contains(needle)`: substring test of the rendered text; also takes `glob:".."`, `regex:".."`, `exact:".."`.
+starts_with: |
+  `starts_with(prefix)`: prefix test.
+ends_with: |
+  `ends_with(suffix)`: suffix test.
+first_line: |
+  `first_line()`: the text up to the first newline.
+lines: |
+  `lines()`: a [List<String>](tangled://template-method-list/len) of lines.
+upper: |
+  `upper()`: upper case.
+lower: |
+  `lower()`: lower case.
+capitalize: |
+  `capitalize()`: the first letter in upper case.
+trim: |
+  `trim()`: without leading and trailing whitespace.
+substr: |
+  `substr(start, [end])`: characters from start to end; negative counts from the end.
+replace: |
+  `replace(from, to)`: replaces every occurrence of `from`.

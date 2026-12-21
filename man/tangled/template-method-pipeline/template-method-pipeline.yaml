@@ -1,0 +1,50 @@
+id: |
+  `id()`: the pipeline id.
+status: |
+  `status()`: the status of the whole pipeline, from its workflows, as a [Status](tangled://template-method-status/name).
+passed: |
+  `passed()`: the number of successful workflows.
+total: |
+  `total()`: the number of workflows.
+commit: |
+  `commit()`: the commit it runs on, as a [CommitId](tangled://template-method-commitid/short); its shortest prefix is unique among the pipelines shown.
+trigger: |
+  `trigger()`: `push`, `pull request`, `manual`, `schedule` or `unknown`.
+ref: |
+  `ref()`: the branch or tag; for a pull request, the target branch.
+source: |
+  `source()`: the branch a pull request comes from; OWNER/NAME:BRANCH for a fork.
+created: |
+  `created()`: the creation time, as a [Timestamp](tangled://template-method-timestamp/ago).
+source_repo: |
+  `source_repo()`: the source repository of the commit, for a fork.
+workflows: |
+  `workflows()`: the workflows of the pipeline, as a [List](tangled://template-method-list/len) of [Workflow](tangled://template-method-workflow/name) objects.
+url: |
+  `url()`: link on the web.
+repo: |
+  `repo()`: OWNER/NAME of the repository.
+len: |
+  `len()`: number of characters of the rendered text.
+contains: |
+  `contains(needle)`: substring test of the rendered text; also takes `glob:".."`, `regex:".."`, `exact:".."`.
+starts_with: |
+  `starts_with(prefix)`: prefix test.
+ends_with: |
+  `ends_with(suffix)`: suffix test.
+first_line: |
+  `first_line()`: the text up to the first newline.
+lines: |
+  `lines()`: a [List<String>](tangled://template-method-list/len) of lines.
+upper: |
+  `upper()`: upper case.
+lower: |
+  `lower()`: lower case.
+capitalize: |
+  `capitalize()`: the first letter in upper case.
+trim: |
+  `trim()`: without leading and trailing whitespace.
+substr: |
+  `substr(start, [end])`: characters from start to end; negative counts from the end.
+replace: |
+  `replace(from, to)`: replaces every occurrence of `from`.

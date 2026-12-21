@@ -1,0 +1,52 @@
+name: |
+  `name()`: the name of the repository.
+owner: |
+  `owner()`: the owner account, as an [Account](tangled://template-method-account/name).
+did: |
+  `did()`: the repository's did.
+knot: |
+  `knot()`: the host knot.
+description: |
+  `description()`: the description.
+website: |
+  `website()`: its website, or empty.
+spindle: |
+  `spindle()`: the DID of the CI spindle.
+topics: |
+  `topics()`: its topics, as a [List](tangled://template-method-list/len) of strings.
+default_branch: |
+  `default_branch()`: the default branch.
+object_format: |
+  `object_format()`: sha1 or sha256, or empty before the first push.
+source: |
+  `source()`: the DID or URL of the fork or import source.
+contribution_policy: |
+  `contribution_policy()`: who can open issues and pull requests.
+url: |
+  `url()`: link on the web.
+at_uri: |
+  `at_uri()`: the AT URI of its manifest.
+len: |
+  `len()`: number of characters of the rendered text.
+contains: |
+  `contains(needle)`: substring test of the rendered text; also takes `glob:".."`, `regex:".."`, `exact:".."`.
+starts_with: |
+  `starts_with(prefix)`: prefix test.
+ends_with: |
+  `ends_with(suffix)`: suffix test.
+first_line: |
+  `first_line()`: the text up to the first newline.
+lines: |
+  `lines()`: a [List<String>](tangled://template-method-list/len) of lines.
+upper: |
+  `upper()`: upper case.
+lower: |
+  `lower()`: lower case.
+capitalize: |
+  `capitalize()`: the first letter in upper case.
+trim: |
+  `trim()`: without leading and trailing whitespace.
+substr: |
+  `substr(start, [end])`: characters from start to end; negative counts from the end.
+replace: |
+  `replace(from, to)`: replaces every occurrence of `from`.

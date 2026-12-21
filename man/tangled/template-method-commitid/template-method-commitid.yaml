@@ -1,0 +1,7 @@
+normal_hex: |
+  `normal_hex()`: the full hash, in hex; a CommitId shows this by default.
+short: |
+  `short([len])`: the first len characters, 12 by default.
+shortest: |
+  `shortest([min_len])`: the shortest prefix that is unique among the ids shown, padded to min_len, as a
+  [ShortestIdPrefix](tangled://template-method-shortestidprefix/prefix).

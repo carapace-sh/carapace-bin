@@ -1,0 +1,4 @@
+self: |
+  `self`: the current context object, listed by `tangled config templates`.
+
+  All zero-arg methods of the context type are also available as top-level keywords (e.g. `title` is equivalent to `self.title()`).
