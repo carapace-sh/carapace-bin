@@ -27,7 +27,7 @@ func init() {
 	carapace.Gen(pull_resubmitCmd).FlagCompletion(carapace.ActionMap{
 		"base":          git.ActionRefs(git.RefOption{LocalBranches: true, RemoteBranches: true, Heads: true, Tags: true}),
 		"head":          git.ActionRefs(git.RefOption{LocalBranches: true, RemoteBranches: true, Heads: true, Tags: true}),
-		"source-branch": git.ActionLocalBranches(),
+		"source-branch": tangled.ActionBranches(),
 	})
 
 	carapace.Gen(pull_resubmitCmd).PositionalCompletion(

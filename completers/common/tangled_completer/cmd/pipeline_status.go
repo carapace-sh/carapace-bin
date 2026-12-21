@@ -2,7 +2,6 @@ package cmd
 
 import (
 	"github.com/carapace-sh/carapace"
-	"github.com/carapace-sh/carapace-bin/pkg/actions/tools/git"
 	tangled "github.com/carapace-sh/carapace-bin/pkg/actions/tools/tangled"
 	"github.com/spf13/cobra"
 )
@@ -23,7 +22,7 @@ func init() {
 	pipeline_statusCmd.Flags().BoolP("version", "V", false, "Print version")
 
 	carapace.Gen(pipeline_statusCmd).FlagCompletion(carapace.ActionMap{
-		"branch": git.ActionRefs(git.RefOption{LocalBranches: true, RemoteBranches: true, Heads: true}),
+		"branch": tangled.ActionBranches(),
 	})
 
 	carapace.Gen(pipeline_statusCmd).FlagCompletion(carapace.ActionMap{
