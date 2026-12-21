@@ -62,7 +62,9 @@ func actionTemplateKeywords(self string) carapace.Action {
 		for name, ret := range keywords {
 			vals = append(vals, name, ret)
 		}
-		return carapace.ActionValuesDescribed(vals...).Tag(strings.ToLower(self) + " keywords")
+		return carapace.ActionValuesDescribed(vals...).
+			Uid("tangled", "template-method-"+strings.ToLower(self)).
+			Tag(strings.ToLower(self) + " keywords")
 	})
 }
 
@@ -87,10 +89,14 @@ func actionTemplateMethods(typeName string) carapace.Action {
 		}
 		batch := carapace.Batch()
 		if len(noArgs) > 0 {
-			batch = append(batch, carapace.ActionValuesDescribed(noArgs...).Suffix("()"))
+			batch = append(batch, carapace.ActionValuesDescribed(noArgs...).
+				Uid("tangled", "template-method-"+strings.ToLower(typeName), "args", "false").
+				Suffix("()"))
 		}
 		if len(withArgs) > 0 {
-			batch = append(batch, carapace.ActionValuesDescribed(withArgs...).Suffix("("))
+			batch = append(batch, carapace.ActionValuesDescribed(withArgs...).
+				Uid("tangled", "template-method-"+strings.ToLower(typeName), "args", "true").
+				Suffix("("))
 		}
 		return batch.ToA().NoSpace().Tag(strings.ToLower(typeName) + " methods")
 	})
@@ -102,7 +108,8 @@ func actionTemplateExpression(self string) carapace.Action {
 	return carapace.Batch(
 		actionTemplateFunctions(),
 		actionTemplateKeywords(self),
-		carapace.ActionValuesDescribed("self", "Current context object ("+self+")"),
+		carapace.ActionValuesDescribed("self", "Current context object ("+self+")").
+			Uid("tangled", "template-keyword", "name", "self"),
 	).ToA().NoSpace()
 }
 

@@ -1,0 +1,18 @@
+len: |
+  `len()`: number of items.
+first: |
+  `first()`: the first item.
+take: |
+  `take(n)`: the first n items.
+skip: |
+  `skip(n)`: all items after the first n.
+join: |
+  `join(separator)`: renders the items with a separator.
+map: |
+  `map(|item| ...)`: a list of the lambda's results.
+filter: |
+  `filter(|item| ...)`: the items for which the lambda is true.
+any: |
+  `any(|item| ...)`: true if the lambda is true for some item.
+all: |
+  `all(|item| ...)`: true if the lambda is true for every item.

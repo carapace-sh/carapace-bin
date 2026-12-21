@@ -1,0 +1,8 @@
+prefix: |
+  `prefix()`: the unique part; prints with the label `prefix`.
+rest: |
+  `rest()`: the characters after the prefix; prints with the label `rest`.
+upper: |
+  `upper()`: the same prefix in upper case.
+lower: |
+  `lower()`: the same prefix in lower case.
