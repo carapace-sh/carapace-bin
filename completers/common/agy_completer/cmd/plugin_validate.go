@@ -13,9 +13,13 @@ var pluginValidateCmd = &cobra.Command{
 
 func init() {
 	carapace.Gen(pluginValidateCmd).Standalone()
+
+	pluginValidateCmd.Flags().Bool("json", false, "Print the report as JSON")
+	pluginValidateCmd.Flags().Bool("strict", false, "Also fail on warnings")
+
 	pluginCmd.AddCommand(pluginValidateCmd)
 
 	carapace.Gen(pluginValidateCmd).PositionalCompletion(
-		carapace.ActionDirectories(),
+		carapace.ActionFiles(".zip", ".json"),
 	)
 }
