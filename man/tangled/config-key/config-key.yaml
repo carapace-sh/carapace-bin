@@ -55,3 +55,294 @@ write.on-attest-failure: |
   What to do when the attestation record can't be written to your PDS: `rollback` (default,
   undo the write on the knot), `keep` (keep the write without an attestation), or `defer`
   (keep the write and queue the attestation for `tangled util attestation flush`).
+
+colors.chip.bg: |
+  Background color of a chip, the padded text rendered by the `chip` template alias.
+
+colors.chip.fg: |
+  Text color of a chip, the padded text rendered by the `chip` template alias.
+
+colors."diff added": |
+  Color of the lines a diff adds, shown by `pull view` and other diff output.
+
+colors."diff header".bold: |
+  Whether the header of a diff prints bold.
+
+colors."diff hunk": |
+  Color of the `@@` hunk headers of a diff.
+
+colors."diff removed": |
+  Color of the lines a diff removes, shown by `pull view` and other diff output.
+
+colors."error heading": |
+  Color of the heading of error messages.
+
+colors.heading.bold: |
+  Whether headings print bold; the `heading` template alias wraps content in this label.
+
+colors."hint heading": |
+  Color of the heading of hints.
+
+colors.id: |
+  Color of rendered ticket and pipeline ids.
+
+colors."md code": |
+  Color of inline code spans in Markdown bodies.
+
+colors."md codeblock".bg: |
+  Background color of fenced code blocks in Markdown bodies.
+
+colors."md emph".italic: |
+  Whether emphasized (`*text*`) Markdown prints italic.
+
+colors."md footnote": |
+  Color of footnote references in Markdown bodies.
+
+colors."md html".dim: |
+  Whether inline HTML in Markdown bodies prints dimmed.
+
+colors."md image": |
+  Color of image descriptions in Markdown bodies.
+
+colors."md link".fg: |
+  Text color of rendered Markdown links.
+
+colors."md link".underline: |
+  Whether the text of rendered Markdown links is underlined.
+
+colors."md quote".italic: |
+  Whether block quotes in Markdown bodies print italic.
+
+colors."md strike".strikethrough: |
+  Whether struck-through (`~~text~~`) Markdown prints with a line through it.
+
+colors."md strong".bold: |
+  Whether bold (`**text**`) Markdown prints bold.
+
+colors."md task done": |
+  Color of checked task list items in Markdown bodies.
+
+colors."md url".dim: |
+  Whether the destination printed after a rendered Markdown link is dimmed.
+
+colors.prefix.bold: |
+  Whether the unique prefix of commit ids shown in lists prints bold.
+
+colors.prefix.fg: |
+  Color of the unique prefix of commit ids shown in lists; `id.substr(shortest())` prints
+  this prefix with the `prefix` label and the rest with the `rest` label.
+
+colors.punct.dim: |
+  Whether punctuation such as the `·` separators in templates prints dimmed; the `dim`
+  template alias wraps content in this label.
+
+colors.rest: |
+  Color of the characters after the unique prefix of a commit id shown in lists.
+
+colors."state closed": |
+  Color of the `closed` ticket state.
+
+colors."state open": |
+  Color of the `open` ticket state.
+
+colors."status blocked": |
+  Color of the `blocked` workflow or pipeline status.
+
+colors."status cancelled".dim: |
+  Whether the `cancelled` workflow or pipeline status prints dimmed.
+
+colors."status failed": |
+  Color of the `failed` workflow or pipeline status.
+
+colors."status pending".dim: |
+  Whether the `pending` workflow or pipeline status prints dimmed.
+
+colors."status running": |
+  Color of the `running` workflow or pipeline status.
+
+colors."status success": |
+  Color of the `success` workflow or pipeline status.
+
+colors."status timeout": |
+  Color of the `timeout` workflow or pipeline status.
+
+colors."warning heading": |
+  Color of the heading of warning messages.
+
+template-aliases."chip(text)": |
+  `chip(text)`: renders ` text ` padded with spaces, in the `chip` color label. Default:
+  `label("chip", " " ++ text ++ " ")`.
+
+template-aliases."dim(content)": |
+  `dim(content)`: renders the content in the `punct` color label, dimmed by default.
+  Default: `label("punct", content)`.
+
+template-aliases."field(name, value)": |
+  `field(name, value)`: renders a `name value` row, aligned with other rows, with the name
+  dimmed. Default: `row(dim(name), value)`.
+
+template-aliases."heading(content)": |
+  `heading(content)`: renders the content in the `heading` color label, bold by default.
+  Default: `label("heading", content)`.
+
+template-aliases."link(url)": |
+  `link(url)`: turns a URL into a terminal hyperlink pointing at itself. Default:
+  `hyperlink(url, url)`.
+
+templates.default.account: |
+  How an account renders wherever one appears, such as the author of a ticket. The fields
+  available in each of the `templates.default.*` templates are listed by
+  `tangled config templates`.
+
+templates.default.artifact_list: |
+  One row of `artifact list` in the default output; `self` is an artifact.
+
+templates.default.auth_status: |
+  One row of `auth status` in the default output; `self` is a logged-in account.
+
+templates.default.changed: |
+  The output of a change command, such as `issue close`; `self` is the write result.
+
+templates.default.collaborator_list: |
+  One row of `repo collaborator list` in the default output; `self` is a collaborator.
+
+templates.default.comment: |
+  A comment shown by `issue view --comments` and `pull view --comments`; `self` is the comment.
+
+templates.default.comment_view: |
+  The output of `comment view`; `self` is the comment.
+
+templates.default.created: |
+  The output of a create command, such as `issue create`; `self` is the write result.
+
+templates.default.deleted: |
+  The output of a delete command, such as `issue delete`; `self` is the write result.
+
+templates.default.editor_comment: |
+  The text prefilled in the editor when creating, editing or replying to a comment; `self` is the draft.
+
+templates.default.editor_ticket: |
+  The text prefilled in the editor when creating or editing an issue or a pull request; `self` is the draft.
+
+templates.default.id: |
+  A ticket id, such as `#42`; `self` is the id.
+
+templates.default.label: |
+  A label wherever one renders on a ticket; `self` is the label.
+
+templates.default.label_list: |
+  One row of `label list` in the default output; `self` is a label.
+
+templates.default.markdown: |
+  How a Markdown body, such as a ticket description, renders in the default output.
+
+templates.default.markdown_inline: |
+  How one line of Markdown, such as a ticket title, renders in the default output.
+
+templates.default.pipeline_list: |
+  One row of `pipeline list` in the default output; `self` is a pipeline.
+
+templates.default.pipeline_view: |
+  The output of `pipeline view`; `self` is the pipeline.
+
+templates.default.repo_view: |
+  The output of `repo view`; `self` is the repository.
+
+templates.default.secret_list: |
+  One row of `secret list` in the default output; `self` is a secret.
+
+templates.default.state: |
+  A ticket state, such as `open` or `merged`; `self` is the state.
+
+templates.default.status: |
+  A workflow or pipeline status; `self` is the status.
+
+templates.default.ticket_list: |
+  One row of `issue list` and `pull list` in the default output; `self` is the ticket.
+
+templates.default.ticket_view: |
+  The output of `issue view` and `pull view`; `self` is the ticket.
+
+templates.default.timestamp: |
+  A rendered time, such as when a ticket was created; `self` is the timestamp.
+
+templates.markdown.artifact_list: |
+  The artifact list rows in markdown output (`--template markdown`).
+
+templates.markdown.artifact_list_header: |
+  The header printed above the artifact list in markdown output.
+
+templates.markdown.auth_status: |
+  The `auth status` rows in markdown output.
+
+templates.markdown.auth_status_header: |
+  The header printed above `auth status` in markdown output.
+
+templates.markdown.collaborator_list: |
+  The collaborator list rows in markdown output.
+
+templates.markdown.collaborator_list_header: |
+  The header printed above the collaborator list in markdown output.
+
+templates.markdown.color: |
+  Whether label colors are included in markdown output.
+
+templates.markdown.comment: |
+  How comments render in markdown output.
+
+templates.markdown.comment_view: |
+  How the output of `comment view` renders in markdown output.
+
+templates.markdown.id: |
+  How a ticket id renders in markdown output. Default: `"#" ++ self`.
+
+templates.markdown.label: |
+  How a label renders in markdown output.
+
+templates.markdown.label_list: |
+  The label list rows in markdown output.
+
+templates.markdown.label_list_header: |
+  The header printed above the label list in markdown output.
+
+templates.markdown.markdown: |
+  How a Markdown body renders in markdown output. Default: as written (`self`).
+
+templates.markdown.markdown_inline: |
+  How one line of Markdown, such as a ticket title, renders in markdown output. Default: as written (`self`).
+
+templates.markdown.pipeline_list: |
+  The pipeline list rows in markdown output.
+
+templates.markdown.pipeline_list_header: |
+  The header printed above the pipeline list in markdown output.
+
+templates.markdown.pipeline_view: |
+  How the output of `pipeline view` renders in markdown output.
+
+templates.markdown.repo_view: |
+  How the output of `repo view` renders in markdown output.
+
+templates.markdown.secret_list: |
+  The secret list rows in markdown output.
+
+templates.markdown.secret_list_header: |
+  The header printed above the secret list in markdown output.
+
+templates.markdown.state: |
+  How a ticket state renders in markdown output. Default: the state name.
+
+templates.markdown.status: |
+  How a workflow or pipeline status renders in markdown output.
+
+templates.markdown.ticket_list: |
+  The `issue list` and `pull list` rows in markdown output.
+
+templates.markdown.ticket_list_header: |
+  The header printed above a ticket list in markdown output.
+
+templates.markdown.ticket_view: |
+  How the output of `issue view` and `pull view` renders in markdown output.
+
+templates.markdown.timestamp: |
+  How a time renders in markdown output. Default: `%Y-%m-%d %H:%M`.

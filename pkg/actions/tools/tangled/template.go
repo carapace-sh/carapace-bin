@@ -107,6 +107,8 @@ func ActionConfig() carapace.Action {
 					"white", style.White,
 					"yellow", style.Yellow,
 				)
+			case strings.HasPrefix(key, "template-aliases."), strings.HasPrefix(key, "templates."):
+				return actionTemplateConfigValue(key)
 			default:
 				return carapace.ActionValues()
 			}
