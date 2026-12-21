@@ -178,3 +178,64 @@ func ActionLoginTemplates() carapace.Action { return actionTemplates("Login") }
 
 // ActionWriteTemplates completes Write template expressions.
 func ActionWriteTemplates() carapace.Action { return actionTemplates("Write") }
+
+// templateConfigViews maps the view name of templates.default.* and
+// templates.markdown.* config keys to the type of the template's `self`.
+var templateConfigViews = map[string]string{
+	"account":           "Account",
+	"artifact_list":     "Artifact",
+	"auth_status":       "Login",
+	"changed":           "Write",
+	"collaborator_list": "Collaborator",
+	"comment":           "Comment",
+	"comment_view":      "Comment",
+	"created":           "Write",
+	"deleted":           "Write",
+	"editor_comment":    "Draft",
+	"editor_ticket":     "Draft",
+	"id":                "Id",
+	"label":             "Label",
+	"label_list":        "Label",
+	"markdown":          "Markdown",
+	"markdown_inline":   "InlineMarkdown",
+	"pipeline_list":     "Pipeline",
+	"pipeline_view":     "Pipeline",
+	"repo_view":         "Repo",
+	"secret_list":       "Secret",
+	"state":             "State",
+	"status":            "Status",
+	"ticket_list":       "Ticket",
+	"ticket_view":       "Ticket",
+	"timestamp":         "Timestamp",
+}
+
+// actionTemplateConfigValue completes the value of a template config key,
+// such as templates.default.ticket_list or template-aliases."dim(content)":
+// a template expression for the view's `self` type, merged with the
+// configured template names. Markdown header views take a Listing and
+// `color` a boolean; aliases take arbitrary content.
+func actionTemplateConfigValue(key string) carapace.Action {
+	if view, ok := strings.CutPrefix(key, "templates.default."); ok {
+		if self, ok := templateConfigViews[view]; ok {
+			return actionTemplates(self)
+		}
+		return carapace.ActionValues()
+	}
+	if view, ok := strings.CutPrefix(key, "templates.markdown."); ok {
+		self, ok := templateConfigViews[view]
+		switch {
+		case ok:
+		case view == "color":
+			self = "Boolean"
+		case strings.HasSuffix(view, "_header"):
+			self = "Listing"
+		default:
+			return carapace.ActionValues()
+		}
+		return actionTemplates(self)
+	}
+	if strings.HasPrefix(key, "template-aliases.") {
+		return actionTemplates("Template")
+	}
+	return carapace.ActionValues()
+}
