@@ -2,8 +2,14 @@ package git
 
 import (
 	"github.com/carapace-sh/carapace"
-	"github.com/carapace-sh/carapace-bin/pkg/actions/tools/gh"
 )
+
+// TrailerOwners completes owners of the repository hosts. It is set by
+// an init function of the host packages like gh to avoid an import
+// cycle.
+var TrailerOwners = func() carapace.Action {
+	return carapace.ActionValues()
+}
 
 // ActionTrailers completes trailer key:value pairs
 //
@@ -20,7 +26,7 @@ func ActionTrailers() carapace.Action {
 			).Suffix(":")
 		default:
 			return carapace.Batch(
-				gh.ActionOwners(gh.HostOpts{}), // TODO include email
+				TrailerOwners(), // TODO include email
 				ActionAuthors(),
 			).ToA()
 		}
