@@ -185,6 +185,12 @@ func ActionRepos() carapace.Action {
 	}).Tag("repositories").UidF(Uid("repository")).QueryF(Uid("repository"))
 }
 
+// ActionRepoURLs completes repositories as OWNER/NAME or OWNER/REPO-DID,
+// clone-able via the web app URL
+//
+//	OWNER/NAME (description)
+//	OWNER/DID (name)
+
 // actionRepoOwners completes owners of tangled remotes in this checkout.
 func actionRepoOwners() carapace.Action {
 	return carapace.ActionCallback(func(c carapace.Context) carapace.Action {
@@ -222,6 +228,9 @@ func actionRepoOwnerSearch(prefix string) carapace.Action {
 	})
 }
 
+// actionRepoNames completes repository names of an owner, given as handle
+// or DID. With dids, additionally offers the repository DID as a
+// clone-able alternative to the name.
 // actionRepoNames completes repository names of an owner, given as handle or DID.
 func actionRepoNames(owner string) carapace.Action {
 	return carapace.ActionCallback(func(c carapace.Context) carapace.Action {

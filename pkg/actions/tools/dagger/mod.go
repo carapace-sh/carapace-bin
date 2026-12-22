@@ -12,6 +12,6 @@ import (
 func ActionMods() carapace.Action {
 	return carapace.Batch(
 		carapace.ActionFiles(),
-		git.ActionRepositorySearch(git.SearchOpts{Github: true}),
+		git.ActionRepositorySearch(git.SearchOpts{Hosts: []string{"github.com"}}),
 	).ToA()
 }
