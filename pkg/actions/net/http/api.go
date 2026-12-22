@@ -10,10 +10,10 @@ import (
 	"go.yaml.in/yaml/v3"
 )
 
+// path items may contain non-operation fields (summary, description,
+// parameters, servers, $ref) so the values can't be decoded into a struct.
 type openapi struct {
-	Paths map[string]map[string]struct {
-		Summary string
-	}
+	Paths map[string]map[string]any
 }
 
 type OpenApiPathOpts struct {
@@ -68,7 +68,11 @@ func ActionOpenApiPaths(opts OpenApiPathOpts) carapace.Action {
 		for path, methods := range api.Paths {
 			for _method, details := range methods {
 				if strings.EqualFold(_method, opts.Method) {
-					pathsDescribed = append(pathsDescribed, path, details.Summary)
+					summary := ""
+					if operation, ok := details.(map[string]any); ok {
+						summary, _ = operation["summary"].(string)
+					}
+					pathsDescribed = append(pathsDescribed, path, summary)
 				}
 			}
 		}
