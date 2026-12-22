@@ -44,6 +44,7 @@ func init() {
 	rootCmd.Flags().BoolP("list-languages", "L", false, "Display all supported languages")
 	rootCmd.Flags().Bool("list-themes", false, "Display all supported highlighting themes")
 	rootCmd.Flags().StringSliceP("map-syntax", "m", nil, "Use the specified syntax for files matching the glob pattern")
+	rootCmd.Flags().BoolP("no-paging", "P", false, "Alias for '--paging=never'")
 	rootCmd.Flags().String("nonprintable-notation", "", "Set notation for non-printable characters")
 	rootCmd.Flags().BoolP("number", "n", false, "Show line numbers")
 	rootCmd.Flags().String("pager", "", "Determine which pager to use")
@@ -65,6 +66,7 @@ func init() {
 	rootCmd.Flags().BoolP("version", "V", false, "Print version")
 	rootCmd.Flags().String("wrap", "", "Specify the text-wrapping mode")
 	rootCmd.Flag("diagnostics").Hidden = true
+	rootCmd.Flag("no-paging").Hidden = true
 	rootCmd.Flag("show-nonprintable").Hidden = true
 
 	carapace.Gen(rootCmd).FlagCompletion(carapace.ActionMap{
