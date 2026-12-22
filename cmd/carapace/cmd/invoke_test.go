@@ -42,3 +42,14 @@ func TestInvokePositional(t *testing.T) {
 				Usage("carapace [flags] [COMPLETER] [bash|elvish|fish|nushell|oil|powershell|tcsh|xonsh|zsh]")) // TODO fix usage
 	})
 }
+
+func TestInvokeBatNoPaging(t *testing.T) {
+	sandbox.Package(t, "github.com/carapace-sh/carapace-bin/cmd/carapace")(func(s *sandbox.Sandbox) {
+		s.Files("receipt-example.txt", "text\n")
+		for _, flag := range []string{"--paging=never", "-P", "--no-paging"} {
+			s.Run("bat", "export", "bat", "--style=plain", flag, "receipt-").
+				Expect(carapace.ActionValues("receipt-example.txt").Tag("files").NoSpace('/').
+					Usage("carapace [flags] [COMPLETER] [bash|elvish|fish|nushell|oil|powershell|tcsh|xonsh|zsh]"))
+		}
+	})
+}
