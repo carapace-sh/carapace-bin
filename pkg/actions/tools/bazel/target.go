@@ -12,7 +12,7 @@ import (
 //	//docs:docs
 func ActionTargets() carapace.Action {
 	return carapace.ActionCallback(func(c carapace.Context) carapace.Action {
-		return carapace.ActionExecCommand("bazel", "query", "//...")(func(output []byte) carapace.Action {
+		return carapace.ActionExecCommand("bazel", "--noblock_for_lock", "query", "//...")(func(output []byte) carapace.Action {
 			lines := strings.Split(string(output), "\n")
 			vals := make([]string, 0)
 
