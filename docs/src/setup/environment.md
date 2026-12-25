@@ -23,6 +23,17 @@ Enabled shell builtin groups.
 
 > **experimental**
 
+## CARAPACE_STATE
+
+Shell state items to capture for completion.
+
+- `0` - disabled
+- `1` - enabled (default items)
+- `all` - all supported items
+- comma-separated item list (e.g. `aliases,builtins,functions,jobs,variables`)
+
+> **experimental**
+
 ## CARAPACE_COLOR
 
 Whether to output color (default).

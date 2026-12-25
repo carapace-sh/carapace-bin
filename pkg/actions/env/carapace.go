@@ -35,6 +35,7 @@ func init() {
 				"CARAPACE_EXCLUDES": "internal completers to exclude",
 				"CARAPACE_BRIDGES":  "implicit bridges",
 				"CARAPACE_BUILTINS": "enabled shell builtin groups",
+				"CARAPACE_STATE":    "shell state items to capture",
 			},
 			VariableCompletion: map[string]carapace.Action{
 				// carapace
@@ -86,6 +87,17 @@ func init() {
 					"tcsh", "#412f09",
 					"xonsh", "#a8ffa9",
 					"zsh", "#efda53",
+				).UniqueList(","),
+				"CARAPACE_STATE": carapace.ActionValuesDescribed(
+					"0", "disabled",
+					"1", "enabled (default items)",
+					"aliases", "aliases",
+					"all", "all supported items",
+					"builtins", "builtins",
+					"functions", "functions",
+					"hashdirs", "named directories",
+					"jobs", "jobs",
+					"variables", "variables",
 				).UniqueList(","),
 				"CARAPACE_ZSH_STYLE_LIMIT": carapace.ActionValues(),
 			},

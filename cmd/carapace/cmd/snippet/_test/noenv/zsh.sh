@@ -6,8 +6,8 @@ function _carapace_completer {
   local IFS=$'\n'
   local lines
 
-  declare -x CARAPACE_COMPLINE="${words}"
-  declare -x CARAPACE_SHELL=zsh
+  local -x CARAPACE_COMPLINE="${words}"
+  local -x CARAPACE_SHELL=zsh
 
   # shellcheck disable=SC2086,SC2154,SC2155
   lines="$(echo "${compline}''" | xargs carapace "${command}" zsh 2>/dev/null)"

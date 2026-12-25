@@ -2,20 +2,16 @@ package snippet
 
 import (
 	"fmt"
-	"slices"
 
-	"github.com/carapace-sh/carapace-bin/pkg/env"
 	shlex "github.com/carapace-sh/carapace-shlex/v2"
 	"github.com/carapace-sh/carapace/pkg/state"
 )
 
 func Oil(completers []string) string {
 	builtins, stateEnv := "", ""
-	if slices.Contains(env.Builtins(), "oil") {
-		if fragment := stateSnippet("oil", "  ", state.Aliases, state.Builtins, state.Functions, state.Jobs, state.Variables); fragment != "" {
-			builtins = fragment + "\n"
-			stateEnv = ` CARAPACE_STATE_DIR="${_carapace_state}"`
-		}
+	if fragment := stateSnippet("oil", "  ", state.Aliases, state.Builtins, state.Functions, state.Jobs, state.Variables); fragment != "" {
+		builtins = fragment + "\n"
+		stateEnv = ` CARAPACE_STATE_DIR="${_carapace_state}"`
 	}
 
 	return fmt.Sprintf(`%[1]v%[2]v

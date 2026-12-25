@@ -17,7 +17,7 @@ def _carapace_completer(context):
         """quick fix for partially quoted prefix completion ('prefix',<TAB>)"""
         return s.translate(str.maketrans('', '', '\'"'))
 
-    carapace_env = {'CARAPACE_SHELL': 'xonsh', 'CARAPACE_STATE_DIR': carapace_state}
+    carapace_state = ''
     import os
     carapace_state = os.path.join('/run/user/1000', 'carapace', 'state', '1000', str(os.getpid()))
     try:
@@ -28,6 +28,7 @@ def _carapace_completer(context):
         with open(os.path.join(carapace_state, 'variables'), 'w') as f: f.write('\n'.join(__xonsh__.env.keys()))
     except Exception:
         pass
+    carapace_env = {'CARAPACE_SHELL': 'xonsh', 'CARAPACE_STATE_DIR': carapace_state}
     output, _ = sub_proc_get_output(
         'carapace', context.command, 'xonsh', *[a.value for a in context.args], fix_prefix(context.prefix),
         **carapace_env,

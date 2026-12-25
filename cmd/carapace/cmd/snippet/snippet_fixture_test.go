@@ -35,6 +35,8 @@ func testSnippetFixture(t *testing.T, shell string, file string, content string)
 func snippetFixtures(t *testing.T, env string, builtins func(shell string) string) map[string]string {
 	t.Helper()
 	t.Setenv("CARAPACE_ENV", env)
+	t.Setenv("CARAPACE_STATE_BASE", "/run/user/1000")
+	t.Setenv("CARAPACE_STATE_UID", "1000")
 
 	configDir := filepath.Join(os.TempDir(), "carapace-snippet-fixtures")
 	binDir := filepath.Join(configDir, "carapace", "bin")

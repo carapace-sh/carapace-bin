@@ -2,21 +2,17 @@ package snippet
 
 import (
 	"fmt"
-	"slices"
 	"strings"
 
-	"github.com/carapace-sh/carapace-bin/pkg/env"
 	shlex "github.com/carapace-sh/carapace-shlex/v2"
 	"github.com/carapace-sh/carapace/pkg/state"
 )
 
 func Fish(completers []string) string {
 	builtins, stateEnv := "", ""
-	if slices.Contains(env.Builtins(), "fish") {
-		if fragment := stateSnippet("fish", "  ", state.Aliases, state.Builtins, state.Functions, state.Jobs, state.Variables); fragment != "" {
-			builtins = fragment + "\n"
-			stateEnv = ` CARAPACE_STATE_DIR="$_carapace_state"`
-		}
+	if fragment := stateSnippet("fish", "  ", state.Aliases, state.Builtins, state.Functions, state.Jobs, state.Variables); fragment != "" {
+		builtins = fragment + "\n"
+		stateEnv = ` CARAPACE_STATE_DIR="$_carapace_state"`
 	}
 
 	snippet := `%[1]v%[2]v

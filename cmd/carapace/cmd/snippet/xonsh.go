@@ -2,10 +2,8 @@ package snippet
 
 import (
 	"fmt"
-	"slices"
 	"strings"
 
-	"github.com/carapace-sh/carapace-bin/pkg/env"
 	shlex "github.com/carapace-sh/carapace-shlex/v2"
 	"github.com/carapace-sh/carapace/pkg/state"
 )
@@ -13,12 +11,11 @@ import (
 // Xonsh creates a generic completer (not lazy).
 // Name overlaps with specific `carapace` completer but that shouldn't be an issue.
 func Xonsh(completers []string) string {
-	builtins, carapaceEnv := "", "    carapace_env = {'CARAPACE_SHELL': 'xonsh'}\n"
-	if slices.Contains(env.Builtins(), "xonsh") {
-		if fragment := stateSnippet("xonsh", "    ", state.Aliases, state.Builtins, state.Functions, state.Variables); fragment != "" {
-			builtins = fragment
-			carapaceEnv = "    carapace_env = {'CARAPACE_SHELL': 'xonsh', 'CARAPACE_STATE_DIR': carapace_state}\n"
-		}
+	carapaceEnv := "    carapace_env = {'CARAPACE_SHELL': 'xonsh'}\n"
+	builtins := ""
+	if fragment := stateSnippet("xonsh", "    ", state.Aliases, state.Builtins, state.Functions, state.Variables); fragment != "" {
+		builtins = "    carapace_state = ''\n" + fragment + "    carapace_env = {'CARAPACE_SHELL': 'xonsh', 'CARAPACE_STATE_DIR': carapace_state}\n"
+		carapaceEnv = ""
 	}
 
 	snippet := `from xonsh.completers.completer import add_one_completer

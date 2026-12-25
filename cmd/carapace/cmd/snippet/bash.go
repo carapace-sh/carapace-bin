@@ -2,20 +2,16 @@ package snippet
 
 import (
 	"fmt"
-	"slices"
 
-	"github.com/carapace-sh/carapace-bin/pkg/env"
 	shlex "github.com/carapace-sh/carapace-shlex/v2"
 	"github.com/carapace-sh/carapace/pkg/state"
 )
 
-func bashCompleter(captureBuiltins bool) string {
+func bashCompleter() string {
 	builtins, stateEnv := "", ""
-	if captureBuiltins {
-		if fragment := stateSnippet("bash", "  ", state.Aliases, state.Builtins, state.Functions, state.Jobs, state.Variables); fragment != "" {
-			builtins = fragment + "\n"
-			stateEnv = ` CARAPACE_STATE_DIR="${_carapace_state}"`
-		}
+	if fragment := stateSnippet("bash", "  ", state.Aliases, state.Builtins, state.Functions, state.Jobs, state.Variables); fragment != "" {
+		builtins = fragment + "\n"
+		stateEnv = ` CARAPACE_STATE_DIR="${_carapace_state}"`
 	}
 
 	return fmt.Sprintf(`_carapace_completer() {
@@ -48,11 +44,10 @@ func bashCompleter(captureBuiltins bool) string {
 }
 
 func Bash(completers []string) string {
-	capture := slices.Contains(env.Builtins(), "bash")
 	return fmt.Sprintf(`[[ ${BASH_VERSION:-} == 3.* ]] && { printf 'Error: legacy bash is not supported\n' >&2; return 1; }
 %v%v
 
 %v
 complete -o noquote -F _carapace_completer %v
-`, pathSnippet("bash"), envSnippet("bash"), bashCompleter(capture), shlex.Join(completers, shlex.Bash))
+`, pathSnippet("bash"), envSnippet("bash"), bashCompleter(), shlex.Join(completers, shlex.Bash))
 }

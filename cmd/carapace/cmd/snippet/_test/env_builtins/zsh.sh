@@ -10,8 +10,8 @@ function _carapace_completer {
   local IFS=$'\n'
   local lines
 
-  declare -x CARAPACE_COMPLINE="${words}"
-  declare -x CARAPACE_SHELL=zsh
+  local -x CARAPACE_COMPLINE="${words}"
+  local -x CARAPACE_SHELL=zsh
   local _carapace_state="/run/user/1000/carapace/state/1000/$$"
   if mkdir -m 700 -p "$_carapace_state" 2>/dev/null; then
     hash -d > "$_carapace_state/hashdirs" 2>/dev/null

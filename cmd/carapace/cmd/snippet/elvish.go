@@ -3,9 +3,7 @@ package snippet
 import (
 	"fmt"
 	"runtime"
-	"slices"
 
-	"github.com/carapace-sh/carapace-bin/pkg/env"
 	shlex "github.com/carapace-sh/carapace-shlex/v2"
 	"github.com/carapace-sh/carapace/pkg/state"
 )
@@ -18,12 +16,10 @@ func Elvish(completers []string) string {
 
 	envVars := "[E:CARAPACE_SHELL = 'elvish']"
 	pathImport := ""
-	if slices.Contains(env.Builtins(), "elvish") {
-		if fragment := stateSnippet("elvish", "", state.Builtins); fragment != "" {
-			// the elvish fragment requires "use path", "use runtime" and "use str" at the top level
-			pathImport = "\nuse path\nuse runtime\nuse str\n" + fragment
-			envVars = "[E:CARAPACE_SHELL = 'elvish'] [E:CARAPACE_STATE_DIR = $carapace-state]"
-		}
+	if fragment := stateSnippet("elvish", "", state.Builtins); fragment != "" {
+		// the elvish fragment requires "use path", "use runtime" and "use str" at the top level
+		pathImport = "\nuse path\nuse runtime\nuse str\n" + fragment
+		envVars = "[E:CARAPACE_SHELL = 'elvish'] [E:CARAPACE_STATE_DIR = $carapace-state]"
 	}
 
 	snippet := `%v%v

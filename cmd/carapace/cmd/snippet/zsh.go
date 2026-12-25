@@ -2,20 +2,16 @@ package snippet
 
 import (
 	"fmt"
-	"slices"
 
-	"github.com/carapace-sh/carapace-bin/pkg/env"
 	shlex "github.com/carapace-sh/carapace-shlex/v2"
 	"github.com/carapace-sh/carapace/pkg/state"
 )
 
 func Zsh(completers []string) string {
 	builtins, stateEnv := "", ""
-	if slices.Contains(env.Builtins(), "zsh") {
-		if fragment := stateSnippet("zsh", "  ", state.NamedDirectories, state.Aliases, state.Builtins, state.Functions, state.Jobs, state.Variables); fragment != "" {
-			builtins = fragment + "\n"
-			stateEnv = ` CARAPACE_STATE_DIR="${_carapace_state}"`
-		}
+	if fragment := stateSnippet("zsh", "  ", state.NamedDirectories, state.Aliases, state.Builtins, state.Functions, state.Jobs, state.Variables); fragment != "" {
+		builtins = fragment + "\n"
+		stateEnv = ` CARAPACE_STATE_DIR="${_carapace_state}"`
 	}
 
 	return fmt.Sprintf(`%[1]v%[2]v
@@ -26,8 +22,8 @@ function _carapace_completer {
   local IFS=$'\n'
   local lines
 
-  declare -x CARAPACE_COMPLINE="${words}"
-  declare -x CARAPACE_SHELL=zsh
+  local -x CARAPACE_COMPLINE="${words}"
+  local -x CARAPACE_SHELL=zsh
 %[3]v
   # shellcheck disable=SC2086,SC2154,SC2155
   lines="$(echo "${compline}''" |%[4]v xargs carapace "${command}" zsh 2>/dev/null)"

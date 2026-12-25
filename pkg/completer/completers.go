@@ -70,7 +70,19 @@ func (c Completers) Less(i, j int) bool { // TODO this needs testing (and likely
 		"zsh":        12,
 	}
 
-	switch b := os.Getenv("CARAPACE_SHELL"); b { // TODO public access of env in carapace
+	shell := os.Getenv("CARAPACE_SHELL") // TODO public access of env in carapace
+	if shell == "" {
+		for _, arg := range os.Args[1:] {
+			switch arg {
+			case "bash", "bash-ble", "cmd-clink", "elvish", "fish", "nushell", "oil", "powershell", "tcsh", "xonsh", "zsh":
+				shell = arg
+			}
+			if shell != "" {
+				break
+			}
+		}
+	}
+	switch shell {
 	case "bash",
 		"bash-ble",
 		"elvish",
@@ -81,7 +93,7 @@ func (c Completers) Less(i, j int) bool { // TODO this needs testing (and likely
 		"tcsh",
 		"xonsh",
 		"zsh":
-		groupPriority[b] = -35
+		groupPriority[shell] = -35
 	case "cmd-clink":
 		groupPriority["cmd"] = -35
 	}
