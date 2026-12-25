@@ -2,10 +2,10 @@
 use path
 use runtime
 use str
-var carapace-state = (path:join "/run/user/1000" carapace state 1000 (to-string (num $pid)))
+var carapace-state = (path:join '/run/user/1000' carapace state 1000 (to-string (num $pid)))
 try {
   var carapace-ctx = (runtime:context)
-  mkdir -p -m 700 $carapace-state 2>/dev/null
+  mkdir -p -m 700 $carapace-state
   print (str:join "\n" $carapace-ctx[builtins]) > (path:join $carapace-state builtins)
 } catch { }
 

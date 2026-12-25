@@ -44,11 +44,20 @@ _carapace_completer_ble() {
     compopt -o ble/no-default
     bleopt complete_menu_style=desc
 
-	local command="${COMP_WORDS[0]}"
+    declare -x CARAPACE_SHELL=bash-ble
+    local _carapace_state="/run/user/1000/carapace/state/1000/$$"
+    if mkdir -m 700 -p "$_carapace_state" 2>/dev/null; then
+      compgen -a > "$_carapace_state/aliases"
+      compgen -b > "$_carapace_state/builtins"
+      compgen -A function > "$_carapace_state/functions"
+      jobs 2>/dev/null | while read -r line; do [[ $line =~ \[([0-9]+)\] ]] && echo "%${BASH_REMATCH[1]}"; done > "$_carapace_state/jobs"
+      compgen -v > "$_carapace_state/variables"
+    fi
+    local command="${COMP_WORDS[0]}"
     local compline="${COMP_LINE:0:${COMP_POINT}}"
     local IFS=$'\n'
     local c
-    mapfile -t c < <(echo "$compline" | sed -e "s/ \$/ ''/" -e 's/"/\"/g' | xargs carapace "${command}" bash-ble)
+    mapfile -t c < <(echo "$compline" | sed -e "s/ \$/ ''/" -e 's/"/\"/g' | CARAPACE_STATE_DIR="${_carapace_state}" xargs carapace "${command}" bash-ble)
     [[ "${c[*]}" == "" ]] && c=() # fix for mapfile creating a non-empty array from empty command output
 
     local cand
