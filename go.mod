@@ -19,7 +19,6 @@ require (
 	go.yaml.in/yaml/v3 v3.0.6
 	golang.org/x/mod v0.44.0
 	gopkg.in/ini.v1 v1.68.0
-	gopkg.in/yaml.v3 v3.0.1
 )
 
 require (
@@ -28,6 +27,7 @@ require (
 	github.com/pelletier/go-toml/v2 v2.4.3 // indirect
 	golang.org/x/sys v0.51.0 // indirect
 	gopkg.in/check.v1 v1.0.0-20180628173108-788fd7840127 // indirect
+	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
 
 replace github.com/spf13/pflag => github.com/carapace-sh/carapace-pflag v1.3.0
