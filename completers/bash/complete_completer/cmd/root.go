@@ -3,7 +3,6 @@ package cmd
 import (
 	"github.com/carapace-sh/carapace"
 	shell "github.com/carapace-sh/carapace/pkg/actions/shell"
-	binshell "github.com/carapace-sh/carapace-bin/pkg/actions/shell"
 	"github.com/spf13/cobra"
 )
 
@@ -85,6 +84,6 @@ func init() {
 	})
 
 	carapace.Gen(rootCmd).PositionalAnyCompletion(
-		binshell.ActionExecutables(),
+		shell.ActionExecutables(),
 	)
 }
