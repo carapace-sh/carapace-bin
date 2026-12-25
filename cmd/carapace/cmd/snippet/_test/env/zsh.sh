@@ -30,14 +30,18 @@ function _carapace_completer {
   [ -z "$message" ] || _message -r "${message}"
   [[ "${noprefix}" = "true" ]] && compstate[insert]=menu
 
-  local block tag displays values displaysArr valuesArr
+  local block tag suffix displays values displaysArr valuesArr
   while IFS=$'\002' read -r -d $'\002' block; do
-    IFS=$'\003' read -r -d '' tag displays values <<<"${block}"
+    IFS=$'\003' read -r -d '' tag suffix displays values <<<"${block}"
     # shellcheck disable=SC2034
     IFS=$'\n' read -r -d $'\004' -A displaysArr <<<"${displays}"$'\004'
     IFS=$'\n' read -r -d $'\004' -A valuesArr <<<"${values}"$'\004'
 
-    [[ ${#valuesArr[@]} -gt 1 ]] && _describe -t "${tag}" "${tag}" displaysArr valuesArr -Q -S ''
+    if [[ -z "${suffix}" ]]; then
+      _describe -t "${tag}" "${tag}" displaysArr valuesArr -Q -S ''
+    else
+      _describe -t "${tag}" "${tag}" displaysArr valuesArr -Q -S "${suffix}" -r ' '
+    fi
   done <<<"${data}"
 }
 
