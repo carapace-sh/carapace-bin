@@ -12,6 +12,7 @@ import (
 // invoked command, matching the shell's own behavior.
 func TestActionExecutablesDelegation(t *testing.T) {
 	sandbox.Package(t, "github.com/carapace-sh/carapace-bin/cmd/carapace")(func(s *sandbox.Sandbox) {
+		s.Env("CARAPACE_BUILTINS", "bash") // enable the shell builtin completers, otherwise the registry drops them
 		for _, completer := range []string{"command", "eval", "exec"} {
 			s.Run(completer, "export", completer, "git", "checko").
 				Expect(carapace.Batch(
@@ -35,6 +36,7 @@ func TestActionExecutablesNames(t *testing.T) {
 	sandbox.Package(t, "github.com/carapace-sh/carapace-bin/cmd/carapace")(func(s *sandbox.Sandbox) {
 		s.Files("fileB", "")
 		s.ClearCache()
+		s.Env("CARAPACE_BUILTINS", "bash") // enable the shell builtin completers, otherwise the registry drops them
 
 		ctx := carapace.NewContext()
 		ctx.Dir = s.Dir() // the style depends on file existence within the sandbox
