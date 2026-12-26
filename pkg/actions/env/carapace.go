@@ -89,8 +89,6 @@ func init() {
 					"zsh", "#efda53",
 				).UniqueList(","),
 				"CARAPACE_STATE": carapace.ActionValuesDescribed(
-					"0", "disabled",
-					"1", "enabled (default items)",
 					"aliases", "aliases",
 					"all", "all supported items",
 					"builtins", "builtins",

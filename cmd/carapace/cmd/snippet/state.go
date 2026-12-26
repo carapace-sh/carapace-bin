@@ -9,39 +9,23 @@ import (
 	"github.com/carapace-sh/carapace/pkg/state"
 )
 
-const (
-	stateDisable  = "0"
-	stateEnable   = "1"
-	stateBuiltins = "builtins"
-)
-
 // stateSnippet returns the state directory setup fragment capturing the
 // selected state items, indented to fit the calling snippet template. An empty
-// string is returned when state capture is disabled or the runtime base is
+// string is returned when state capture is not selected or the runtime base is
 // invalid, so the consumer can omit the state block entirely.
 //
-// CARAPACE_STATE controls capture: "0" disables it, "1" enables the
-// shell-specific default, and any other value is forwarded to
-// `state.SetupSelected` as a comma-separated list of item names or "all".
-// When unset, the legacy CARAPACE_BUILTINS setting controls capture.
+// CARAPACE_STATE controls capture through `state.SetupSelected`: unset selects
+// nothing, "all" selects every supported item, and any other value is a
+// comma-separated list of item names. When unset, the legacy CARAPACE_BUILTINS
+// setting still enables the caller's default items.
 func stateSnippet(shell string, indent string, items ...string) string {
-	value := os.Getenv(env.CARAPACE_STATE)
-	switch value {
-	case stateDisable:
-		return ""
-	case "":
+	var fragment string
+	var err error
+	if os.Getenv(env.CARAPACE_STATE) == "" {
 		if !stateEnabledByBuiltins(shell) {
 			return ""
 		}
-		value = stateBuiltins
-	case stateEnable:
-		value = stateBuiltins
-	}
-
-	var fragment string
-	var err error
-	if value == stateBuiltins {
-		fragment, err = state.Setup(shell, items...)
+		fragment, err = state.Setup(shell, items...) // legacy CARAPACE_BUILTINS gate: caller's default items
 	} else {
 		fragment, err = state.SetupSelected(shell)
 	}

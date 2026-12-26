@@ -27,10 +27,10 @@ Enabled shell builtin groups.
 
 Shell state items to capture for completion.
 
-- `0` - disabled
-- `1` - enabled (default items)
 - `all` - all supported items
 - comma-separated item list (e.g. `aliases,builtins,functions,jobs,variables`)
+
+When unset, the deprecated `CARAPACE_BUILTINS` setting still enables the shell specific default items.
 
 > **experimental**
 
