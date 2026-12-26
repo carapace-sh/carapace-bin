@@ -2,7 +2,8 @@ package cmd
 
 import (
 	"github.com/carapace-sh/carapace"
-	"github.com/carapace-sh/carapace-bin/pkg/actions/shell"
+	"github.com/carapace-sh/carapace-bridge/pkg/actions/bridge"
+	shell "github.com/carapace-sh/carapace/pkg/actions/shell"
 	"github.com/spf13/cobra"
 )
 
@@ -24,7 +25,11 @@ func init() {
 	rootCmd.Flags().BoolS("p", "p", false, "use a default value for PATH that is guaranteed to find all of the standard utilities")
 	rootCmd.Flags().BoolS("v", "v", false, "print a single word indicating the command or filename that invokes command")
 
+	carapace.Gen(rootCmd).PositionalCompletion(
+		shell.ActionExecutables(),
+	)
+
 	carapace.Gen(rootCmd).PositionalAnyCompletion(
-		shell.ActionExecutables().FilterArgs(),
+		bridge.ActionCarapaceBin(),
 	)
 }

@@ -6,9 +6,8 @@ function _carapace_completer {
   local IFS=$'\n'
   local lines
 
-  declare -x CARAPACE_COMPLINE="${words}"
-  declare -x CARAPACE_ZSH_HASH_DIRS="$(hash -d)"
-  declare -x CARAPACE_SHELL=zsh
+  local -x CARAPACE_COMPLINE="${words}"
+  local -x CARAPACE_SHELL=zsh
 
   # shellcheck disable=SC2086,SC2154,SC2155
   lines="$(echo "${compline}''" | xargs carapace "${command}" zsh 2>/dev/null)"
@@ -27,14 +26,18 @@ function _carapace_completer {
   [ -z "$message" ] || _message -r "${message}"
   [[ "${noprefix}" = "true" ]] && compstate[insert]=menu
 
-  local block tag displays values displaysArr valuesArr
+  local block tag suffix displays values displaysArr valuesArr
   while IFS=$'\002' read -r -d $'\002' block; do
-    IFS=$'\003' read -r -d '' tag displays values <<<"${block}"
+    IFS=$'\003' read -r -d '' tag suffix displays values <<<"${block}"
     # shellcheck disable=SC2034
     IFS=$'\n' read -r -d $'\004' -A displaysArr <<<"${displays}"$'\004'
     IFS=$'\n' read -r -d $'\004' -A valuesArr <<<"${values}"$'\004'
 
-    [[ ${#valuesArr[@]} -gt 1 ]] && _describe -t "${tag}" "${tag}" displaysArr valuesArr -Q -S ''
+    if [[ -z "${suffix}" ]]; then
+      _describe -t "${tag}" "${tag}" displaysArr valuesArr -Q -S ''
+    else
+      _describe -t "${tag}" "${tag}" displaysArr valuesArr -Q -S "${suffix}" -r ' '
+    fi
   done <<<"${data}"
 }
 

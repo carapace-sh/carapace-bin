@@ -2,24 +2,19 @@ package snippet
 
 import (
 	"fmt"
-	"slices"
 
-	"github.com/carapace-sh/carapace-bin/pkg/env"
 	shlex "github.com/carapace-sh/carapace-shlex/v2"
+	"github.com/carapace-sh/carapace/pkg/state"
 )
 
 func Zsh(completers []string) string {
-	builtins := ""
-	if slices.Contains(env.Builtins(), "zsh") {
-		builtins = `  declare -x CARAPACE_SHELL_ALIASES="${(k)aliases}"
-  declare -x CARAPACE_SHELL_BUILTINS="$(print -roC1 -- ${(k)builtins})"
-  declare -x CARAPACE_SHELL_FUNCTIONS="$(print -l ${(ok)functions})"
-  declare -x CARAPACE_SHELL_JOBS="$(print -l ${${(k)jobtexts}/#/%%%%})"
-  declare -x CARAPACE_SHELL_VARIABLES="$(print -l ${(ok)parameters})"
-`
+	builtins, stateEnv := "", ""
+	if fragment := stateSnippet("zsh", "  ", state.NamedDirectories, state.Aliases, state.Builtins, state.Functions, state.Jobs, state.Variables); fragment != "" {
+		builtins = fragment + "\n"
+		stateEnv = ` CARAPACE_STATE_DIR="${_carapace_state}"`
 	}
 
-	return fmt.Sprintf(`%v%v
+	return fmt.Sprintf(`%[1]v%[2]v
 
 function _carapace_completer {
   local command="$(basename $words[1])"
@@ -27,16 +22,15 @@ function _carapace_completer {
   local IFS=$'\n'
   local lines
 
-  declare -x CARAPACE_COMPLINE="${words}"
-  declare -x CARAPACE_ZSH_HASH_DIRS="$(hash -d)"
-  declare -x CARAPACE_SHELL=zsh
-%v
+  local -x CARAPACE_COMPLINE="${words}"
+  local -x CARAPACE_SHELL=zsh
+%[3]v
   # shellcheck disable=SC2086,SC2154,SC2155
-  lines="$(echo "${compline}''" | xargs carapace "${command}" zsh 2>/dev/null)"
+  lines="$(echo "${compline}''" |%[4]v xargs carapace "${command}" zsh 2>/dev/null)"
   if [ $? -eq 1 ]; then
-    lines="$(echo "${compline}'" | xargs carapace "${command}" zsh 2>/dev/null)"
+    lines="$(echo "${compline}'" |%[4]v xargs carapace "${command}" zsh 2>/dev/null)"
     if [ $? -eq 1 ]; then
-      lines="$(echo "${compline}\"" | xargs carapace "${command}" zsh 2>/dev/null)"
+      lines="$(echo "${compline}\"" |%[4]v xargs carapace "${command}" zsh 2>/dev/null)"
     fi
   fi
 
@@ -48,17 +42,21 @@ function _carapace_completer {
   [ -z "$message" ] || _message -r "${message}"
   [[ "${noprefix}" = "true" ]] && compstate[insert]=menu
 
-  local block tag displays values displaysArr valuesArr
+  local block tag suffix displays values displaysArr valuesArr
   while IFS=$'\002' read -r -d $'\002' block; do
-    IFS=$'\003' read -r -d '' tag displays values <<<"${block}"
+    IFS=$'\003' read -r -d '' tag suffix displays values <<<"${block}"
     # shellcheck disable=SC2034
     IFS=$'\n' read -r -d $'\004' -A displaysArr <<<"${displays}"$'\004'
     IFS=$'\n' read -r -d $'\004' -A valuesArr <<<"${values}"$'\004'
 
-    [[ ${#valuesArr[@]} -gt 1 ]] && _describe -t "${tag}" "${tag}" displaysArr valuesArr -Q -S ''
+    if [[ -z "${suffix}" ]]; then
+      _describe -t "${tag}" "${tag}" displaysArr valuesArr -Q -S ''
+    else
+      _describe -t "${tag}" "${tag}" displaysArr valuesArr -Q -S "${suffix}" -r ' '
+    fi
   done <<<"${data}"
 }
 
-compdef _carapace_completer %v
-`, pathSnippet("zsh"), envSnippet("zsh"), builtins, shlex.Join(completers, shlex.Zsh))
+compdef _carapace_completer %[5]v
+`, pathSnippet("zsh"), envSnippet("zsh"), builtins, stateEnv, shlex.Join(completers, shlex.Zsh))
 }
