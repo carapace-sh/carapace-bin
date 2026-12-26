@@ -16,8 +16,9 @@ import (
 //
 // CARAPACE_STATE controls capture through `state.SetupSelected`: unset selects
 // nothing, "all" selects every supported item, and any other value is a
-// comma-separated list of item names. When unset, the legacy CARAPACE_BUILTINS
-// setting still enables the caller's default items.
+// comma-separated list of item names. When unset, enabling a builtin group
+// through CARAPACE_BUILTINS still captures that shell's state, since builtin
+// completion is what reads it back.
 func stateSnippet(shell string, indent string, items ...string) string {
 	var fragment string
 	var err error
@@ -25,7 +26,7 @@ func stateSnippet(shell string, indent string, items ...string) string {
 		if !stateEnabledByBuiltins(shell) {
 			return ""
 		}
-		fragment, err = state.Setup(shell, items...) // legacy CARAPACE_BUILTINS gate: caller's default items
+		fragment, err = state.Setup(shell, items...) // builtin group enabled: caller's default items
 	} else {
 		fragment, err = state.SetupSelected(shell)
 	}
