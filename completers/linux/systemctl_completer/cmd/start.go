@@ -19,6 +19,6 @@ func init() {
 	rootCmd.AddCommand(startCmd)
 
 	carapace.Gen(startCmd).PositionalAnyCompletion(
-		action.ActionUnits(startCmd).FilterArgs(),
+		action.ActionStartUnits(startCmd).FilterArgs(),
 	)
 }

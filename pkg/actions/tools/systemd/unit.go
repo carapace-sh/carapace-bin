@@ -3,6 +3,7 @@ package systemd
 import (
 	"net/url"
 	"os/user"
+	"path"
 	"strings"
 
 	"github.com/carapace-sh/carapace"
@@ -49,21 +50,14 @@ func ActionUnits(opts UnitOpts) carapace.Action {
 				}
 			}
 			return carapace.ActionStyledValuesDescribed(vals...)
-		}).UidF(func(s string, uc uid.Context) (*url.URL, error) {
-			if !opts.User {
-				return uid.UidF("systemd", "unit")(s, uc)
-			}
-			u, err := user.Current()
-			if err != nil {
-				return nil, err
-			}
-			return uid.UidF("systemd", "unit", "user", u.Username)(s, uc)
-		})
+		}).UidF(unitUID("unit", opts.User))
 	}).Tag("units")
 }
 
 type UnitFileOpts struct {
 	User bool
+	// ForStart completes unit names for activation and skips uninstantiated templates.
+	ForStart bool
 
 	// type
 	Automount bool
@@ -180,6 +174,10 @@ func ActionUnitFiles(opts UnitFileOpts) carapace.Action {
 		if opts.User {
 			args = append(args, "--user")
 		}
+		kind := "unit-file"
+		if opts.ForStart {
+			kind = "unit"
+		}
 		return carapace.ActionExecCommand("systemctl", args...)(func(output []byte) carapace.Action {
 			lines := strings.Split(string(output), "\n")
 
@@ -189,6 +187,12 @@ func ActionUnitFiles(opts UnitFileOpts) carapace.Action {
 					break
 				}
 				fields := strings.Fields(line)
+				if len(fields) < 2 {
+					continue
+				}
+				if opts.ForStart && strings.HasSuffix(strings.TrimSuffix(fields[0], path.Ext(fields[0])), "@") {
+					continue
+				}
 				switch state := fields[1]; state {
 				case "enabled", "alias": // TODO alias correct?
 					vals = append(vals, fields[0], style.Carapace.KeywordPositive)
@@ -199,15 +203,19 @@ func ActionUnitFiles(opts UnitFileOpts) carapace.Action {
 				}
 			}
 			return carapace.ActionStyledValues(vals...)
-		}).UidF(func(s string, uc uid.Context) (*url.URL, error) {
-			if !opts.User {
-				return uid.UidF("systemd", "unit-file")(s, uc)
-			}
-			u, err := user.Current()
-			if err != nil {
-				return nil, err
-			}
-			return uid.UidF("systemd", "unit-file", "user", u.Username)(s, uc)
-		})
+		}).UidF(unitUID(kind, opts.User))
 	}).Tag("unit files")
+}
+
+func unitUID(kind string, userUnit bool) func(string, uid.Context) (*url.URL, error) {
+	if !userUnit {
+		return uid.UidF("systemd", kind)
+	}
+	return func(s string, uc uid.Context) (*url.URL, error) {
+		u, err := user.Current()
+		if err != nil {
+			return nil, err
+		}
+		return uid.UidF("systemd", kind, "user", u.Username)(s, uc)
+	}
 }

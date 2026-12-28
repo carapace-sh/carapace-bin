@@ -37,6 +37,18 @@ func ActionUnits(cmd *cobra.Command) carapace.Action {
 	})
 }
 
+func ActionStartUnits(cmd *cobra.Command) carapace.Action {
+	return carapace.ActionCallback(func(c carapace.Context) carapace.Action {
+		opts := systemd.UnitFileOpts{}.Default()
+		opts.User = userFlag(cmd)
+		opts.ForStart = true
+		return carapace.Batch(
+			systemd.ActionUnitFiles(opts),
+			ActionUnits(cmd),
+		).ToA()
+	})
+}
+
 func ActionUnitFiles(cmd *cobra.Command, enabled bool) carapace.Action {
 	return carapace.ActionCallback(func(c carapace.Context) carapace.Action {
 		opts := systemd.UnitFileOpts{}.Default()
