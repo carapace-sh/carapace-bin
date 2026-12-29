@@ -42,3 +42,12 @@ func TestInvokePositional(t *testing.T) {
 				Usage("carapace [flags] [COMPLETER] [bash|elvish|fish|nushell|oil|powershell|tcsh|xonsh|zsh]")) // TODO fix usage
 	})
 }
+
+func TestInvokeDockerBuild(t *testing.T) {
+	sandbox.Package(t, "github.com/carapace-sh/carapace-bin/cmd/carapace")(func(s *sandbox.Sandbox) {
+		s.Run("docker", "export", "docker", "build", "--build-ar").
+			Expect(carapace.ActionStyledValuesDescribed(
+				"--build-arg", "Set build-time variables", style.Blue,
+			).Tag("longhand flags").NoSpace('.').Usage("build [OPTIONS] PATH | URL | -"))
+	})
+}

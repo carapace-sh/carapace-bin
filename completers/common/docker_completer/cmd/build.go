@@ -20,6 +20,6 @@ func init() {
 	rootCmd.AddCommand(buildCmd)
 
 	carapace.Gen(buildCmd).PositionalAnyCompletion(
-		bridge.ActionCarapaceBin("docker", "buildx", "build"),
+		bridge.ActionCarapaceBin("docker-buildx", "build"),
 	)
 }
