@@ -10,6 +10,12 @@ import (
 
 func testSnippetFixture(t *testing.T, shell string, file string, content string) {
 	t.Helper()
+	if os.Getenv("CARAPACE_UPDATE_SNIPPET_FIXTURES") == "1" {
+		if err := os.WriteFile(file, []byte(content+"\n"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		return
+	}
 	b, err := os.ReadFile(file)
 	if err != nil {
 		t.Fatal("failed to read fixture file")
@@ -29,6 +35,8 @@ func testSnippetFixture(t *testing.T, shell string, file string, content string)
 func snippetFixtures(t *testing.T, env string, builtins func(shell string) string) map[string]string {
 	t.Helper()
 	t.Setenv("CARAPACE_ENV", env)
+	t.Setenv("CARAPACE_STATE_BASE", "/run/user/1000")
+	t.Setenv("CARAPACE_STATE_UID", "1000")
 
 	configDir := filepath.Join(os.TempDir(), "carapace-snippet-fixtures")
 	binDir := filepath.Join(configDir, "carapace", "bin")

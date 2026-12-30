@@ -23,6 +23,17 @@ Enabled shell builtin groups.
 
 > **experimental**
 
+## CARAPACE_STATE
+
+Shell state items to capture for completion.
+
+- `all` - all supported items
+- comma-separated item list (e.g. `aliases,builtins,functions,jobs,variables`)
+
+When unset, enabling a builtin group through `CARAPACE_BUILTINS` still captures that shell's state, since builtin completion is what reads it back.
+
+> **experimental**
+
 ## CARAPACE_COLOR
 
 Whether to output color (default).

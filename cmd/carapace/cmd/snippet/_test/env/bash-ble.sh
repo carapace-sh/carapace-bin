@@ -35,7 +35,8 @@ _carapace_completer_ble() {
     compopt -o ble/no-default
     bleopt complete_menu_style=desc
 
-	local command="${COMP_WORDS[0]}"
+    declare -x CARAPACE_SHELL=bash-ble
+    local command="${COMP_WORDS[0]}"
     local compline="${COMP_LINE:0:${COMP_POINT}}"
     local IFS=$'\n'
     local c

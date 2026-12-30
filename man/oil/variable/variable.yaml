@@ -1,0 +1,42 @@
+CDPATH: |
+  `CDPATH`: Colon separated search path used by the `cd` builtin to resolve relative directories.
+COLUMNS: |
+  `COLUMNS`: Terminal width in characters used when formatting output.
+HOME: |
+  `HOME`: Home directory of the current user.
+IFS: |
+  `IFS`: Characters used to split words during field splitting of unquoted expansions.
+LANG: |
+  `LANG`: Default locale category used when no LC_* variable is set.
+LC_ALL: |
+  `LC_ALL`: Locale category overriding all other LC_* variables and `LANG`.
+LINENO: |
+  `LINENO`: Line number of the currently executing line in a script or function.
+LINES: |
+  `LINES`: Terminal height in characters used when formatting output.
+OLDPWD: |
+  `OLDPWD`: Previous working directory, used by `cd -`.
+OPTARG: |
+  `OPTARG`: Value of the last option argument consumed by the `getopts` builtin.
+OPTIND: |
+  `OPTIND`: Index of the next argument to be processed by the `getopts` builtin.
+PATH: |
+  `PATH`: Colon separated directories searched for external commands.
+PPID: |
+  `PPID`: Process ID of the parent of the shell.
+PS1: |
+  `PS1`: Primary prompt string shown before each interactive command.
+PS2: |
+  `PS2`: Secondary prompt string shown during continued input.
+PS3: |
+  `PS3`: Prompt string shown by the select statement.
+PS4: |
+  `PS4`: Prefix printed before each command in xtrace output.
+PWD: |
+  `PWD`: Absolute path of the current working directory.
+RANDOM: |
+  `RANDOM`: Yields a different pseudorandom integer on each reference.
+REPLY: |
+  `REPLY`: Default variable receiving input from the `read` builtin and the select statement.
+UID: |
+  `UID`: User ID of the current user, read only.

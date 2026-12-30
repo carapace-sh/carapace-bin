@@ -2,32 +2,27 @@ package snippet
 
 import (
 	"fmt"
-	"slices"
 	"strings"
 
-	"github.com/carapace-sh/carapace-bin/pkg/env"
 	shlex "github.com/carapace-sh/carapace-shlex/v2"
+	"github.com/carapace-sh/carapace/pkg/state"
 )
 
 // Xonsh creates a generic completer (not lazy).
 // Name overlaps with specific `carapace` completer but that shouldn't be an issue.
 func Xonsh(completers []string) string {
+	carapaceEnv := "    carapace_env = {'CARAPACE_SHELL': 'xonsh'}\n"
 	builtins := ""
-	if slices.Contains(env.Builtins(), "xonsh") {
-		builtins = `    carapace_env.update({
-        'CARAPACE_SHELL_ALIASES': '\n'.join(__xonsh__.aliases.keys()),
-        'CARAPACE_SHELL_BUILTINS': '\n'.join(vars(__xonsh__.builtins).keys()),
-        'CARAPACE_SHELL_FUNCTIONS': '\n'.join(k for k, v in __xonsh__.ctx.items() if callable(v)),
-        'CARAPACE_SHELL_VARIABLES': '\n'.join(__xonsh__.env.keys()),
-    })
-`
+	if fragment := stateSnippet("xonsh", "    ", state.Aliases, state.Builtins, state.Functions, state.Variables); fragment != "" {
+		builtins = "    carapace_state = ''\n" + fragment + "    carapace_env = {'CARAPACE_SHELL': 'xonsh', 'CARAPACE_STATE_DIR': carapace_state}\n"
+		carapaceEnv = ""
 	}
 
 	snippet := `from xonsh.completers.completer import add_one_completer
 from xonsh.completers.tools import contextual_command_completer
 import os
 
-%v%v
+%[1]v%[2]v
 
 @contextual_command_completer
 def _carapace_completer(context):
@@ -35,15 +30,14 @@ def _carapace_completer(context):
     from json import loads
     from xonsh.completers.tools import sub_proc_get_output, RichCompletion
 
-    if context.command not in [%v]:
+    if context.command not in [%[3]v]:
         return
 
     def fix_prefix(s):
         """quick fix for partially quoted prefix completion ('prefix',<TAB>)"""
         return s.translate(str.maketrans('', '', '\'"'))
 
-    carapace_env = {'CARAPACE_SHELL': 'xonsh'}
-%v    output, _ = sub_proc_get_output(
+%[4]v%[5]v    output, _ = sub_proc_get_output(
         'carapace', context.command, 'xonsh', *[a.value for a in context.args], fix_prefix(context.prefix),
         **carapace_env,
     )
@@ -62,5 +56,5 @@ add_one_completer('carapace', _carapace_completer, 'start')
 	for index, completer := range completers {
 		complete[index] = fmt.Sprintf(`'%v'`, shlex.Escape(completer, shlex.Xonsh))
 	}
-	return fmt.Sprintf(snippet, pathSnippet("xonsh"), envSnippet("xonsh"), strings.Join(complete, ", "), builtins)
+	return fmt.Sprintf(snippet, pathSnippet("xonsh"), envSnippet("xonsh"), strings.Join(complete, ", "), carapaceEnv, builtins)
 }

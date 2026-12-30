@@ -1,0 +1,122 @@
+".": |
+  `` `.` `` runs commands from a script file in the current shell; the same builtin is also spelled `source`.
+":": |
+  `` `:` `` expands its arguments and returns success; commonly used as a no-op or placeholder.
+"[": |
+  `` `[` `` is a synonym for the `test` builtin; the closing `]` argument is required.
+alias: |
+  `alias` defines or lists command aliases that substitute one word for a command string.
+bg: |
+  `bg` resumes a suspended job in the background.
+bind: |
+  `bind` displays or sets Readline key bindings and functions.
+break: |
+  `break` exits the enclosing `for`, `while`, `until`, or `select` loop.
+builtin: |
+  `builtin` runs a shell builtin, bypassing functions and external commands of the same name.
+caller: |
+  `caller` reports the stack frame of the calling subroutine; useful for debugging.
+cd: |
+  `cd` changes the current working directory.
+command: |
+  `command` runs a command bypassing shell functions, or reports how a command name would be resolved.
+compgen: |
+  `compgen` generates the possible completions for a word according to the given options.
+complete: |
+  `complete` specifies how arguments to each command are to be completed.
+compopt: |
+  `compopt` changes completion options for the currently executing completion, or for each named command.
+continue: |
+  `continue` skips to the next iteration of the enclosing loop.
+declare: |
+  `declare` declares variables and sets their attributes; inside a function it also makes them local.
+dirs: |
+  `dirs` displays the directory stack maintained by `pushd` and `popd`.
+disown: |
+  `disown` removes jobs from the job table so they are not sent SIGHUP when the shell exits.
+echo: |
+  `echo` writes its arguments to standard output, separated by spaces and followed by a newline.
+enable: |
+  `enable` enables or disables shell builtins, or loads builtin modules from files.
+eval: |
+  `eval` parses and executes its arguments as shell code in the current shell.
+exec: |
+  `exec` replaces the shell with a command, or applies redirections to the current shell.
+exit: |
+  `exit` terminates the shell with the given status (or the status of the last command).
+export: |
+  `export` marks variables to be passed to the environment of child processes, or lists exported variables.
+"false": |
+  `false` does nothing and returns a failure status.
+fc: |
+  `fc` edits and re-executes commands from the history list.
+fg: |
+  `fg` resumes a job in the foreground.
+getopts: |
+  `getopts` parses positional parameters against a specification of expected options.
+hash: |
+  `hash` remembers the full path of commands to speed up later lookup, or lists remembered paths.
+help: |
+  `help` displays information about shell builtin commands.
+history: |
+  `history` displays or manipulates the command history list.
+jobs: |
+  `jobs` lists active jobs, or reports the status of the given jobs.
+kill: |
+  `kill` sends a signal to processes or jobs, or lists signal names and numbers.
+let: |
+  `let` evaluates arithmetic expressions and returns success if the result is nonzero.
+local: |
+  `local` declares a variable as local to a function and optionally assigns it a value.
+logout: |
+  `logout` exits a login shell.
+mapfile: |
+  `mapfile` (also `readarray`) reads lines from standard input into an indexed array variable.
+popd: |
+  `popd` removes entries from the directory stack and changes to the new top directory.
+printf: |
+  `printf` writes formatted arguments under control of a format string, like the C `printf` function.
+pushd: |
+  `pushd` adds a directory to the directory stack and changes to it.
+pwd: |
+  `pwd` prints the absolute pathname of the current working directory.
+read: |
+  `read` reads a line from standard input (or a file descriptor) into one or more variables.
+readarray: |
+  `readarray` is a synonym for `mapfile`: it reads lines from standard input into an indexed array.
+readonly: |
+  `readonly` marks variables or functions as read-only so they cannot be changed afterwards.
+return: |
+  `return` causes a function or sourced script to stop executing and return the given status.
+set: |
+  `set` sets or unsets shell options and positional parameters, or lists variable names and values.
+shift: |
+  `shift` discards the leading positional parameters so that later ones take their place.
+shopt: |
+  `shopt` toggles variables controlling optional shell behavior.
+source: |
+  `source` executes commands from a script file in the current shell; the same builtin is also spelled `.`.
+suspend: |
+  `suspend` suspends the shell until it receives SIGCONT; a login shell requires the `--force` option.
+test: |
+  `test` evaluates a conditional expression and returns success or failure.
+times: |
+  `times` prints the accumulated user and system times of the shell and its children.
+trap: |
+  `trap` specifies actions to run when signals arrive, when a job exits, or on DEBUG, RETURN, or ERR.
+"true": |
+  `true` does nothing and returns a success status.
+type: |
+  `type` describes how the shell would interpret each given command name.
+typeset: |
+  `typeset` is a synonym for `declare`, provided for ksh compatibility.
+ulimit: |
+  `ulimit` reports or sets resource limits such as file size or number of processes.
+umask: |
+  `umask` shows or sets the file mode creation mask.
+unalias: |
+  `unalias` removes the aliases defined with `alias`.
+unset: |
+  `unset` removes variables or functions.
+wait: |
+  `wait` waits for jobs or child processes to finish and reports their exit statuses.

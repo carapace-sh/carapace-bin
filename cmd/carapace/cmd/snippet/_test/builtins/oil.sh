@@ -2,16 +2,20 @@
 
 _carapace_completer() {
   declare -x CARAPACE_SHELL=oil
-  declare -x CARAPACE_SHELL_ALIASES="$(alias | sed 's/alias //' | sed 's/=.*//')"
-  declare -x CARAPACE_SHELL_BUILTINS="$(compgen -b)"
-  declare -x CARAPACE_SHELL_FUNCTIONS="$(compgen -A function)"
-  declare -x CARAPACE_SHELL_JOBS="$(jobs 2>/dev/null | while read -r line; do [[ $line =~ \[([0-9]+)\] ]] && echo "%%${BASH_REMATCH[1]}"; done)"
-  declare -x CARAPACE_SHELL_VARIABLES="$(compgen -v)"
+  local _carapace_state="/run/user/1000/carapace/state/1000/$$"
+  if mkdir -m 700 -p "$_carapace_state" 2>/dev/null; then
+    alias | sed 's/alias //' | sed 's/=.*//' > "$_carapace_state/aliases"
+    compgen -b > "$_carapace_state/builtins"
+    compgen -A function > "$_carapace_state/functions"
+    jobs 2>/dev/null | while read -r line; do [[ $line =~ \[([0-9]+)\] ]] && echo "%${BASH_REMATCH[1]}"; done > "$_carapace_state/jobs"
+    compgen -v > "$_carapace_state/variables"
+  fi
+
 
   local command="${COMP_WORDS[0]}"
   local compline="${COMP_LINE:0:${COMP_POINT}}"
   local IFS=$'\n'
-  mapfile -t COMPREPLY < <(echo "$compline" | sed -e "s/ \$/ ''/" -e 's/"/\"/g' | xargs carapace "${command}" oil)
+  mapfile -t COMPREPLY < <(echo "$compline" | sed -e "s/ \$/ ''/" -e 's/"/\"/g' | CARAPACE_STATE_DIR="${_carapace_state}" xargs carapace "${command}" oil)
   [[ "${COMPREPLY[@]}" == "" ]] && COMPREPLY=() # fix for mapfile creating a non-empty array from empty command output
   [[ ${COMPREPLY[0]} == *[/=@:.,$'\001'] ]] && compopt -o nospace
   # TODO use mapfile

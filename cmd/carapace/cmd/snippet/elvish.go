@@ -3,10 +3,9 @@ package snippet
 import (
 	"fmt"
 	"runtime"
-	"slices"
 
-	"github.com/carapace-sh/carapace-bin/pkg/env"
 	shlex "github.com/carapace-sh/carapace-shlex/v2"
+	"github.com/carapace-sh/carapace/pkg/state"
 )
 
 func Elvish(completers []string) string {
@@ -16,12 +15,14 @@ func Elvish(completers []string) string {
 	}
 
 	envVars := "[E:CARAPACE_SHELL = 'elvish']"
-	if slices.Contains(env.Builtins(), "elvish") {
-		envVars = "[E:CARAPACE_SHELL = 'elvish'] [E:CARAPACE_SHELL_BUILTINS = (keys $builtin: | to-lines | slurp)]"
+	pathImport := ""
+	if fragment := stateSnippet("elvish", "", state.Builtins); fragment != "" {
+		// the elvish fragment requires "use path", "use runtime" and "use str" at the top level
+		pathImport = "\nuse path\nuse runtime\nuse str\n" + fragment
+		envVars = "[E:CARAPACE_SHELL = 'elvish'] [E:CARAPACE_STATE_DIR = $carapace-state]"
 	}
 
-	snippet := `use builtin
-%v
+	snippet := `%v%v
 
 put %v | each {|c|
     set edit:completion:arg-completer[$c] = {|@arg|
@@ -46,5 +47,5 @@ put %v | each {|c|
 }
 `
 
-	return fmt.Sprintf(snippet, pathSnippet("elvish"), shlex.Join(completers, shlex.Elvish), envVars, windowsSnippet)
+	return fmt.Sprintf(snippet, pathSnippet("elvish"), pathImport, shlex.Join(completers, shlex.Elvish), envVars, windowsSnippet)
 }

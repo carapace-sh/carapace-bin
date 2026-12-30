@@ -1,0 +1,186 @@
+BASH: |
+  `` `$BASH` `` expands to the full pathname used to invoke the current bash instance.
+BASHOPTS: |
+  `BASHOPTS` is a read-only string listing the shell options currently enabled with `shopt`.
+BASHPID: |
+  `BASHPID` expands to the process ID of the current bash process; unlike `$$` it changes in subshells.
+BASH_ALIASES: |
+  `BASH_ALIASES` is an associative array whose members correspond to the internal alias list.
+BASH_ARGC: |
+  `BASH_ARGC` is a read-only array holding the number of parameters in each frame of the bash call stack.
+BASH_ARGV: |
+  `BASH_ARGV` is a read-only array of all parameters in the bash call stack, last one first.
+BASH_ARGV0: |
+  `BASH_ARGV0`, when assigned a value, is substituted for `$0` in parameter expansion.
+BASH_CMDS: |
+  `BASH_CMDS` is an associative array corresponding to the contents of the command hash table.
+BASH_COMMAND: |
+  `BASH_COMMAND` expands to the command currently being executed, or about to be executed, for example inside a trap.
+BASH_ENV: |
+  `BASH_ENV` names a file that non-interactive bash shells execute as startup code.
+BASH_EXECUTION_STRING: |
+  `BASH_EXECUTION_STRING` holds the command string given to a shell started with the `-c` option.
+BASH_LINENO: |
+  `BASH_LINENO` is an array of source line numbers, used together with `BASH_SOURCE` for debugging.
+BASH_LOADABLES_PATH: |
+  `BASH_LOADABLES_PATH` is a colon-separated list of directories searched for loadable builtins given to `enable -f`.
+BASH_MONOSECONDS: |
+  `BASH_MONOSECONDS` expands to seconds from a monotonic clock, useful for measuring intervals unaffected by clock adjustments.
+BASH_REMATCH: |
+  `BASH_REMATCH` is an array of matches from the last `[[ string =~ regex ]]` comparison; element 0 is the whole match.
+BASH_SOURCE: |
+  `BASH_SOURCE` is an array of source file names corresponding to the function names in `FUNCNAME`.
+BASH_SUBSHELL: |
+  `BASH_SUBSHELL` expands to the subshell nesting level; zero at the top level, incremented in each subshell.
+BASH_VERSINFO: |
+  `BASH_VERSINFO` is a read-only array describing the version of the running bash.
+BASH_VERSION: |
+  `BASH_VERSION` expands to a string describing the bash version, for example `5.2.15(1)-release`.
+CDPATH: |
+  `CDPATH` is a colon-separated search path used by `cd` when the target directory is not found from the current directory.
+COLUMNS: |
+  `COLUMNS` holds the terminal width in columns, used for example by `select` to format menus.
+COMPREPLY: |
+  `COMPREPLY` is the array from which a completion function returns the generated possible completions.
+COMP_CWORD: |
+  `COMP_CWORD` is an index into `COMP_WORDS` of the word containing the current cursor position.
+COMP_KEY: |
+  `COMP_KEY` expands to the key, or final key of a key sequence, that invoked the current completion function.
+COMP_LINE: |
+  `COMP_LINE` expands to the current command line while a completion function runs.
+COMP_POINT: |
+  `COMP_POINT` is the index of the cursor position relative to the start of `COMP_LINE`.
+COMP_TYPE: |
+  `COMP_TYPE` expands to an integer describing the type of completion attempted; completion functions may read it.
+COMP_WORDBREAKS: |
+  `COMP_WORDBREAKS` lists the characters the Readline library treats as word breaks during completion.
+COMP_WORDS: |
+  `COMP_WORDS` is an array of the individual words in the current command line, used by programmable completion.
+DIRSTACK: |
+  `DIRSTACK` is an array holding the current contents of the directory stack.
+EDITOR: |
+  `EDITOR` names the default line editor used by the `fc` builtin; conventionally set in the environment.
+EUID: |
+  `EUID` expands to the read-only effective user ID of the current user.
+FCEDIT: |
+  `FCEDIT` gives the default editor for the `fc` builtin.
+FIGNORE: |
+  `FIGNORE` is a colon-separated list of filename suffixes ignored during filename completion.
+FUNCNAME: |
+  `FUNCNAME` is an array of function names in the call stack; it is empty outside any function.
+FUNCNEST: |
+  `FUNCNEST`, when set to a number, limits function nesting depth and aborts deeper recursion.
+GLOBIGNORE: |
+  `GLOBIGNORE` is a colon-separated list of patterns ignored during pathname expansion.
+GROUPS: |
+  `GROUPS` is a read-only array of the group IDs of the current user.
+HISTCMD: |
+  `HISTCMD` expands to the history number of the current command.
+HISTCONTROL: |
+  `HISTCONTROL` controls which commands are saved to the history, for example with `ignorespace` or `erasedups`.
+HISTFILE: |
+  `HISTFILE` names the file where the command history is saved on exit and read at startup.
+HISTFILESIZE: |
+  `HISTFILESIZE` limits the number of lines kept in the history file.
+HISTIGNORE: |
+  `HISTIGNORE` is a colon-separated list of patterns deciding which command lines are saved to the history.
+HISTSIZE: |
+  `HISTSIZE` limits the number of commands remembered in the history list.
+HISTTIMEFORMAT: |
+  `HISTTIMEFORMAT` is a `strftime` format string used to display timestamps for history entries.
+HOME: |
+  `HOME` holds the home directory of the current user; it is the default for `cd` and for `~` expansion.
+HOSTFILE: |
+  `HOSTFILE` names the file bash reads for hostname completion lists.
+HOSTNAME: |
+  `HOSTNAME` expands to the name of the current host.
+HOSTTYPE: |
+  `HOSTTYPE` expands to a string describing the machine type bash is running on.
+IFS: |
+  `IFS` is the Internal Field Separator, used for word splitting after expansion and with `read`.
+IGNOREEOF: |
+  `IGNOREEOF` gives the number of consecutive EOF characters an interactive shell ignores before exiting.
+LANG: |
+  `LANG` determines the locale category for values not specifically set with an `LC_*` variable.
+LC_ALL: |
+  `LC_ALL` overrides the value of `LANG` and of every other `LC_*` locale variable.
+LC_COLLATE: |
+  `LC_COLLATE` determines the collation order used for sorting and pattern matching.
+LC_CTYPE: |
+  `LC_CTYPE` determines the locale used for character classification and case conversion.
+LC_MESSAGES: |
+  `LC_MESSAGES` determines the locale used for message translation.
+LC_NUMERIC: |
+  `LC_NUMERIC` determines the locale used for the decimal point in formatted numbers.
+LC_TIME: |
+  `LC_TIME` determines the locale used for date and time formatting.
+LINENO: |
+  `LINENO` expands to the line number of the currently executing line in the script or function.
+LINES: |
+  `LINES` holds the terminal height in lines, used for example by `select` to display menus.
+LOGNAME: |
+  `LOGNAME` holds the login name of the current user; conventionally set in the environment.
+MAIL: |
+  `MAIL` names the file bash checks for incoming mail at intervals of `MAILCHECK` seconds.
+MAILCHECK: |
+  `MAILCHECK` gives the number of seconds between checks of the files in `MAIL` and `MAILPATH` for new mail.
+MAILPATH: |
+  `MAILPATH` is a colon-separated list of files to check for incoming mail, optionally with a message per file.
+OLDPWD: |
+  `OLDPWD` expands to the previous working directory, set by `cd`; used by `cd -`.
+OPTARG: |
+  `OPTARG` expands to the value of the last option argument processed by `getopts`.
+OPTERR: |
+  `OPTERR`, when set to 1, makes `getopts` report errors about invalid options.
+OPTIND: |
+  `OPTIND` expands to the index of the next positional parameter to be processed by `getopts`.
+OSTYPE: |
+  `OSTYPE` expands to a string describing the operating system bash is running on.
+PAGER: |
+  `PAGER` names the default text pager used by commands such as `man`; conventionally set in the environment.
+PATH: |
+  `PATH` is a colon-separated list of directories searched for commands to execute.
+PIPESTATUS: |
+  `PIPESTATUS` is an array of the exit statuses of the processes in the most recently executed foreground pipeline.
+POSIXLY_CORRECT: |
+  `POSIXLY_CORRECT`, when set, puts bash into POSIX mode and keeps it there while the variable is set.
+PPID: |
+  `PPID` expands to the read-only process ID of the shell's parent.
+PROMPT_COMMAND: |
+  `PROMPT_COMMAND` holds commands executed before each primary prompt is displayed; an array in recent bash versions.
+PS1: |
+  `PS1` is the primary prompt string displayed by interactive shells.
+PS2: |
+  `PS2` is the secondary prompt string, displayed when more input is required.
+PS3: |
+  `PS3` is the prompt string displayed by the `select` command.
+PS4: |
+  `PS4` is the prompt string printed before each command when tracing execution with `set -x`.
+PWD: |
+  `PWD` expands to the current working directory as set by `cd`.
+RANDOM: |
+  `RANDOM` expands to a random integer between 0 and 32767; assigning a value seeds the generator.
+REPLY: |
+  `REPLY` receives the input of `read` when no variable names are given, and the choice made in a `select` loop.
+SECONDS: |
+  `SECONDS` expands to the seconds since shell startup; assigning a value resets the count.
+SHELL: |
+  `SHELL` holds the full pathname of the user's login shell; set in the environment rather than by bash itself.
+SHELLOPTS: |
+  `SHELLOPTS` is a read-only string listing the shell options currently enabled with `set -o`.
+SHLVL: |
+  `SHLVL` counts nesting depth; it is incremented by one each time a new bash instance starts.
+SRANDOM: |
+  `SRANDOM` expands to a 32-bit random number from a stronger source than `RANDOM`, where available.
+TIMEFORMAT: |
+  `TIMEFORMAT` is the format string used by the `time` reserved word when displaying timing.
+TMOUT: |
+  `TMOUT`, when greater than zero, makes `read` and `select` time out after that many seconds; interactive shells use it for idle logout.
+UID: |
+  `UID` expands to the read-only real user ID of the current user.
+USER: |
+  `USER` holds the name of the current user; conventionally set in the environment.
+VISUAL: |
+  `VISUAL` names the preferred full-screen editor; conventionally set in the environment.
+_: |
+  `` `_` `` expands to the last argument of the previous command; at startup it holds the full path of the shell or script being executed.

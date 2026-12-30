@@ -3,9 +3,8 @@ package snippet
 import (
 	"fmt"
 	"runtime"
-	"slices"
 
-	"github.com/carapace-sh/carapace-bin/pkg/env"
+	"github.com/carapace-sh/carapace/pkg/state"
 )
 
 func Nushell(completers []string) string {
@@ -15,15 +14,8 @@ func Nushell(completers []string) string {
 	}
 
 	carapaceEnv := "    let carapace_env = { CARAPACE_SHELL: 'nushell' }\n"
-	if slices.Contains(env.Builtins(), "nushell") {
-		carapaceEnv = `    let carapace_env = {
-      CARAPACE_SHELL: 'nushell'
-      CARAPACE_SHELL_ALIASES: (scope aliases | get name | uniq | str join "\n")
-      CARAPACE_SHELL_BUILTINS: (help commands | where category != "" | get name | each { split row " " | first } | uniq  | str join "\n")
-      CARAPACE_SHELL_FUNCTIONS: (help commands | where category == "" | get name | each { split row " " | first } | uniq  | str join "\n")
-      CARAPACE_SHELL_VARIABLES: (scope variables | get name | uniq | str join "\n")
-    }
-`
+	if fragment := stateSnippet("nushell", "    ", state.Aliases, state.Builtins, state.Functions, state.Variables); fragment != "" {
+		carapaceEnv = fragment + "    let carapace_env = { CARAPACE_SHELL: 'nushell', CARAPACE_STATE_DIR: $carapace_state }\n"
 	}
 
 	snippet := `%v%v

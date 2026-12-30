@@ -27,14 +27,15 @@ func init() {
 				"CARAPACE_MERGEFLAGS":         "merge flags to single tag group",
 				"CARAPACE_NOSPACE":            "nospace suffixes",
 				"CARAPACE_SANDBOX":            "mock context for sandbox tests",
+				"CARAPACE_STATE_DIR":          "directory provided by the calling shell for state files",
 				"CARAPACE_TOOLTIP":            "enable tooltip style",
 				"CARAPACE_UNFILTERED":         "skip the final filtering step",
-				"CARAPACE_ZSH_HASH_DIRS":      "zsh hash directories",
 				"CARAPACE_ZSH_STYLE_LIMIT":    "max values to style in zsh",
 				// carapace-bin
 				"CARAPACE_EXCLUDES": "internal completers to exclude",
 				"CARAPACE_BRIDGES":  "implicit bridges",
 				"CARAPACE_BUILTINS": "enabled shell builtin groups",
+				"CARAPACE_STATE":    "shell state items to capture",
 			},
 			VariableCompletion: map[string]carapace.Action{
 				// carapace
@@ -86,6 +87,15 @@ func init() {
 					"tcsh", "#412f09",
 					"xonsh", "#a8ffa9",
 					"zsh", "#efda53",
+				).UniqueList(","),
+				"CARAPACE_STATE": carapace.ActionValuesDescribed(
+					"aliases", "aliases",
+					"all", "all supported items",
+					"builtins", "builtins",
+					"functions", "functions",
+					"hashdirs", "named directories",
+					"jobs", "jobs",
+					"variables", "variables",
 				).UniqueList(","),
 				"CARAPACE_ZSH_STYLE_LIMIT": carapace.ActionValues(),
 			},

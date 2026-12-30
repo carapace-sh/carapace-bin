@@ -1,0 +1,68 @@
+alias: |
+  `alias`: Creates or lists command aliases expanded when a command name is resolved.
+bg: |
+  `bg`: Resumes a stopped job in the background.
+cd: |
+  `cd`: Changes the current working directory, updating `PWD` and `OLDPWD`.
+command: |
+  `command`: Runs a command bypassing shell functions, or describes how a command would be resolved.
+compgen: |
+  `compgen`: Generates candidate completions for a word according to a completion specification.
+continue: |
+  `continue`: Skips to the next iteration of the enclosing for, while or until loop.
+disown: |
+  `disown`: Removes jobs from the job table so they are not sent SIGHUP when the shell exits.
+echo: |
+  `echo`: Writes its arguments followed by a newline to standard output.
+eval: |
+  `eval`: Parses and executes the given arguments as shell code in the current shell.
+exec: |
+  `exec`: Replaces the shell process with the given command, or applies redirections to the shell.
+exit: |
+  `exit`: Terminates the shell with an optional exit status.
+export: |
+  `export`: Marks shell variables for export to the environment of child processes.
+"false": |
+  `false`: Does nothing and returns a nonzero exit status.
+fg: |
+  `fg`: Resumes a job in the foreground.
+jobs: |
+  `jobs`: Lists the active jobs of the shell.
+kill: |
+  `kill`: Sends a signal to processes or lists signal names.
+local: |
+  `local`: Declares a variable scoped to the enclosing function.
+popd: |
+  `popd`: Removes the top entry from the directory stack and changes to the new top directory.
+printf: |
+  `printf`: Writes formatted output according to a format string.
+pushd: |
+  `pushd`: Pushes the current directory onto the directory stack and changes to another directory.
+pwd: |
+  `pwd`: Prints the absolute path of the current working directory.
+read: |
+  `read`: Reads a line from standard input into variables.
+return: |
+  `return`: Returns from a shell function with an optional exit status.
+set: |
+  `set`: Changes shell option flags or positional parameters.
+shift: |
+  `shift`: Discards leading positional parameters.
+shopt: |
+  `shopt`: Toggles or displays shell options.
+source: |
+  `source`: Executes a script file in the current shell context.
+test: |
+  `test`: Evaluates a conditional expression and returns an exit status.
+"true": |
+  `true`: Does nothing and returns a zero exit status.
+type: |
+  `type`: Describes how each argument would be interpreted as a command.
+umask: |
+  `umask`: Displays or sets the file mode creation mask.
+unalias: |
+  `unalias`: Removes aliases from the alias list.
+unset: |
+  `unset`: Removes shell variables or functions.
+wait: |
+  `wait`: Waits for jobs or child processes to finish.

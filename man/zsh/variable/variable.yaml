@@ -1,0 +1,190 @@
+"?": |
+  `` `?` `` holds the exit status of the last command executed.
+ARGV0: |
+  `ARGV0` is used as the argv[0] of external commands if exported.
+CDPATH: |
+  `CDPATH` lists directories searched by `cd` when the target is not in the current directory.
+COLUMNS: |
+  `COLUMNS` holds the number of columns of the terminal, used for editing and listing.
+EGID: |
+  `EGID` is the effective group ID of the shell process; it may be changed by assignment with sufficient privileges.
+ERRNO: |
+  `ERRNO` holds the value of errno after the most recent failed system call; it is initially unset and intended for debugging.
+EUID: |
+  `EUID` is the effective user ID of the shell process; it may be changed by assignment with sufficient privileges.
+FIGNORE: |
+  `FIGNORE` lists filename suffixes to ignore during file name completion.
+FPATH: |
+  `FPATH` is the search path for autoloadable shell functions.
+FUNCNEST: |
+  `FUNCNEST` limits the nesting depth of shell functions; when exceeded an error is raised, guarding against runaway recursion.
+GID: |
+  `GID` is the real group ID of the shell process.
+HISTCMD: |
+  `HISTCMD` holds the number of the current history event.
+HISTFILE: |
+  `HISTFILE` names the file in which the command history is saved.
+HISTSIZE: |
+  `HISTSIZE` is the maximum number of events kept in the internal history.
+HOME: |
+  `HOME` is the user's home directory and the default argument for `cd`.
+HOST: |
+  `HOST` holds the current hostname.
+IFS: |
+  `IFS` holds the internal field separators used for word splitting after expansion.
+KEYBOARD_HACK: |
+  `KEYBOARD_HACK` names a character removed from the end of interactive command lines; it works around keys placed close to the return key.
+LANG: |
+  `LANG` sets the default locale, used as the value of any unset LC_* variable.
+LC_ALL: |
+  `LC_ALL` overrides all other locale variables.
+LC_COLLATE: |
+  `LC_COLLATE` sets the locale for character collation order.
+LC_CTYPE: |
+  `LC_CTYPE` sets the locale for character classification and case handling.
+LC_MESSAGES: |
+  `LC_MESSAGES` sets the locale for message texts.
+LC_NUMERIC: |
+  `LC_NUMERIC` sets the locale for number formatting.
+LC_TIME: |
+  `LC_TIME` sets the locale for time and date formatting.
+LINENO: |
+  `LINENO` holds the line number of the current line in the script, sourced file, or function being executed.
+LINES: |
+  `LINES` holds the number of lines of the terminal.
+LOGNAME: |
+  `LOGNAME` holds the login name of the user.
+MACHTYPE: |
+  `MACHTYPE` describes the machine type (microprocessor class or machine model), determined at compile time.
+MAIL: |
+  `MAIL` names the file checked for incoming mail at intervals of `MAILCHECK`.
+MAILCHECK: |
+  `MAILCHECK` is the interval in seconds between checks of the mail files.
+MAILPATH: |
+  `MAILPATH` lists files to check for incoming mail; each may be followed by `?message` printed on arrival.
+MODULE_PATH: |
+  `MODULE_PATH` is the search path for zsh modules loaded by `zmodload`.
+NULLCMD: |
+  `NULLCMD` names the command assumed for a redirection with no command, such as `>file`; by default `cat`.
+OLDPWD: |
+  `OLDPWD` holds the previous working directory, set by `cd`.
+OPTARG: |
+  `OPTARG` holds the value of the last option argument processed by `getopts`.
+OPTIND: |
+  `OPTIND` holds the index of the next option argument to be processed by `getopts`.
+PATH: |
+  `PATH` is the search path for external commands.
+POSTEDIT: |
+  `POSTEDIT` is a string output whenever the line editor exits, usually to reset the terminal.
+PPID: |
+  `PPID` is the process ID of the parent of the shell.
+PROMPT: |
+  `PROMPT` is the primary prompt string printed before each command line.
+PROMPT2: |
+  `PROMPT2` is the prompt printed while the shell waits for more input, as after an incomplete line.
+PROMPT3: |
+  `PROMPT3` is the prompt used by the `select` construct.
+PROMPT4: |
+  `PROMPT4` is the prompt printed when execution is traced with the xtrace option.
+PROMPT_EOL_MARK: |
+  `PROMPT_EOL_MARK` is the string displayed at the end of the last line when the cursor is at the end of a complete line; by default `%`.
+PS1: |
+  `PS1` is the same as `PROMPT`, the primary prompt string.
+PS2: |
+  `PS2` is the same as `PROMPT2`, the continuation prompt.
+PS3: |
+  `PS3` is the same as `PROMPT3`, the select prompt.
+PS4: |
+  `PS4` is the same as `PROMPT4`, the xtrace prompt.
+PWD: |
+  `PWD` holds the current working directory, set by `cd`.
+RANDOM: |
+  `RANDOM` yields a pseudorandom integer between 0 and 32767 on each expansion; assigning a value seeds the generator.
+READNULLCMD: |
+  `READNULLCMD` names the command assumed for a single input redirection with no command, such as `<file`; by default `more`.
+REPLY: |
+  `REPLY` is the default parameter for `read` when no name is given, and for the reply chosen by `select`.
+SAVEHIST: |
+  `SAVEHIST` is the maximum number of history events saved in the history file.
+SECONDS: |
+  `SECONDS` counts the seconds since shell invocation; assigning a value sets the base for later readings.
+SHLVL: |
+  `SHLVL` counts shell nesting, incremented once per nested shell.
+TERM: |
+  `TERM` names the type of the current terminal.
+TIMEFMT: |
+  `TIMEFMT` is the format string used by the `time` keyword to report elapsed times.
+TMOUT: |
+  `TMOUT` is the number of seconds to wait for a command before the shell receives an ALRM signal or logs out.
+TMPPREFIX: |
+  `TMPPREFIX` is the pathname prefix for temporary files created by the shell; by default `/tmp/zsh`.
+TTY: |
+  `TTY` holds the name of the terminal attached to the shell, if any.
+TTYIDLE: |
+  `TTYIDLE` is the idle time of the tty attached to the shell in seconds, or -1 if there is none.
+UID: |
+  `UID` is the real user ID of the shell process.
+USERNAME: |
+  `USERNAME` is the username corresponding to the real user ID; assigning it sets `UID` to that user's ID.
+VENDOR: |
+  `VENDOR` names the machine vendor, determined at compile time.
+WORDCHARS: |
+  `WORDCHARS` lists non-alphanumeric characters considered part of a word by the line editor.
+ZSH_ARGZERO: |
+  `ZSH_ARGZERO` is the name the shell was invoked with, or the name of the script it is running.
+ZSH_EVAL_CONTEXT: |
+  `ZSH_EVAL_CONTEXT` is an array indicating the context of the shell code being run.
+ZSH_EXECUTION_STRING: |
+  `ZSH_EXECUTION_STRING` holds the argument passed with `zsh -c`; otherwise it is unset.
+ZSH_NAME: |
+  `ZSH_NAME` is the basename of the executable used to invoke the shell.
+ZSH_PATCHLEVEL: |
+  `ZSH_PATCHLEVEL` identifies the patch level of the shell, as shown by `zsh -V`.
+ZSH_SUBSHELL: |
+  `ZSH_SUBSHELL` is a read-only integer counting subshell nesting; it starts at zero and is incremented in each subshell.
+ZSH_VERSION: |
+  `ZSH_VERSION` holds the version of the shell.
+_: |
+  `_` holds the last argument of the previous command.
+cdpath: |
+  `cdpath` is the array form of `CDPATH`, listing directories searched by `cd`.
+dirstack: |
+  `dirstack` is an array holding the entries of the directory stack shown by `dirs`.
+fignore: |
+  `fignore` is the array form of `FIGNORE`, listing filename suffixes ignored in file name completion.
+fpath: |
+  `fpath` is the array form of `FPATH`, the search path for autoloadable shell functions.
+funcsourcetrace: |
+  `funcsourcetrace` is an array of the file names and line numbers where the functions, sourced files, and eval commands currently being executed were defined.
+funcstack: |
+  `funcstack` is an array of the names of the functions, sourced files, and eval commands currently being executed.
+functrace: |
+  `functrace` is an array of the names and line numbers of the callers corresponding to the functions currently being executed.
+histchars: |
+  `histchars` holds the characters that trigger history expansion (the primary history character and the quick substitution character).
+history: |
+  `history` is an array containing the events of the command history.
+mailpath: |
+  `mailpath` is the array form of `MAILPATH`, listing files to check for incoming mail.
+manpath: |
+  `manpath` is an array of directories searched for man pages (tied to `MANPATH`).
+module_path: |
+  `module_path` is the array form of `MODULE_PATH`, the search path for loadable modules.
+path: |
+  `path` is the array form of `PATH`, the search path for external commands.
+psvar: |
+  `psvar` is an array whose elements can be referenced in prompts with `%v`.
+signals: |
+  `signals` is an array of the signal names.
+status: |
+  `status` is the same as `?`, the exit status of the last command.
+watch: |
+  `watch` lists login/logout events to report, by username and terminal.
+wordchars: |
+  `wordchars` is the array form of `WORDCHARS`, characters considered part of a word by the line editor.
+zle_bracketed_paste: |
+  `zle_bracketed_paste` holds the two strings that enable and disable bracketed paste mode in the line editor.
+zle_highlight: |
+  `zle_highlight` configures highlighting of regions of the command line in the line editor.
+zsh_eval_context: |
+  `zsh_eval_context` is an alias of `ZSH_EVAL_CONTEXT`, indicating the context of the shell code being run.

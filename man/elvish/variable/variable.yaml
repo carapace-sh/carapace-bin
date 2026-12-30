@@ -1,0 +1,36 @@
+args: |
+  `args` contains command-line arguments passed to the elvish script.
+
+buildinfo: |
+  `buildinfo` contains build information for the running elvish binary.
+
+nil: |
+  `nil` is the canonical nil value.
+
+notify-bg-job-success: |
+  `notify-bg-job-success` controls whether successful background job completion is reported.
+
+num-bg-jobs: |
+  `num-bg-jobs` is the number of background jobs.
+
+ok: |
+  `ok` is the canonical success/ok value used in some elvish APIs.
+
+paths: |
+  `paths` is a list of directories searched for external commands.
+
+pid: |
+  `pid` is the process ID of the running elvish process.
+
+pwd: |
+  `pwd` is the current working directory.
+
+'true': |
+  `true` is the boolean true value.
+
+value-out-indicator: |
+  `value-out-indicator` is the string shown before value output in interactive mode.
+
+version: |
+  `version` is the elvish version string.
+

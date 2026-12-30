@@ -1,0 +1,204 @@
+".": |
+  `` `.` `` runs commands from a script file in the current shell; the same builtin is also spelled `source`.
+":": |
+  `` `:` `` expands its arguments and returns success; commonly used as a no-op or placeholder.
+"[": |
+  `` `[` `` evaluates a conditional expression like the `test` builtin; the final argument must be a closing `]`.
+alias: |
+  `alias` defines or lists command aliases that substitute one word for a command string.
+autoload: |
+  `autoload` marks functions to be loaded from `fpath` on first use, or lists functions pending autoload.
+bg: |
+  `bg` resumes a suspended job in the background.
+bindkey: |
+  `bindkey` displays or changes key bindings in the zsh line editor keymaps.
+break: |
+  `break` exits the enclosing `for`, `while`, `until`, `select`, or `repeat` loop.
+builtin: |
+  `builtin` executes a builtin command by name, bypassing functions and external commands of the same name.
+bye: |
+  `bye` is the same as `exit`.
+cd: |
+  `cd` changes the current working directory; `+n` and `-n` address entries of the directory stack.
+chdir: |
+  `chdir` is the same as `cd`.
+command: |
+  `command` runs a simple command as an external command, ignoring shell functions and builtins; with `-v` it reports how command names would be resolved.
+compadd: |
+  `compadd` adds matches to the completion system and is the core of most completion functions.
+comparguments: |
+  `comparguments` implements the internals of the `_arguments` completion function (zsh/computil module).
+compcall: |
+  `compcall` performs standard completion from inside a custom line editor widget.
+compctl: |
+  `compctl` defines or lists completion control specifications, an older mechanism largely superseded by the completion system (compsys).
+compdescribe: |
+  `compdescribe` is used by the `_describe` completion function to build match displays (zsh/computil module).
+compfiles: |
+  `compfiles` is used by the `_path_files` completion function to match and sort candidate files (zsh/computil module).
+compgroups: |
+  `compgroups` implements the internals of the group-order style for completion groups (zsh/computil module).
+compquote: |
+  `compquote` quotes strings so they can be added as matches with `compadd -Q` (zsh/computil module).
+compset: |
+  `compset` matches and removes part of the command line word currently being completed.
+comptags: |
+  `comptags` implements the internals of the completion tag mechanism (zsh/computil module).
+comptry: |
+  `comptry` implements the internals of the completion tag mechanism, trying the tags given as arguments (zsh/computil module).
+compvalues: |
+  `compvalues` is like `comparguments` but for the `_values` completion function (zsh/computil module).
+continue: |
+  `continue` skips to the next iteration of the enclosing loop.
+declare: |
+  `declare` is the same as `typeset`.
+dirs: |
+  `dirs` prints the directory stack, whose entries are also available in the `dirstack` array.
+disable: |
+  `disable` disables hash table elements, aliases, functions, or (with `-a`) builtin commands.
+disown: |
+  `disown` removes jobs from the job table so the shell does not send them a hangup signal when it exits.
+echo: |
+  `echo` writes its arguments followed by a newline, interpreting backslash escape sequences by default.
+echotc: |
+  `echotc` prints termcap capability strings or numeric values for the terminal.
+echoti: |
+  `echoti` prints terminfo capability strings or numeric values for the terminal.
+emulate: |
+  `emulate` sets zsh options to emulate another shell (currently `sh` or `ksh`) or zsh's own defaults.
+enable: |
+  `enable` enables hash table elements, aliases, functions, or builtins that were disabled.
+eval: |
+  `eval` concatenates its arguments and executes them as shell commands in the current shell.
+exec: |
+  `exec` replaces the shell process with the given command, or (with no command) applies redirections to the current shell.
+exit: |
+  `exit` terminates the shell with the given exit status, or the status of the last command if none is given.
+export: |
+  `export` marks parameters for export to the environment of child processes, or lists exported parameters.
+"false": |
+  `false` returns a nonzero exit status.
+fc: |
+  `fc` lists, edits, and reexecutes commands from the history list.
+fg: |
+  `fg` brings a job into the foreground.
+float: |
+  `float` declares floating point parameters, the same as `typeset -E`.
+functions: |
+  `functions` lists or defines shell functions, the same as `typeset -f`.
+getln: |
+  `getln` reads the top value from the line editor buffer stack into the named parameters; equivalent to `read -zr`.
+getopts: |
+  `getopts` parses positional parameters for legal options, updating `OPTARG` and `OPTIND`.
+hash: |
+  `hash` adds command names with explicit paths to the command hash table, or lists its contents.
+history: |
+  `history` lists history events, the same as `fc -l`.
+integer: |
+  `integer` declares integer parameters, the same as `typeset -i`.
+jobs: |
+  `jobs` lists active jobs.
+kill: |
+  `kill` sends a signal to processes, or (with `-l`) lists signal names and numbers.
+let: |
+  `let` evaluates an arithmetic expression; the status is 0 if the result is nonzero and 1 if it is zero.
+limit: |
+  `limit` sets or displays resource limits for the child processes of the shell.
+local: |
+  `local` declares parameters visible only inside the enclosing function, the same as `typeset` there.
+log: |
+  `log` lists all users currently logged in who are affected by the current setting of the `watch` parameter.
+logout: |
+  `logout` terminates the shell; it only works in a login shell.
+noglob: |
+  `noglob` runs the following command with filename generation (globbing) disabled.
+popd: |
+  `popd` removes an entry from the directory stack and changes to the new top directory.
+print: |
+  `print` writes its arguments with many options for escape handling, prompt expansion, and buffering.
+printf: |
+  `printf` writes formatted output like the C `printf` function.
+private: |
+  `private` declares parameters private to the enclosing function, shadowed in nested scopes and restored on return.
+pushd: |
+  `pushd` changes directory and pushes the previous one onto the directory stack.
+pushln: |
+  `pushln` pushes its arguments onto the line editor buffer stack; equivalent to `print -nz`.
+pwd: |
+  `pwd` prints the current working directory.
+r: |
+  `r` reexecutes a history event; the same as `fc -e -`.
+read: |
+  `read` reads a line from input, splits it, and assigns the fields to the named parameters.
+readonly: |
+  `readonly` marks parameters read-only, the same as `typeset -r`.
+rehash: |
+  `rehash` rebuilds the command hash table from the search path.
+return: |
+  `return` exits the enclosing function or sourced script with the given status.
+sched: |
+  `sched` schedules commands to run at specified times (zsh/sched module).
+set: |
+  `set` sets shell options and positional parameters.
+setopt: |
+  `setopt` sets shell options.
+shift: |
+  `shift` removes the first n positional parameters, moving the remaining ones to lower positions.
+source: |
+  `source` runs commands from a script file in the current shell; the same builtin is also spelled `.`.
+suspend: |
+  `suspend` stops the shell by sending itself SIGTSTP until it is continued by another process.
+test: |
+  `test` evaluates a conditional expression and returns status 0 (true) or 1 (false).
+times: |
+  `times` prints the accumulated user and system times of the shell and its children.
+trap: |
+  `trap` defines or lists actions to execute when signals or events occur.
+"true": |
+  `true` returns a zero exit status.
+ttyctl: |
+  `ttyctl` freezes or unfreezes the terminal so changes made by external programs are ignored (zsh/tty module).
+type: |
+  `type` reports how each named command would be interpreted (function, builtin, alias, or path).
+typeset: |
+  `typeset` declares parameters with attributes, or lists existing parameters.
+ulimit: |
+  `ulimit` sets or displays resource limits using POSIX-style option handling.
+umask: |
+  `umask` sets or displays the file creation permission mask.
+unalias: |
+  `unalias` removes alias definitions.
+unfunction: |
+  `unfunction` removes function definitions.
+unhash: |
+  `unhash` removes entries from hash tables such as the command hash table.
+unlimit: |
+  `unlimit` removes resource limits.
+unset: |
+  `unset` removes parameters or function definitions.
+unsetopt: |
+  `unsetopt` unsets shell options.
+vared: |
+  `vared` edits the value of a parameter interactively in the line editor.
+wait: |
+  `wait` waits for the given jobs or all child processes to finish.
+whence: |
+  `whence` reports how each named command would be interpreted, with more detail than `type`.
+where: |
+  `where` locates commands, listing every occurrence found along the search path.
+which: |
+  `which` locates a command like `whence -c`, printing the resolved definition.
+zcompile: |
+  `zcompile` compiles functions and scripts into binary `.zwc` format for faster loading.
+zformat: |
+  `zformat` provides formatting utilities used by the completion system (zsh/zutil module).
+zle: |
+  `zle` manages the line editor, including widgets, keymaps, and the buffer stack (zsh/zle module).
+zmodload: |
+  `zmodload` loads, unloads, or lists dynamically loadable zsh modules.
+zparseopts: |
+  `zparseopts` simplifies parsing of options in positional parameters (zsh/zutil module).
+zregexparse: |
+  `zregexparse` implements internals of the `_regex_arguments` completion function (zsh/zutil module).
+zstyle: |
+  `zstyle` defines or lists styles used by the completion system and other modules (zsh/zutil module).
