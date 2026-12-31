@@ -8,7 +8,7 @@ import (
 
 var volume_pruneCmd = &cobra.Command{
 	Use:   "prune [OPTIONS]",
-	Short: "Remove all unused local volumes",
+	Short: "Remove unused local volumes",
 	Run:   func(cmd *cobra.Command, args []string) {},
 }
 

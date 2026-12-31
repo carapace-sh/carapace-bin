@@ -15,8 +15,8 @@ var loginCmd = &cobra.Command{
 func init() {
 	carapace.Gen(loginCmd).Standalone()
 
-	loginCmd.Flags().StringP("password", "p", "", "Password or Personal Access Token (PAT), or \"-\" to read from stdin")
-	loginCmd.Flags().Bool("password-stdin", false, "Take the Password or Personal Access Token (PAT) from stdin")
-	loginCmd.Flags().StringP("username", "u", "", "Username")
+	loginCmd.Flags().StringP("password", "p", "", "Password or access token. Use \"-\" to read from stdin")
+	loginCmd.Flags().Bool("password-stdin", false, "Read password or access token from stdin")
+	loginCmd.Flags().StringP("username", "u", "", "Username or organization name (for OATs)")
 	rootCmd.AddCommand(loginCmd)
 }
