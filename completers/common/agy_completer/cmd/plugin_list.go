@@ -7,11 +7,14 @@ import (
 
 var pluginListCmd = &cobra.Command{
 	Use:   "list",
-	Short: "List imported plugins",
+	Short: "List installed plugins",
 	Run:   func(cmd *cobra.Command, args []string) {},
 }
 
 func init() {
 	carapace.Gen(pluginListCmd).Standalone()
+
+	pluginListCmd.Flags().Bool("json", false, "Output in JSON format")
+
 	pluginCmd.AddCommand(pluginListCmd)
 }

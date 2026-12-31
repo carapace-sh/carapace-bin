@@ -16,6 +16,9 @@ func init() {
 	pluginCmd.AddCommand(pluginImportCmd)
 
 	carapace.Gen(pluginImportCmd).PositionalCompletion(
-		carapace.ActionValues("claude", "gemini"),
+		carapace.Batch(
+			carapace.ActionValues("claude", "gemini"),
+			carapace.ActionDirectories(),
+		).ToA(),
 	)
 }
