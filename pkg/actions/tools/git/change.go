@@ -31,7 +31,7 @@ func (o ChangeOpts) Default() ChangeOpts {
 func ActionChanges(opts ChangeOpts) carapace.Action {
 	// TODO multiparts action to complete step by step
 	return carapace.ActionCallback(func(c carapace.Context) carapace.Action {
-		args := []string{"status", "--porcelain"}
+		args := []string{"status", "--porcelain", "-z"} // -z: paths are not quoted
 		if opts.Ignored {
 			args = append(args, "--ignored")
 		}
@@ -45,7 +45,13 @@ func ActionChanges(opts ChangeOpts) carapace.Action {
 				}
 
 				untracked := make([]string, 0)
-				for line := range strings.SplitSeq(string(output), "\n") {
+				entries := strings.Split(string(output), "\x00")
+				for i := 0; i < len(entries); i++ {
+					line := entries[i]
+					if len(line) > 3 && strings.ContainsAny(line[:2], "RC") {
+						i++ // the next entry is the source of the rename or copy
+					}
+
 					switch {
 					case len(line) < 4:
 						// skip
@@ -55,9 +61,6 @@ func ActionChanges(opts ChangeOpts) carapace.Action {
 						opts.Ignored && line[1] == '!':
 
 						path := line[3:]
-						if splitted := strings.SplitN(path, " -> ", 2); len(splitted) > 1 { // renamed
-							path = splitted[1]
-						}
 
 						relativePath, err := filepath.Rel(evaluatedDir, filepath.Join(root, path))
 						if err != nil {
@@ -99,8 +102,8 @@ func ActionChanges(opts ChangeOpts) carapace.Action {
 //	cmd/carapace/main.go
 func ActionRefChanges(ref string) carapace.Action {
 	return carapace.ActionCallback(func(c carapace.Context) carapace.Action {
-		return carapace.ActionExecCommand("git", "diff-tree", "--name-only", "--no-commit-id", "-r", ref)(func(output []byte) carapace.Action {
-			lines := strings.Split(string(output), "\n")
+		return carapace.ActionExecCommand("git", "diff-tree", "--name-only", "--no-commit-id", "-r", "-z", ref)(func(output []byte) carapace.Action {
+			lines := strings.Split(string(output), "\x00")
 
 			path, err := util.FindReverse(c.Dir, ".git")
 			if err != nil {

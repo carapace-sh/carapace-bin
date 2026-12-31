@@ -60,7 +60,7 @@ func init() {
 
 	carapace.Gen(lsFilesCmd).PositionalAnyCompletion(
 		carapace.ActionCallback(func(c carapace.Context) carapace.Action {
-			args := []string{"ls-files"}
+			args := []string{"ls-files", "-z"}
 			lsFilesCmd.Flags().Visit(func(f *pflag.Flag) {
 				switch f.Name {
 				case
@@ -95,7 +95,7 @@ func init() {
 			}
 
 			return carapace.ActionExecCommand("git", args...)(func(output []byte) carapace.Action {
-				lines := strings.Split(string(output), "\n")
+				lines := strings.Split(string(output), "\x00")
 				return carapace.ActionValues(lines[:len(lines)-1]...).MultiParts("/").StyleF(style.ForPathExt)
 			})
 		}),
