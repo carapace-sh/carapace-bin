@@ -26,7 +26,7 @@ func init() {
 	builder_buildCmd.Flags().StringP("cpu-shares", "c", "", "CPU shares (relative weight)")
 	builder_buildCmd.Flags().String("cpuset-cpus", "", "CPUs in which to allow execution (0-3, 0,1)")
 	builder_buildCmd.Flags().String("cpuset-mems", "", "MEMs in which to allow execution (0-3, 0,1)")
-	builder_buildCmd.Flags().Bool("disable-content-trust", false, "Skip image verification")
+	builder_buildCmd.Flags().Bool("disable-content-trust", false, "Skip image verification (deprecated)")
 	builder_buildCmd.Flags().StringP("file", "f", "", "Name of the Dockerfile (Default is \"PATH/Dockerfile\")")
 	builder_buildCmd.Flags().Bool("force-rm", false, "Always remove intermediate containers")
 	builder_buildCmd.Flags().String("iidfile", "", "Write the image ID to the file")

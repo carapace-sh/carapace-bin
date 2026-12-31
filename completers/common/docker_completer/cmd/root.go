@@ -34,6 +34,7 @@ func init() {
 		&cobra.Group{ID: "legacy", Title: "Legacy Commands"},
 	)
 
+	rootCmd.Flags().String("cloud", "", "Use a cloud context, provisioning it if necessary (optionally --cloud=NAME)")
 	rootCmd.Flags().String("config", "~/.docker", "Location of client config files")
 	rootCmd.Flags().StringP("context", "c", "", "Name of the context to use to connect to the daemon (overrides DOCKER_HOST env var and default context set with \"docker context use\")")
 	rootCmd.Flags().BoolP("debug", "D", false, "Enable debug mode")
@@ -46,6 +47,8 @@ func init() {
 	rootCmd.Flags().String("tlskey", "~/.docker/key.pem", "Path to TLS key file")
 	rootCmd.Flags().Bool("tlsverify", false, "Use TLS and verify the remote")
 	rootCmd.Flags().BoolP("version", "v", false, "Print version information and quit")
+	rootCmd.Flag("cloud").NoOptDefVal = " "
+	rootCmd.Flag("cloud").Hidden = true
 	rootCmd.Flag("help").Hidden = true
 
 	carapace.Gen(rootCmd).FlagCompletion(carapace.ActionMap{

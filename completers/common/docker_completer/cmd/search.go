@@ -7,8 +7,8 @@ import (
 )
 
 var searchCmd = &cobra.Command{
-	Use:     "search",
-	Short:   "Search the Docker Hub for images",
+	Use:     "search [OPTIONS] TERM",
+	Short:   "Search Docker Hub for images",
 	GroupID: "common",
 	Run:     func(cmd *cobra.Command, args []string) {},
 }
