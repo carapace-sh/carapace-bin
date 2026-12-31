@@ -9,10 +9,11 @@ import (
 )
 
 var inspectCmd = &cobra.Command{
-	Use:    "inspect [OPTIONS] NAME|ID [NAME|ID...]",
-	Short:  "Return low-level information on Docker objects",
-	Hidden: os.Getenv("DOCKER_HIDE_LEGACY_COMMANDS") == "1",
-	Run:    func(cmd *cobra.Command, args []string) {},
+	Use:     "inspect [OPTIONS] NAME|ID [NAME|ID...]",
+	Short:   "Return low-level information on Docker objects",
+	GroupID: "legacy",
+	Hidden:  os.Getenv("DOCKER_HIDE_LEGACY_COMMANDS") == "1",
+	Run:     func(cmd *cobra.Command, args []string) {},
 }
 
 func init() {
