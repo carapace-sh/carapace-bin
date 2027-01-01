@@ -20,16 +20,14 @@ func init() {
 	carapace.Gen(rootCmd).Standalone()
 
 	rootCmd.Flags().BoolS("D", "D", false, "Decode input (same as -d)")
-	rootCmd.Flags().StringS("b", "b", "", "Break encoded lines at count characters")
-	rootCmd.Flags().BoolS("d", "d", false, "Decode input")
-	rootCmd.Flags().BoolS("h", "h", false, "Display help")
-	rootCmd.Flags().StringS("i", "i", "", "Input file")
-	rootCmd.Flags().StringS("o", "o", "", "Output file")
+	rootCmd.Flags().StringP("break", "b", "", "Break encoded lines at count characters")
+	rootCmd.Flags().BoolP("decode", "d", false, "Decode input")
+	rootCmd.Flags().BoolP("help", "h", false, "Display help")
+	rootCmd.Flags().StringP("input", "i", "", "Input file")
+	rootCmd.Flags().StringP("output", "o", "", "Output file")
 
 	carapace.Gen(rootCmd).FlagCompletion(carapace.ActionMap{
-		"i": carapace.ActionFiles(),
-		"o": carapace.ActionFiles(),
+		"input":  carapace.ActionFiles(),
+		"output": carapace.ActionFiles(),
 	})
-
-	carapace.Gen(rootCmd).PositionalAnyCompletion(carapace.ActionFiles())
 }
