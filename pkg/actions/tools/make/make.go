@@ -14,11 +14,12 @@ import (
 //	check
 func ActionTargets(file string) carapace.Action {
 	return carapace.ActionCallback(func(c carapace.Context) carapace.Action {
-		if file == "" {
-			file = "Makefile"
+		args := []string{"-qp"}
+		if file != "" {
+			args = append(args, "--file", file) // otherwise make searches GNUmakefile, makefile and Makefile
 		}
 
-		cmd := c.Command("make", "-qp", "--file", file)
+		cmd := c.Command("make", args...)
 		if output, err := cmd.Output(); err != nil && cmd.ProcessState.ExitCode() != 1 {
 			return carapace.ActionMessage(err.Error())
 		} else {

@@ -78,11 +78,7 @@ func init() {
 
 	carapace.Gen(rootCmd).PositionalAnyCompletion(
 		carapace.ActionCallback(func(c carapace.Context) carapace.Action {
-			file := "Makefile"
-			if rootCmd.Flag("file").Changed {
-				file = rootCmd.Flag("file").Value.String()
-			}
-			return make.ActionTargets(file).FilterArgs()
+			return make.ActionTargets(rootCmd.Flag("file").Value.String()).FilterArgs()
 		}),
 	)
 
