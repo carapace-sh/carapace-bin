@@ -65,7 +65,7 @@ func init() {
 			}
 			return carapace.ActionFiles()
 		}),
-		"module": git.ActionRepositorySearch(git.SearchOpts{Prefix: false, Github: true, Gitlab: true}),
+		"module": git.ActionRepositorySearch(git.SearchOpts{Prefix: false, Hosts: []string{"github.com", "gitlab.com"}}),
 		"replace": carapace.ActionMultiPartsN("=", 2, func(c carapace.Context) carapace.Action {
 			switch len(c.Parts) {
 			case 0:
@@ -91,7 +91,7 @@ func init() {
 			}
 			return golang.ActionModVersions()
 		}),
-		"tool":      git.ActionRepositorySearch(git.SearchOpts{Prefix: false, Github: true, Gitlab: true}),
+		"tool":      git.ActionRepositorySearch(git.SearchOpts{Prefix: false, Hosts: []string{"github.com", "gitlab.com"}}),
 		"toolchain": golang.ActionVersions().Prefix("go"),
 	})
 

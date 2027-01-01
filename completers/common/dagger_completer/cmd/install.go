@@ -31,7 +31,7 @@ func init() {
 		carapace.ActionMultiPartsN("@", 2, func(c carapace.Context) carapace.Action {
 			switch len(c.Parts) {
 			case 0:
-				return git.ActionRepositorySearch(git.SearchOpts{Github: true})
+				return git.ActionRepositorySearch(git.SearchOpts{Hosts: []string{"github.com"}})
 			default:
 				return git.ActionLsRemoteRefs(git.LsRemoteRefOption{Url: "https://" + c.Parts[0], Branches: true, Tags: true})
 			}
