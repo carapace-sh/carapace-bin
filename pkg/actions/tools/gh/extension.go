@@ -36,8 +36,13 @@ func Extensions() ([]string, error) {
 
 	vals := make([]string, 0)
 	for _, file := range files {
-		if file.IsDir() {
-			vals = append(vals, strings.TrimPrefix(file.Name(), "gh-"))
+		name, ok := strings.CutPrefix(file.Name(), "gh-")
+		if !ok || name == "" {
+			continue
+		}
+		// On Unix, gh extension install . links the local checkout here.
+		if file.IsDir() || file.Type()&os.ModeSymlink != 0 {
+			vals = append(vals, name)
 		}
 	}
 	return vals, nil
