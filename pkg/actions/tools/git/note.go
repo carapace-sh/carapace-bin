@@ -17,7 +17,10 @@ func ActionNotes() carapace.Action {
 		vals := make([]string, 0)
 
 		for _, line := range lines[:len(lines)-1] {
-			vals = append(vals, line[41:49], line[:8])
+			// the hashes are longer than 40 characters in SHA-256 repositories
+			if note, object, ok := strings.Cut(line, " "); ok {
+				vals = append(vals, object[:8], note[:8])
+			}
 		}
 		return carapace.ActionValuesDescribed(vals...).Style(styles.Git.Note)
 	}).Tag("notes").UidF(Uid("note")).QueryF(Uid("note")) // TODO ref?
