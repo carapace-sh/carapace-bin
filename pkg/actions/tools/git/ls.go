@@ -73,12 +73,12 @@ func ActionRefFiles(ref string) carapace.Action {
 			prefix = dir + "/"
 		}
 
-		args := []string{"ls-tree", "--name-only", "--full-tree", ref}
+		args := []string{"ls-tree", "--name-only", "--full-tree", "-z", ref}
 		if path != "" {
 			args = append(args, path)
 		}
 		return carapace.ActionExecCommand("git", args...)(func(output []byte) carapace.Action {
-			lines := strings.Split(string(output), "\n")
+			lines := strings.Split(string(output), "\x00")
 			files := lines[:len(lines)-1]
 			for index, file := range files {
 				files[index] = filepath.Base(file)
@@ -86,7 +86,7 @@ func ActionRefFiles(ref string) carapace.Action {
 
 			args = append(args, "-d") // only directories
 			return carapace.ActionExecCommand("git", args...)(func(output []byte) carapace.Action {
-				lines := strings.Split(string(output), "\n")
+				lines := strings.Split(string(output), "\x00")
 				directories := lines[:len(lines)-1]
 				for index, dir := range directories {
 					directories[index] = filepath.Base(dir)
