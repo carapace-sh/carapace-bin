@@ -25,14 +25,14 @@ func Completers(filter choices.Choice, parse bool) (completer.CompleterMap, erro
 
 	switch filter.Group {
 	case "", "user", "system":
-		if err := AddSpecs(m, parse); err != nil {
+		if err := AddSpecs(m, filter, parse); err != nil {
 			return nil, err
 		}
 	}
 
 	switch filter.Group {
 	case "", "bridge":
-		if err := AddBridges(m, parse); err != nil {
+		if err := AddBridges(m, filter, parse); err != nil {
 			return nil, err
 		}
 	}
@@ -218,9 +218,9 @@ func AddOverlays(m completer.CompleterMap) error {
 	return nil
 }
 
-func AddBridges(m completer.CompleterMap, parse bool) error {
+func AddBridges(m completer.CompleterMap, filter choices.Choice, parse bool) error {
 	description := func(name string) string {
-		if !parse {
+		if !parse || (filter.Name != "" && name != filter.Name) {
 			return ""
 		}
 		return Description(name)
@@ -278,12 +278,12 @@ func AddBridges(m completer.CompleterMap, parse bool) error {
 	return nil
 }
 
-func AddSpecs(m completer.CompleterMap, parse bool) error {
+func AddSpecs(m completer.CompleterMap, filter choices.Choice, parse bool) error {
 	dir, err := xdg.UserConfigDir()
 	if err != nil {
 		return err
 	}
-	specs, err := completer.ReadSpecs(filepath.Join(dir, "carapace", "specs"), "user", parse)
+	specs, err := completer.ReadSpecs(filepath.Join(dir, "carapace", "specs"), "user", filter.Name, parse)
 	if err != nil {
 		return err
 	}
