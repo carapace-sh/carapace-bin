@@ -1,9 +1,12 @@
 package cmd
 
 import (
+	"strings"
+
 	"github.com/carapace-sh/carapace"
 	"github.com/carapace-sh/carapace-bin/completers/common/git_completer/cmd/common"
 	"github.com/carapace-sh/carapace-bin/pkg/actions/tools/git"
+	"github.com/carapace-sh/carapace/pkg/style"
 	"github.com/spf13/cobra"
 )
 
@@ -25,6 +28,33 @@ func init() {
 
 	carapace.Gen(diffIndexCmd).PositionalCompletion(
 		git.ActionRefs(git.RefOption{}.Default()),
-		carapace.ActionFiles(),
 	)
+
+	carapace.Gen(diffIndexCmd).PositionalAnyCompletion(actionDiffIndexPaths(diffIndexCmd))
+	carapace.Gen(diffIndexCmd).DashAnyCompletion(carapace.ActionPositional(diffIndexCmd))
+}
+
+func actionDiffIndexPaths(cmd *cobra.Command) carapace.Action {
+	return carapace.ActionCallback(func(c carapace.Context) carapace.Action {
+		args := []string{"diff-index", "--relative", "--name-only", "-z"}
+		for _, flag := range []string{"cached", "merge-base"} {
+			if cmd.Flag(flag).Changed {
+				args = append(args, "--"+flag)
+			}
+		}
+		if cmd.Flag("m").Changed {
+			args = append(args, "-m")
+		}
+		args = append(args, "--end-of-options", c.Args[0], "--")
+		return carapace.ActionExecCommand("git", args...)(func(output []byte) carapace.Action {
+			paths := strings.Split(string(output), "\x00")
+			paths = paths[:len(paths)-1] // Git terminates each path with NUL.
+			if strings.HasPrefix(c.Value, "./") {
+				for i := range paths {
+					paths[i] = "./" + paths[i]
+				}
+			}
+			return carapace.ActionValues(paths...).Filter(c.Args[1:]...).StyleF(style.ForPathExt).Tag("changed files")
+		})
+	})
 }
