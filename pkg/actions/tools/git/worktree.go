@@ -38,5 +38,5 @@ func ActionWorktrees() carapace.Action {
 			}
 		}
 		return carapace.ActionValuesDescribed(vals...)
-	})
+	}).Tag("worktrees").UidF(Uid("worktree"))
 }
