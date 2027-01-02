@@ -342,6 +342,11 @@ func knownbridges() map[string]*completer.Completer {
 			Url:         "https://reuse.software",
 			Variant:     "click",
 		},
+		"rstream": {
+			Description: "Create public and private tunnels to local services",
+			Url:         "https://rstream.io/docs/getting-started/cli-reference/commands",
+			Variant:     "cobra",
+		},
 		"slsa-verifier": {
 			Description: "Verify provenance from SLSA compliant builders",
 			Url:         "https://github.com/slsa-framework/slsa-verifier",
