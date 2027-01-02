@@ -14,7 +14,7 @@ var specsCmd = &cobra.Command{
 	Short: "",
 	Args:  cobra.ExactArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
-		completers, err := completer.ReadSpecs(args[0], cmd.Flag("group").Value.String(), false)
+		completers, err := completer.ReadSpecs(args[0], cmd.Flag("group").Value.String(), "", false)
 		if err != nil {
 			return err
 		}

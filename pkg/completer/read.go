@@ -14,7 +14,9 @@ import (
 	"go.yaml.in/yaml/v3"
 )
 
-func ReadSpecs(dir, group string, parse bool) (CompleterMap, error) {
+// ReadSpecs reads the specs in dir.
+// If name is set, only the specs of that completer are read.
+func ReadSpecs(dir, group, name string, parse bool) (CompleterMap, error) {
 	var err error
 	if dir, err = filepath.Abs(dir); err != nil {
 		return nil, err
@@ -36,6 +38,9 @@ func ReadSpecs(dir, group string, parse bool) (CompleterMap, error) {
 			Description string
 		}{
 			Name: strings.TrimSuffix(entry.Name(), ".yaml"), // TODO reuse completer struct?
+		}
+		if name != "" && _spec.Name != name {
+			continue
 		}
 
 		switch {
