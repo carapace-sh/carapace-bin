@@ -2,6 +2,7 @@ package cmd
 
 import (
 	"github.com/carapace-sh/carapace"
+	"github.com/carapace-sh/carapace-bin/pkg/actions/net"
 	"github.com/spf13/cobra"
 )
 
@@ -15,5 +16,10 @@ func init() {
 	carapace.Gen(serveCmd).Standalone()
 
 	serveCmd.Flags().Bool("help", false, "Show command help")
+	serveCmd.Flags().Bool("shadow", false, "Enable shadow mode")
 	rootCmd.AddCommand(serveCmd)
+
+	carapace.Gen(serveCmd).PositionalCompletion(
+		net.ActionPorts(),
+	)
 }
